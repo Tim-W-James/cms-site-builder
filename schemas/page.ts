@@ -1,10 +1,8 @@
-import {
-  DocumentPdfIcon,
-  DocumentsIcon,
-  DocumentTextIcon,
-  ImageIcon,
-  LinkIcon,
-} from "@sanity/icons";
+import { DocumentPdfIcon } from "@sanity/icons/DocumentPdf";
+import { DocumentsIcon } from "@sanity/icons/Documents";
+import { DocumentTextIcon } from "@sanity/icons/DocumentText";
+import { ImageIcon } from "@sanity/icons/Image";
+import { LinkIcon } from "@sanity/icons/Link";
 import { defineField, defineType } from "sanity";
 
 export default defineType({
@@ -50,6 +48,7 @@ export default defineType({
                     title: "Description Text",
                   },
                   {
+                    // biome-ignore lint/security/noSecrets: field name, not a secret
                     name: "shouldUseNewTab",
                     type: "boolean",
                     title: "Open link in new tab.",

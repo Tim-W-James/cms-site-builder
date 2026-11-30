@@ -1,0 +1,89 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.4.16/schema.json",
+  "extends": ["@tim-w-james/biome-config/biome"],
+  "files": {
+    "includes": ["!next-env.d.ts", "!sanity.types.ts", "!schema.json"]
+  },
+  "linter": {
+    "rules": {
+      "correctness": {
+        "noUnresolvedImports": "off",
+        "noUndeclaredDependencies": "off"
+      },
+      "nursery": {
+        "useRequiredScripts": "off"
+      },
+      "style": {
+        "useComponentExportOnlyModules": {
+          "level": "on",
+          "options": {
+            "allowExportNames": [
+              "metadata",
+              "generateMetadata",
+              "viewport",
+              "generateStaticParams",
+              "alt",
+              "size",
+              "contentType"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": [
+        "lib/env/**",
+        "sanity.cli.ts",
+        "sanity.blueprint.ts",
+        "functions/**"
+      ],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noProcessGlobal": "off"
+          },
+          "style": {
+            "noProcessEnv": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["schemas/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noMagicNumbers": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "app/api/**",
+        "lib/ogImage.tsx",
+        "functions/**",
+        "sanity.blueprint.ts"
+      ],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noNodejsModules": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["lib/ogImage.tsx"],
+      "linter": {
+        "rules": {
+          "nursery": {
+            "noInlineStyles": "off"
+          }
+        }
+      }
+    }
+  ]
+}

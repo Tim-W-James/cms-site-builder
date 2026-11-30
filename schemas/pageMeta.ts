@@ -1,4 +1,4 @@
-import { DocumentsIcon } from "@sanity/icons";
+import { DocumentsIcon } from "@sanity/icons/Documents";
 import { defineField, defineType } from "sanity";
 
 export default defineType({
@@ -25,7 +25,7 @@ export default defineType({
     defineField({
       name: "path",
       title: "Path",
-      description: `Used for the URL path: https://example.com/your-path`,
+      description: "Used for the URL path: https://example.com/your-path",
       type: "slug",
       options: {
         source: "metadata.title",

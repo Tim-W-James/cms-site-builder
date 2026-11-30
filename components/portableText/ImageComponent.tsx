@@ -1,75 +1,32 @@
-import { getImageDimensions } from "@sanity/asset-utils";
-import clsx from "clsx";
-import client from "lib/sanityClient";
-import Image from "next/image";
-import { useNextSanityImage } from "next-sanity-image";
-import { SanityClient } from "sanity";
-import { z } from "zod";
+import { Image } from "next-sanity/image";
+import { publicEnv } from "@/lib/env/public";
+import type { BodyType } from "@/lib/sanity/queries";
 
-const imageSchema = z.object({
-  _key: z.string(),
-  _type: z.literal("embeddedImage"),
-  imageDescription: z.string().optional(),
-  imageWidth: z.number().optional(),
-  wrapText: z.boolean().optional(),
-  imageFile: z.object({
-    _type: z.literal("image"),
-    asset: z.object({
-      _ref: z.string(),
-      _type: z.literal("reference"),
-    }),
-  }),
-});
-
-type ImageType = z.infer<typeof imageSchema>;
-
-const ImageRenderer: React.FC<{
-  image: ImageType;
-  isInline: boolean;
-  sanityClient: SanityClient;
-}> = ({ image, isInline, sanityClient }) => {
-  const imageProps = useNextSanityImage(sanityClient, image.imageFile);
-  const { width, height } = getImageDimensions(image.imageFile);
-  return (
-    <Image
-      {...imageProps}
-      alt={image.imageDescription || ""}
-      loading="lazy"
-      style={{
-        // Display alongside text if image appears inside a block text span
-        display: isInline ? "inline-block" : "block",
-        float: image.wrapText ? "left" : "none",
-
-        // Avoid jumping around with aspect-ratio CSS property
-        aspectRatio: width / height,
-      }}
-      width={image.imageWidth || width}
-    />
-  );
-};
-
-const ImageComponent: React.FC<{ value?: unknown; isInline: boolean }> = ({
+const ImageComponent = ({
   value,
   isInline,
+}: {
+  value: BodyType<"embeddedImage">;
+  isInline: boolean;
 }) => {
-  if (!client) {
-    console.error("Can't render image without Sanity client");
-    return <span className={clsx("text-danger")}>Something went wrong</span>;
+  const { imageFile, imageDescription, imageWidth, wrapText } = value;
+  if (!imageFile?.asset) {
+    return <span className="text-danger">Please specify a valid image</span>;
   }
-  const parsedImageResult = imageSchema.safeParse(value);
-  if (!parsedImageResult.success) {
-    console.error("Image object did not match schema", {
-      cause: parsedImageResult.error,
-    });
-    return (
-      <span className={clsx("text-danger")}>Please specify a valid image</span>
-    );
-  }
+
   return (
-    <ImageRenderer
-      image={parsedImageResult.data}
-      isInline={isInline}
-      sanityClient={client}
+    <Image
+      alt={imageDescription ?? ""}
+      dataset={publicEnv.dataset}
+      projectId={publicEnv.projectId}
+      src={imageFile}
+      // Display alongside text if the image appears inside a block text span
+      style={{
+        display: isInline ? "inline-block" : "block",
+        float: wrapText ? "left" : "none",
+      }}
+      // Height is derived from the asset's aspect ratio
+      width={imageWidth}
     />
   );
 };
