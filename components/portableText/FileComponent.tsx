@@ -5,7 +5,7 @@ import type { BodyType } from "@/lib/sanity/queries";
 const FileComponent = ({ value }: { value: BodyType<"embeddedFile"> }) => {
   const { file, shouldRenderPdf, pdfHeight } = value;
   if (!file?.asset) {
-    return <span className="text-danger">Please specify a valid file</span>;
+    return <span className="text-red-700">Please specify a valid file</span>;
   }
 
   const fileName = stegaClean(value.fileName);

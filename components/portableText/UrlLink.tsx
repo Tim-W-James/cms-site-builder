@@ -12,7 +12,7 @@ const UrlLink = ({
 }) => {
   const url = stegaClean(value?.url);
   if (!url) {
-    return <span className="text-danger">{children}</span>;
+    return <span className="text-red-700">{children}</span>;
   }
 
   return (

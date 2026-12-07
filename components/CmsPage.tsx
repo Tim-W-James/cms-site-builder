@@ -2,7 +2,6 @@ import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
 import { PortableText } from "next-sanity";
 import { Suspense } from "react";
-import { Container } from "react-bootstrap";
 import PortableTextRenderer from "@/components/portableText/PortableTextRenderer";
 import {
   type FetchOptions,
@@ -28,16 +27,21 @@ const PageContent = async ({
 
   const content = page?.content;
   return (
-    // Contains floated images so they don't overlap the footer
-    <Container className="clearfix">
-      <h1 className="pt-3">{content?.header ?? "Heading"}</h1>
-      <hr />
-      {content?.body ? (
-        <PortableText components={PortableTextRenderer} value={content.body} />
-      ) : (
-        "Body"
-      )}
-    </Container>
+    <article className="site-container py-8">
+      <h1 className="font-bold text-4xl">{content?.header ?? "Heading"}</h1>
+      <hr className="my-6" />
+      {/* flow-root contains floated images so they don't overlap the footer */}
+      <div className="prose prose-theme flow-root max-w-none">
+        {content?.body ? (
+          <PortableText
+            components={PortableTextRenderer}
+            value={content.body}
+          />
+        ) : (
+          "Body"
+        )}
+      </div>
+    </article>
   );
 };
 
@@ -53,7 +57,7 @@ const CmsPage = async ({ path }: CmsPageProps) => {
   const { isEnabled: isDraftMode } = await draftMode();
   if (isDraftMode) {
     return (
-      <Suspense fallback={<Container className="pt-3">Loading…</Container>}>
+      <Suspense fallback={<div className="site-container py-8">Loading…</div>}>
         <DraftPageContent path={path} />
       </Suspense>
     );

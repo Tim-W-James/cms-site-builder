@@ -1,5 +1,4 @@
 import { cacheLife } from "next/cache";
-import { Container } from "react-bootstrap";
 
 // biome-ignore lint/suspicious/useAwait: "use cache" functions must be async
 const getCurrentYear = async () => {
@@ -17,11 +16,11 @@ const Footer = async ({
 }) => {
   const year = await getCurrentYear();
   return (
-    <footer className="mt-4 border-top bg-body-tertiary py-3">
-      <Container className="small text-body-secondary">
+    <footer className="mt-8 border-t bg-muted py-4">
+      <div className="site-container text-muted-foreground text-sm">
         © {year} {siteTitle}
         {footerText ? ` · ${footerText}` : null}
-      </Container>
+      </div>
     </footer>
   );
 };

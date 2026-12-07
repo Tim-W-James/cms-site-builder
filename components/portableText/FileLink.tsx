@@ -12,7 +12,7 @@ const FileLink = ({
 }) => {
   const ref = value?.file?.asset?._ref;
   if (!ref) {
-    return <span className="text-danger">{children}</span>;
+    return <span className="text-red-700">{children}</span>;
   }
 
   const { downloadUrl } = resolveFileAsset(ref, stegaClean(value.fileName));

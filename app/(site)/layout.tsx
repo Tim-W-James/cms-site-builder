@@ -1,4 +1,7 @@
+import "./globals.css";
+
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import type { Metadata, Viewport } from "next";
 import { draftMode } from "next/headers";
 import { Image } from "next-sanity/image";
 import { VisualEditing } from "next-sanity/visual-editing";
@@ -7,8 +10,22 @@ import AlertBanner from "@/components/AlertBanner";
 import Footer from "@/components/Footer";
 import Navigation from "@/components/Nav";
 import { publicEnv } from "@/lib/env/public";
+import { getServerEnv } from "@/lib/env/server";
 import { liveWaitFor, SanityLive } from "@/lib/sanity/live";
 import { fetchRoutes, fetchSettings } from "@/lib/sanity/queries";
+
+const { siteUrl, allowIndexing } = getServerEnv();
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  manifest: "/favicon/site.webmanifest",
+  icons: { icon: "/favicon/favicon.ico" },
+  robots: allowIndexing ? undefined : { index: false, follow: false },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#000",
+};
 
 const SiteLayout = async ({ children }: { children: ReactNode }) => {
   const { isEnabled: isDraftMode } = await draftMode();
@@ -20,33 +37,36 @@ const SiteLayout = async ({ children }: { children: ReactNode }) => {
   const siteTitle = settings.title ?? "Title";
 
   return (
-    <div className="d-flex min-vh-100 flex-column">
-      <header>
-        {isDraftMode ? <AlertBanner /> : null}
-        <Navigation
-          brand={
-            settings.brandLogo?.asset ? (
-              <Image
-                alt={siteTitle}
-                dataset={publicEnv.dataset}
-                // Width is derived from the asset's aspect ratio
-                height={40}
-                loading="eager"
-                projectId={publicEnv.projectId}
-                src={settings.brandLogo}
-              />
-            ) : (
-              siteTitle
-            )
-          }
-          routes={routes}
-        />
-      </header>
-      <main className="flex-grow-1">{children}</main>
-      <Footer footerText={settings.footerText} siteTitle={siteTitle} />
-      <SanityLive includeDrafts={isDraftMode} waitFor={liveWaitFor} />
-      {isDraftMode ? <VisualEditing /> : <SpeedInsights />}
-    </div>
+    <html lang="en">
+      <body className="flex min-h-screen flex-col">
+        <header>
+          {isDraftMode ? <AlertBanner /> : null}
+          <Navigation
+            brand={
+              settings.brandLogo?.asset ? (
+                <Image
+                  alt={siteTitle}
+                  className="h-10 w-auto"
+                  dataset={publicEnv.dataset}
+                  // Width is derived from the asset's aspect ratio
+                  height={40}
+                  loading="eager"
+                  projectId={publicEnv.projectId}
+                  src={settings.brandLogo}
+                />
+              ) : (
+                siteTitle
+              )
+            }
+            routes={routes}
+          />
+        </header>
+        <main className="grow">{children}</main>
+        <Footer footerText={settings.footerText} siteTitle={siteTitle} />
+        <SanityLive includeDrafts={isDraftMode} waitFor={liveWaitFor} />
+        {isDraftMode ? <VisualEditing /> : <SpeedInsights />}
+      </body>
+    </html>
   );
 };
 export default SiteLayout;

@@ -4,6 +4,9 @@
   "files": {
     "includes": ["!next-env.d.ts", "!sanity.types.ts", "!schema.json"]
   },
+  "css": {
+    "parser": { "tailwindDirectives": true }
+  },
   "linter": {
     "rules": {
       "correctness": {

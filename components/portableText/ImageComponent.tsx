@@ -6,9 +6,9 @@ import type { BodyType } from "@/lib/sanity/queries";
 type Alignment = NonNullable<BodyType<"embeddedImage">["alignment"]>;
 
 const alignmentClassNames = {
-  left: "d-block",
-  center: "d-block mx-auto",
-  wrapLeft: "float-start me-3 mb-2",
+  left: "block",
+  center: "mx-auto block",
+  wrapLeft: "float-left mr-4 mb-2",
 } as const satisfies Record<Alignment, string>;
 
 const ImageComponent = ({
@@ -20,18 +20,18 @@ const ImageComponent = ({
 }) => {
   const { imageFile, imageDescription, imageWidth, alignment } = value;
   if (!imageFile?.asset) {
-    return <span className="text-danger">Please specify a valid image</span>;
+    return <span className="text-red-700">Please specify a valid image</span>;
   }
 
   // Display alongside text if the image appears inside a block text span
   const layoutClassName = isInline
-    ? "d-inline-block"
+    ? "inline-block"
     : alignmentClassNames[stegaClean(alignment) ?? "left"];
 
   return (
     <Image
       alt={imageDescription ?? ""}
-      className={`img-fluid ${layoutClassName}`}
+      className={`h-auto max-w-full ${layoutClassName}`}
       dataset={publicEnv.dataset}
       projectId={publicEnv.projectId}
       src={imageFile}

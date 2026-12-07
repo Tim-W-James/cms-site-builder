@@ -8,6 +8,7 @@ const serverEnvSchema = z.object({
   revalidateSecret: z.string().optional(),
   siteUrl: z.url(),
   liveWaitForFunction: z.stringbool().default(false),
+  vercelEnv: z.enum(["production", "preview", "development"]).optional(),
 });
 
 /**
@@ -28,8 +29,7 @@ const resolveSiteUrl = () => {
     : "http://localhost:3000";
 };
 
-/** Server-only configuration and secrets. */
-export const getServerEnv = () =>
+const parseServerEnv = () =>
   serverEnvSchema.parse({
     readToken: blankToUndefined(process.env.SANITY_API_READ_TOKEN),
     revalidateSecret: blankToUndefined(process.env.SANITY_REVALIDATE_SECRET),
@@ -37,4 +37,18 @@ export const getServerEnv = () =>
     liveWaitForFunction: blankToUndefined(
       process.env.SANITY_LIVE_WAIT_FOR_FUNCTION,
     ),
+    vercelEnv: blankToUndefined(process.env.VERCEL_ENV),
   });
+
+/** Server-only configuration and secrets. */
+export const getServerEnv = () => {
+  const { vercelEnv, ...env } = parseServerEnv();
+  return {
+    ...env,
+    /**
+     * Search engines may index this deployment. False on Vercel preview and
+     * development deployments, so only production appears in search results.
+     */
+    allowIndexing: vercelEnv === undefined || vercelEnv === "production",
+  };
+};

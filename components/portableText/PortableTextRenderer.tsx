@@ -13,9 +13,7 @@ const PortableTextRenderer = {
     embeddedFile: FileComponent,
   },
   block: {
-    blockquote: ({ children }) => (
-      <blockquote className="blockquote">{children}</blockquote>
-    ),
+    blockquote: ({ children }) => <blockquote>{children}</blockquote>,
   },
   marks: {
     em: ({ children }) => <em>{children}</em>,
