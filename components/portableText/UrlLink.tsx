@@ -1,6 +1,7 @@
 import { stegaClean } from "next-sanity";
 import type { ReactNode } from "react";
 import type { BodyMark } from "@/lib/sanity/queries";
+import { isWebUrl } from "@/lib/url";
 
 const UrlLink = ({
   children,
@@ -18,7 +19,7 @@ const UrlLink = ({
     <a
       href={url}
       rel="noreferrer"
-      target={value?.shouldUseNewTab ? "_blank" : "_self"}
+      target={value?.shouldUseNewTab && isWebUrl(url) ? "_blank" : "_self"}
       title={value?.hoverText}
     >
       {children}

@@ -28,7 +28,8 @@ const PageContent = async ({
 
   const content = page?.content;
   return (
-    <Container>
+    // Contains floated images so they don't overlap the footer
+    <Container className="clearfix">
       <h1 className="pt-3">{content?.header ?? "Heading"}</h1>
       <hr />
       {content?.body ? (

@@ -6,7 +6,7 @@ import {
 } from "@/lib/sanity/live";
 
 const settingsQuery = defineQuery(
-  `*[_type == "settings"][0]{title, description}`,
+  `*[_type == "settings"][0]{title, description, brandLogo, footerText}`,
 );
 
 const pageQuery = defineQuery(`
@@ -43,13 +43,18 @@ const pagePathsQuery = defineQuery(`
 }
 `);
 
-type CleanBody = StegaCleaned<PageBody>;
-type BodyBlock = Extract<CleanBody[number], { _type: "block" }>;
+/** Covers both published (clean) and stega-encoded draft values. */
+type BodyItem = StegaCleaned<PageBody>[number] | PageBody[number];
+type BodyBlock = Extract<BodyItem, { _type: "block" }>;
 
-export const fetchSettings = async () =>
-  (await sanityFetchClean({ query: settingsQuery })) ?? {
+export const fetchSettings = async (
+  perspective: FetchOptions["perspective"] = "published",
+) =>
+  (await sanityFetchClean({ query: settingsQuery, perspective })) ?? {
     title: null,
     description: null,
+    brandLogo: null,
+    footerText: null,
   };
 
 /** Fetches a page by path, or the home page when `path` is omitted. */
@@ -80,11 +85,12 @@ export type Routes = Awaited<ReturnType<typeof fetchRoutes>>;
 export type PageBody = NonNullable<NonNullable<PageData["content"]>["body"]>;
 
 /**
- * A custom block type embedded in a page body. Typed without stega branding,
- * so components accept both published and stega-encoded draft values.
+ * A custom block type embedded in a page body, either clean or stega-encoded.
+ * Pass values used for logic, such as enums, URLs and file names, through
+ * `stegaClean` first.
  */
-export type BodyType<T extends CleanBody[number]["_type"]> = Extract<
-  CleanBody[number],
+export type BodyType<T extends BodyItem["_type"]> = Extract<
+  BodyItem,
   { _type: T }
 >;
 

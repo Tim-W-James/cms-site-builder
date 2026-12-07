@@ -45,3 +45,4 @@ studio/.env.development
 
 # Sanity Studio manifest, generated on build
 /public/studio/static
+.env*

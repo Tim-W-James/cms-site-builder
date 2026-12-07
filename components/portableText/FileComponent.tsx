@@ -22,7 +22,9 @@ const FileComponent = ({ value }: { value: BodyType<"embeddedFile"> }) => {
       width="100%"
     />
   ) : (
-    <a href={downloadUrl}>{`${fileName || "file"}.${extension}`}</a>
+    <p>
+      <a href={downloadUrl}>{`${fileName || "file"}.${extension}`}</a>
+    </p>
   );
 };
 

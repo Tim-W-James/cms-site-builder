@@ -93,7 +93,7 @@ export type Page = {
         imageFile?: ImageFile;
         imageDescription?: string;
         imageWidth?: number;
-        wrapText?: boolean;
+        alignment?: "left" | "center" | "wrapLeft";
         _type: "embeddedImage";
         _key: string;
       }
@@ -183,6 +183,14 @@ export type Settings = {
   _rev: string;
   title?: string;
   description?: string;
+  brandLogo?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  };
+  footerText?: string;
 };
 
 export type SanityReleaseMetadata = {
@@ -349,10 +357,18 @@ export type AllSanitySchemaTypes =
 
 // Source: lib/sanity/queries.ts
 // Variable: settingsQuery
-// Query: *[_type == "settings"][0]{title, description}
+// Query: *[_type == "settings"][0]{title, description, brandLogo, footerText}
 export type SettingsQueryResult = {
   title: string | null;
   description: string | null;
+  brandLogo: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  } | null;
+  footerText: string | null;
 } | null;
 
 // Source: lib/sanity/queries.ts
@@ -408,7 +424,7 @@ export type PagePathsQueryResult = Array<{
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '*[_type == "settings"][0]{title, description}': SettingsQueryResult;
+    '*[_type == "settings"][0]{title, description, brandLogo, footerText}': SettingsQueryResult;
     '\n*[_type == "pages" && metadata.path.current == $path][0]{\n  metadata{title, description, "path": path.current},\n  content\n}\n': PageQueryResult;
     '*[_type == "index"][0]{content}': IndexQueryResult;
     '\n*[_type == "pages" && metadata.path.current == $path][0].metadata{title, description}\n': PageMetaQueryResult;

@@ -4,6 +4,7 @@ import { DocumentTextIcon } from "@sanity/icons/DocumentText";
 import { ImageIcon } from "@sanity/icons/Image";
 import { LinkIcon } from "@sanity/icons/Link";
 import { defineField, defineType } from "sanity";
+import { isWebUrl } from "@/lib/url";
 
 export default defineType({
   name: "page",
@@ -33,14 +34,18 @@ export default defineType({
                 name: "urlLink",
                 type: "object",
                 title: "URL Link",
-                description: "Link to an external URL.",
+                description:
+                  "Link to a web page, email address (mailto:) or phone number (tel:).",
                 icon: LinkIcon,
                 fields: [
                   {
                     name: "url",
                     type: "url",
                     title: "URL",
-                    validation: (rule) => rule.uri().required(),
+                    validation: (rule) =>
+                      rule
+                        .uri({ scheme: ["http", "https", "mailto", "tel"] })
+                        .required(),
                   },
                   {
                     name: "hoverText",
@@ -53,6 +58,7 @@ export default defineType({
                     type: "boolean",
                     title: "Open link in new tab.",
                     initialValue: true,
+                    hidden: ({ parent }) => !isWebUrl(parent?.url),
                   },
                 ],
               },
@@ -107,11 +113,21 @@ export default defineType({
               validation: (rule) => rule.max(5000).min(10),
             },
             {
-              name: "wrapText",
-              type: "boolean",
-              title: "Wrap Text",
-              description: "Wrap text around the image.",
-              initialValue: false,
+              name: "alignment",
+              type: "string",
+              title: "Alignment",
+              options: {
+                list: [
+                  { title: "Left", value: "left" },
+                  { title: "Centre", value: "center" },
+                  {
+                    title: "Left, with text wrapped around",
+                    value: "wrapLeft",
+                  },
+                ],
+                layout: "radio",
+              },
+              initialValue: "left",
             },
           ],
         },
