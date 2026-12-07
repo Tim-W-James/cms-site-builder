@@ -10,40 +10,32 @@ import { structureTool } from "sanity/structure";
 import { unsplashImageAsset } from "sanity-plugin-asset-source-unsplash";
 import { publicEnv } from "@/lib/env/public";
 import { presentation } from "@/plugins/presentation";
-import { singletonPlugin } from "@/plugins/singeton";
-import { singletonStructure } from "@/plugins/singletonStructure";
-import navType from "@/schemas/nav";
-import pageType from "@/schemas/page";
-import pageMetaType from "@/schemas/pageMeta";
-import homePageType from "@/schemas/pages/home";
-import pagesType from "@/schemas/pages/pages";
-import settingsType from "@/schemas/settings";
+import { structure } from "@/plugins/structure";
+import { schemaTypes, singletonTypeNames } from "@/schemas/schemaTypes";
 
-const singletonTypes = [settingsType, navType, homePageType];
+const singletonTypes: ReadonlySet<string> = new Set(singletonTypeNames);
+// Removing these from a singleton would break or duplicate site-wide content
+const singletonExcludedActions = new Set(["delete", "duplicate", "unpublish"]);
 
 export default defineConfig({
   basePath: "/studio",
   projectId: publicEnv.projectId,
   dataset: publicEnv.dataset,
   title: publicEnv.studioTitle,
-  schema: {
-    // If you want more content types, you can add them to this array
-    types: [
-      settingsType,
-      homePageType,
-      navType,
-      pagesType,
-      pageType,
-      pageMetaType,
-    ],
+  schema: { types: schemaTypes },
+  document: {
+    singletons: [...singletonTypeNames],
+    actions: (prev, { schemaType }) =>
+      singletonTypes.has(schemaType)
+        ? prev.filter(
+            ({ action }) => !(action && singletonExcludedActions.has(action)),
+          )
+        : prev,
   },
   plugins: [
-    structureTool({ structure: singletonStructure(singletonTypes) }),
+    structureTool({ structure }),
     // Live preview of pages with click-to-edit overlays
     presentation(),
-    // Configures the global "new document" button, and document actions, to
-    // suit a singleton
-    singletonPlugin({ type: singletonTypes.map(({ name }) => name) }),
     // Add an image asset source for Unsplash
     unsplashImageAsset(),
     // Vision lets you query your content with GROQ in the studio

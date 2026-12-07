@@ -1,5 +1,6 @@
 import { ogImageSize, renderOgImage } from "@/lib/ogImage";
 import { fetchPageParams } from "@/lib/pageParams";
+import { shareImageUrl } from "@/lib/sanity/image";
 import { fetchPageMeta, fetchSettings } from "@/lib/sanity/queries";
 
 export const alt = "Page preview";
@@ -19,9 +20,10 @@ const OpenGraphImage = async ({
   ]);
   const siteTitle = settings.title ?? "Title";
   return renderOgImage({
-    title: pageMeta?.title ?? siteTitle,
-    description: pageMeta?.description ?? settings.description,
+    title: pageMeta?.seo?.title ?? pageMeta?.title ?? siteTitle,
+    description: pageMeta?.seo?.description ?? settings.description,
     siteTitle,
+    imageUrl: shareImageUrl(pageMeta?.seo?.image ?? settings.shareImage),
   });
 };
 export default OpenGraphImage;

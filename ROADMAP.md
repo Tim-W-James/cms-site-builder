@@ -24,7 +24,7 @@ Studio. Written for agents and developers picking up the work.
   task (`[x]`) only when its acceptance criteria hold and verification passes.
 - Add a short note under a task when an implementation choice differs from the
   plan, and update the relevant decision if it changes.
-- Verification for every task: `pnpm type-check`, `pnpm lint`, and
+- Verification for every task: `pnpm type-check`, `pnpm lint`, `pnpm test`, and
   `pnpm build` (needs `.env.local`; see [SANITY.md](SANITY.md)). After any
   schema or `defineQuery` change, run `pnpm sanity:typegen` and commit
   `schema.json` and `sanity.types.ts`.
@@ -103,13 +103,19 @@ configuration in the CMS.
 
 ## Phase 2: Content model
 
-- [ ] **2.1 Shared objects.**
+- [x] **2.1 Shared objects.**
   - `link`: a discriminated union of internal page, external URL, file, email
     and phone. Pair it with a pure `resolveLink()` and one `<SmartLink>`
     component, used by the nav, buttons and rich text.
   - `seo`: title override, description (`text`, warn above 160 characters),
     share image, and `noIndex` (advanced only).
-- [ ] **2.2 `page` document** (renames `pages`).
+  - Note: `resolveLink` lives in [lib/link.ts](lib/link.ts) and `SmartLink` in
+    [components/SmartLink.tsx](components/SmartLink.tsx). GROQ projects links
+    with the `linkFields` fragment in
+    [queries.ts](lib/sanity/queries.ts). File links open the file rather than
+    forcing a download.
+  - Note: `noIndex` is visible to every editor until Phase 5 gates it.
+- [x] **2.2 `page` document** (renames `pages`).
   - Tabs: _Content_ (default) and _Search & sharing_.
   - `title` drives the `<h1>` and the browser tab. `path` sits under the title.
     `sections[]` replaces `content.body`; it starts with a single `richText`
@@ -120,27 +126,44 @@ configuration in the CMS.
   - Custom slug input that fills from the title until the page is first
     published, then locks behind a "changing this breaks links" warning.
   - The list preview shows `/path` as the subtitle.
-- [ ] **2.3 `home` singleton** (renames `index`): `title`, `sections[]`, `seo`.
-- [ ] **2.4 Menu.** The `navigation` items become `navLink | navGroup { label,
+  - Note: path rules are in [lib/pagePath.ts](lib/pagePath.ts) (unit tested).
+    The field factory and input are in
+    [schemas/fields/](schemas/fields/). `PathInput` hasn't been tried in a
+    running Studio yet.
+- [x] **2.3 `home` singleton** (renames `index`): `title`, `sections[]`, `seo`.
+- [x] **2.4 Menu.** The `navigation` items become `navLink | navGroup { label,
   links: navLink[] }`. Home is an ordinary item rather than hard-coded. Pages
   get a validation warning when no menu item references them: "This page isn't
   in the menu; visitors can only reach it through links".
-- [ ] **2.5 Rich text.**
+  - Note: link labels fall back to the page title. The document is titled
+    "Menu" (part of 5.4). There's no default Home item: a reference to a Home
+    Page that doesn't exist yet would block publishing, so the field
+    description suggests adding one.
+- [x] **2.5 Rich text.**
   - Styles: normal, h2, h3, h4, blockquote.
   - Annotations: the shared `link` object, which covers internal page links.
   - Image block: hotspot, required alt text with an explanation of why, caption,
     and a size preset (small, medium, large or full) replacing pixel width.
   - File block: kept.
-- [ ] **2.6 Settings.**
+- [x] **2.6 Settings.**
   - Tabs: General, Branding, Contact & social, SEO (advanced).
   - No placeholder `initialValue`s on required fields; use `placeholder`.
   - Description is a `text` field with warnings rather than errors.
   - Social links: an array of `{ platform, url }`.
-- [ ] **2.7 Singletons.** Evaluate Sanity's native `document.singletons`
+- [x] **2.7 Singletons.** Evaluate Sanity's native `document.singletons`
   (available in 6.25). If it covers new-document filtering and actions, delete
   `plugins/singeton.ts` and simplify the structure.
-- [ ] **2.8 Queries and rendering.** Update the GROQ queries, metadata, sitemap
+  - Note: native singletons, plus `S.listItem().singleton(id)` in
+    [plugins/structure.ts](plugins/structure.ts). Native singletons don't remove
+    document actions, so `sanity.config.ts` drops Delete, Duplicate and
+    Unpublish for them (part of 5.6).
+- [x] **2.8 Queries and rendering.** Update the GROQ queries, metadata, sitemap
   and the Presentation `resolve` config for the renamed types. Regenerate types.
+  - Note: the sitemap now excludes `seo.noIndex` pages and includes the home
+    page's `lastModified` (part of 6.4). OG image routes render the uploaded
+    share image (page or Settings default) when there is one.
+  - Note: documents created with the old schema (`index`, `pages`, old menu
+    items, `brandLogo`) are no longer read and need re-entering.
 
 ## Phase 3: Sections (page builder)
 
@@ -148,6 +171,12 @@ configuration in the CMS.
   `sections/<name>/Section.tsx`. A registry maps `_type` to its component,
   using `satisfies` against the generated types. Client sections register from
   `client/sections` (D9).
+  - Started in Phase 2: [sections/schemaTypes.ts](sections/schemaTypes.ts)
+    lists schemas and [sections/Sections.tsx](sections/Sections.tsx) maps each
+    `_type` to its component through a mapped type, so a section without a
+    component fails type-checking. Remaining: `client/` registration, and
+    confirming the generic `SectionView` still type-checks once there are
+    several section types.
 - [ ] **3.2 Shared section options:** background (default, muted, primary) and
   width (narrow, normal, wide) as enums. No free-form styling.
 - [ ] **3.3 Visual insert menu:** `options.insertMenu` with a grid view and
@@ -167,8 +196,10 @@ configuration in the CMS.
 
 ## Phase 4: Theming
 
-- [ ] **4.1 Test runner.** Add Vitest when the first pure logic below lands.
+- [x] **4.1 Test runner.** Add Vitest when the first pure logic below lands.
   Check its maintenance and advisories first.
+  - Note: added in Phase 2 for the path and link logic. Run with `pnpm test`.
+    The config is `vitest.config.mts`.
 - [ ] **4.2 `theme` field in settings (Branding tab).**
   - A preset (radio input with swatches; 6–8 presets) and colour mode (light,
     dark or system).

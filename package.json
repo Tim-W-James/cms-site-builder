@@ -9,11 +9,14 @@
     "lint:fix": "biome check --write",
     "sanity:typegen": "sanity schema extract --force && sanity typegen generate",
     "start": "next start",
-    "type-check": "next typegen && tsc --noEmit"
+    "type-check": "next typegen && tsc --noEmit",
+    "test": "vitest run"
   },
   "dependencies": {
     "@sanity/client": "^8.17.0",
     "@sanity/icons": "^5.4.0",
+    "@sanity/image-url": "^2.2.0",
+    "@sanity/ui": "^4.4.14",
     "@sanity/vision": "^6.25.0",
     "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/typography": "^0.5.20",
@@ -39,7 +42,8 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "babel-plugin-react-compiler": "1.0.0",
-    "typescript": "7.1.1-rc"
+    "typescript": "7.1.1-rc",
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": "24.x"

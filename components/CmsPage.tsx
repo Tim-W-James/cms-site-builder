@@ -1,14 +1,13 @@
 import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
-import { PortableText } from "next-sanity";
 import { Suspense } from "react";
-import PortableTextRenderer from "@/components/portableText/PortableTextRenderer";
 import {
   type FetchOptions,
   getDraftFetchOptions,
   publishedFetchOptions,
 } from "@/lib/sanity/live";
 import { fetchPage } from "@/lib/sanity/queries";
+import Sections from "@/sections/Sections";
 
 type CmsPageProps = {
   /** Omit for the home page. */
@@ -25,22 +24,12 @@ const PageContent = async ({
     notFound();
   }
 
-  const content = page?.content;
   return (
-    <article className="site-container py-8">
-      <h1 className="font-bold text-4xl">{content?.header ?? "Heading"}</h1>
-      <hr className="my-6" />
-      {/* flow-root contains floated images so they don't overlap the footer */}
-      <div className="prose prose-theme flow-root max-w-none">
-        {content?.body ? (
-          <PortableText
-            components={PortableTextRenderer}
-            value={content.body}
-          />
-        ) : (
-          "Body"
-        )}
-      </div>
+    <article className="pb-8">
+      <header className="site-container pt-8 pb-2">
+        <h1 className="font-bold text-4xl">{page?.title ?? "Heading"}</h1>
+      </header>
+      <Sections sections={page?.sections} />
     </article>
   );
 };

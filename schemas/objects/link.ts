@@ -1,0 +1,110 @@
+import { LinkIcon } from "@sanity/icons/Link";
+import { defineField, defineType, type ValidationContext } from "sanity";
+import { type LinkType, linkTypes } from "@/lib/link";
+
+const linkTypeOf = (parent: unknown): unknown =>
+  typeof parent === "object" && parent !== null && "type" in parent
+    ? parent.type
+    : undefined;
+
+/** Shows a field only for one kind of link. */
+const onlyFor =
+  (type: LinkType) =>
+  ({ parent }: { parent?: unknown }) =>
+    linkTypeOf(parent) !== type;
+
+/** Requires a field only for one kind of link. */
+const requiredFor =
+  (type: LinkType, message: string) =>
+  (value: unknown, { parent }: ValidationContext) =>
+    linkTypeOf(parent) === type && !value ? message : true;
+
+const linkTypeTitles: ReadonlyMap<unknown, string> = new Map(
+  linkTypes.map(({ title, value }) => [value, title]),
+);
+
+export default defineType({
+  name: "link",
+  title: "Link",
+  type: "object",
+  icon: LinkIcon,
+  fields: [
+    defineField({
+      name: "type",
+      title: "Link to",
+      type: "string",
+      options: { list: [...linkTypes], layout: "radio" },
+      initialValue: "page",
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "page",
+      title: "Page",
+      type: "reference",
+      to: [{ type: "home" }, { type: "page" }],
+      hidden: onlyFor("page"),
+      validation: (rule) =>
+        rule.custom(requiredFor("page", "Choose a page to link to.")),
+    }),
+    defineField({
+      name: "url",
+      title: "Website address",
+      description: "The full address, starting with https://",
+      type: "url",
+      hidden: onlyFor("url"),
+      validation: (rule) =>
+        rule
+          .uri({ scheme: ["http", "https"] })
+          .custom(requiredFor("url", "Add the website address to link to.")),
+    }),
+    defineField({
+      name: "openInNewTab",
+      title: "Open in a new tab",
+      type: "boolean",
+      initialValue: true,
+      hidden: onlyFor("url"),
+    }),
+    defineField({
+      name: "file",
+      title: "File",
+      description: "Visitors can open or download this file.",
+      type: "file",
+      hidden: onlyFor("file"),
+      validation: (rule) =>
+        rule.custom(requiredFor("file", "Upload a file to link to.")),
+    }),
+    defineField({
+      name: "email",
+      title: "Email address",
+      description: "Opens the visitor's email app with this address filled in.",
+      type: "email",
+      hidden: onlyFor("email"),
+      validation: (rule) =>
+        rule.custom(requiredFor("email", "Add the email address to link to.")),
+    }),
+    defineField({
+      name: "phone",
+      title: "Phone number",
+      description:
+        "Include the country code, e.g. +61 2 1234 5678, so it works for visitors anywhere.",
+      type: "string",
+      hidden: onlyFor("phone"),
+      validation: (rule) =>
+        rule.custom(requiredFor("phone", "Add the phone number to link to.")),
+    }),
+  ],
+  preview: {
+    select: {
+      type: "type",
+      pageTitle: "page.title",
+      url: "url",
+      fileName: "file.asset.originalFilename",
+      email: "email",
+      phone: "phone",
+    },
+    prepare: ({ type, pageTitle, url, fileName, email, phone }) => ({
+      title: pageTitle ?? url ?? fileName ?? email ?? phone ?? "Empty link",
+      subtitle: linkTypeTitles.get(type),
+    }),
+  },
+});

@@ -1,0 +1,57 @@
+import { describe, expect, it } from "vitest";
+import { type LinkValue, resolveLink } from "@/lib/link";
+
+describe("resolveLink", () => {
+  it.each<[string, LinkValue, ReturnType<typeof resolveLink>]>([
+    [
+      "the home page",
+      { type: "page", page: { _type: "home" } },
+      { kind: "internal", href: "/" },
+    ],
+    [
+      "a page",
+      { type: "page", page: { _type: "page", path: "about-us" } },
+      { kind: "internal", href: "/about-us" },
+    ],
+    [
+      "another website in a new tab",
+      { type: "url", url: "https://example.com", openInNewTab: true },
+      { kind: "external", href: "https://example.com", openInNewTab: true },
+    ],
+    [
+      "an email address",
+      { type: "email", email: "hello@example.com" },
+      {
+        kind: "external",
+        href: "mailto:hello@example.com",
+        openInNewTab: false,
+      },
+    ],
+    [
+      "a phone number, without separators",
+      { type: "phone", phone: "+61 (2) 1234-5678" },
+      { kind: "external", href: "tel:+61212345678", openInNewTab: false },
+    ],
+    [
+      "a file",
+      { type: "file", file: { asset: { _ref: "file-abc123-pdf" } } },
+      {
+        kind: "external",
+        href: "https://cdn.sanity.io/files/test-project/test-dataset/abc123.pdf",
+        openInNewTab: false,
+      },
+    ],
+  ])("resolves %s", (_, link, expected) => {
+    expect(resolveLink(link)).toStrictEqual(expected);
+  });
+
+  it.each<[string, LinkValue | null]>([
+    ["a missing link", null],
+    ["a page without a path", { type: "page", page: { _type: "page" } }],
+    ["a deleted page", { type: "page", page: null }],
+    ["a URL link without a URL", { type: "url" }],
+    ["an unknown type", { type: "fax" }],
+  ])("returns null for %s", (_, link) => {
+    expect(resolveLink(link)).toBeNull();
+  });
+});

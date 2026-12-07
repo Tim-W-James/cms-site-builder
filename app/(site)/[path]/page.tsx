@@ -14,7 +14,12 @@ export const generateMetadata = async ({
     fetchSettings(),
     fetchPageMeta(path),
   ]);
-  return buildPageMetadata({ settings, pageMeta, path });
+  return buildPageMetadata({
+    settings,
+    seo: pageMeta?.seo,
+    pageTitle: pageMeta?.title,
+    path,
+  });
 };
 
 const PathPage = async ({ params }: PageProps<"/[path]">) => {

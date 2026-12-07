@@ -15,19 +15,6 @@
 export declare const internalGroqTypeReferenceTo: unique symbol;
 
 // Source: schema.json
-export type SanityFileAssetReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "sanity.fileAsset";
-};
-
-export type FileLinkFile = {
-  asset?: SanityFileAssetReference;
-  media?: unknown; // Unable to locate the referenced type "media" in schema
-  _type: "file";
-};
-
 export type SanityImageAssetReference = {
   _ref: string;
   _type: "reference";
@@ -35,128 +22,153 @@ export type SanityImageAssetReference = {
   [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
 };
 
-export type ImageFile = {
+export type ImageBlockImage = {
   asset?: SanityImageAssetReference;
-  media?: unknown; // Unable to locate the referenced type "imageFile.media" in schema
+  media?: unknown; // Unable to locate the referenced type "image.media" in schema
   hotspot?: SanityImageHotspot;
   crop?: SanityImageCrop;
   _type: "image";
 };
 
-export type EmbeddedFileFile = {
+export type SanityFileAssetReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "sanity.fileAsset";
+};
+
+export type FileBlockFile = {
   asset?: SanityFileAssetReference;
   media?: unknown; // Unable to locate the referenced type "file.media" in schema
   _type: "file";
 };
 
-export type PageMeta = {
-  _type: "pageMeta";
+export type RichTextSection = {
+  _type: "richTextSection";
+  content?: RichText;
+};
+
+export type RichText = Array<
+  | {
+      children?: Array<{
+        marks?: Array<string>;
+        text?: string;
+        _type: "span";
+        _key: string;
+      }>;
+      style?: "normal" | "h2" | "h3" | "h4" | "blockquote";
+      listItem?: "bullet" | "number";
+      markDefs?: Array<
+        {
+          _key: string;
+        } & Link
+      >;
+      level?: number;
+      _type: "block";
+      _key: string;
+    }
+  | {
+      image?: ImageBlockImage;
+      alt?: string;
+      caption?: string;
+      size?: "small" | "medium" | "large" | "full";
+      alignment?: "left" | "center" | "wrapLeft";
+      _type: "imageBlock";
+      _key: string;
+    }
+  | {
+      file?: FileBlockFile;
+      title?: string;
+      showPreview?: boolean;
+      _type: "fileBlock";
+      _key: string;
+    }
+>;
+
+export type Seo = {
+  _type: "seo";
   title?: string;
   description?: string;
-  path?: Slug;
+  image?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  };
+  noIndex?: boolean;
 };
 
-export type Page = {
-  _type: "page";
-  header?: string;
-  body?: Array<
-    | {
-        children?: Array<{
-          marks?: Array<string>;
-          text?: string;
-          _type: "span";
-          _key: string;
-        }>;
-        style?:
-          "normal" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "blockquote";
-        listItem?: "bullet" | "number";
-        markDefs?: Array<
-          | {
-              url?: string;
-              hoverText?: string;
-              shouldUseNewTab?: boolean;
-              _type: "urlLink";
-              _key: string;
-            }
-          | {
-              file?: FileLinkFile;
-              fileName?: string;
-              _type: "fileLink";
-              _key: string;
-            }
-        >;
-        level?: number;
-        _type: "block";
-        _key: string;
-      }
-    | {
-        imageFile?: ImageFile;
-        imageDescription?: string;
-        imageWidth?: number;
-        alignment?: "left" | "center" | "wrapLeft";
-        _type: "embeddedImage";
-        _key: string;
-      }
-    | {
-        file?: EmbeddedFileFile;
-        fileName?: string;
-        shouldRenderPdf?: boolean;
-        pdfHeight?: number;
-        _type: "embeddedFile";
-        _key: string;
-      }
-  >;
-};
-
-export type PagesReference = {
+export type HomeReference = {
   _ref: string;
   _type: "reference";
   _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "pages";
+  [internalGroqTypeReferenceTo]?: "home";
 };
 
-export type Navigation = {
+export type PageReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "page";
+};
+
+export type Link = {
+  _type: "link";
+  type?: "page" | "url" | "file" | "email" | "phone";
+  page?: HomeReference | PageReference;
+  url?: string;
+  openInNewTab?: boolean;
+  file?: {
+    asset?: SanityFileAssetReference;
+    media?: unknown;
+    _type: "file";
+  };
+  email?: string;
+  phone?: string;
+};
+
+export type Settings = {
   _id: string;
-  _type: "navigation";
+  _type: "settings";
   _createdAt: string;
   _updatedAt: string;
   _rev: string;
-  items?: Array<{
-    title?: string;
-    routes?: Array<{
-      title?: string;
-      page?: PagesReference;
-      _type: "subMenuItem";
-      _key: string;
-    }>;
-    _type: "menuItem";
+  title?: string;
+  footerText?: string;
+  logo?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  };
+  email?: string;
+  phone?: string;
+  socialLinks?: Array<{
+    platform?:
+      | "linkedin"
+      | "github"
+      | "instagram"
+      | "facebook"
+      | "youtube"
+      | "tiktok"
+      | "x"
+      | "bluesky"
+      | "mastodon"
+      | "website";
+    url?: string;
+    _type: "socialLink";
     _key: string;
   }>;
-};
-
-export type Pages = {
-  _id: string;
-  _type: "pages";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  metadata?: PageMeta;
-  content?: Page;
-};
-
-export type Slug = {
-  _type: "slug";
-  current?: string;
-  source?: string;
-};
-
-export type Index = {
-  _id: string;
-  _type: "index";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  content?: Page;
+  description?: string;
+  shareImage?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  };
 };
 
 export type SanityImageCrop = {
@@ -175,22 +187,68 @@ export type SanityImageHotspot = {
   width?: number;
 };
 
-export type Settings = {
+export type Navigation = {
   _id: string;
-  _type: "settings";
+  _type: "navigation";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  items?: Array<
+    | {
+        label?: string;
+        link?: Link;
+        _type: "navLink";
+        _key: string;
+      }
+    | {
+        label?: string;
+        links?: Array<{
+          label?: string;
+          link?: Link;
+          _type: "navLink";
+          _key: string;
+        }>;
+        _type: "navGroup";
+        _key: string;
+      }
+  >;
+};
+
+export type Page = {
+  _id: string;
+  _type: "page";
   _createdAt: string;
   _updatedAt: string;
   _rev: string;
   title?: string;
-  description?: string;
-  brandLogo?: {
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    _type: "image";
-  };
-  footerText?: string;
+  path?: Slug;
+  sections?: Array<
+    {
+      _key: string;
+    } & RichTextSection
+  >;
+  seo?: Seo;
+};
+
+export type Slug = {
+  _type: "slug";
+  current?: string;
+  source?: string;
+};
+
+export type Home = {
+  _id: string;
+  _type: "home";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title?: string;
+  sections?: Array<
+    {
+      _key: string;
+    } & RichTextSection
+  >;
+  seo?: Seo;
 };
 
 export type SanityReleaseMetadata = {
@@ -329,21 +387,23 @@ export type Geopoint = {
 };
 
 export type AllSanitySchemaTypes =
-  | SanityFileAssetReference
-  | FileLinkFile
   | SanityImageAssetReference
-  | ImageFile
-  | EmbeddedFileFile
-  | PageMeta
-  | Page
-  | PagesReference
-  | Navigation
-  | Pages
-  | Slug
-  | Index
+  | ImageBlockImage
+  | SanityFileAssetReference
+  | FileBlockFile
+  | RichTextSection
+  | RichText
+  | Seo
+  | HomeReference
+  | PageReference
+  | Link
+  | Settings
   | SanityImageCrop
   | SanityImageHotspot
-  | Settings
+  | Navigation
+  | Page
+  | Slug
+  | Home
   | SanityReleaseMetadata
   | SystemRelease
   | SanityImagePaletteSwatch
@@ -357,11 +417,11 @@ export type AllSanitySchemaTypes =
 
 // Source: lib/sanity/queries.ts
 // Variable: settingsQuery
-// Query: *[_type == "settings"][0]{title, description, brandLogo, footerText}
+// Query: *[_type == "settings"][0]{  title, description, logo, footerText, email, phone, shareImage,  socialLinks[]{_key, platform, url}}
 export type SettingsQueryResult = {
   title: string | null;
   description: string | null;
-  brandLogo: {
+  logo: {
     asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
@@ -369,67 +429,305 @@ export type SettingsQueryResult = {
     _type: "image";
   } | null;
   footerText: string | null;
-} | null;
-
-// Source: lib/sanity/queries.ts
-// Variable: pageQuery
-// Query: *[_type == "pages" && metadata.path.current == $path][0]{  metadata{title, description, "path": path.current},  content}
-export type PageQueryResult = {
-  metadata: {
-    title: string | null;
-    description: string | null;
-    path: string | null;
+  email: string | null;
+  phone: string | null;
+  shareImage: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
   } | null;
-  content: Page | null;
-} | null;
-
-// Source: lib/sanity/queries.ts
-// Variable: indexQuery
-// Query: *[_type == "index"][0]{content}
-export type IndexQueryResult = {
-  content: Page | null;
-} | null;
-
-// Source: lib/sanity/queries.ts
-// Variable: pageMetaQuery
-// Query: *[_type == "pages" && metadata.path.current == $path][0].metadata{title, description}
-export type PageMetaQueryResult = {
-  title: string | null;
-  description: string | null;
-} | null;
-
-// Source: lib/sanity/queries.ts
-// Variable: routesQuery
-// Query: *[_type == "navigation"][0]{  "items": items[]{    _key,    title,    "routes": routes[]{      _key,      title,      "path": page->metadata.path.current    }  }}
-export type RoutesQueryResult = {
-  items: Array<{
+  socialLinks: Array<{
     _key: string;
-    title: string | null;
-    routes: Array<{
-      _key: string;
-      title: string | null;
-      path: string | null;
-    }> | null;
+    platform:
+      | "bluesky"
+      | "facebook"
+      | "github"
+      | "instagram"
+      | "linkedin"
+      | "mastodon"
+      | "tiktok"
+      | "website"
+      | "x"
+      | "youtube"
+      | null;
+    url: string | null;
   }> | null;
 } | null;
 
 // Source: lib/sanity/queries.ts
+// Variable: pageQuery
+// Query: *[_type == "page" && path.current == $path][0]{  title,  sections[]{  ...,  _type == "richTextSection" => {content[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}}}  }}}}}
+export type PageQueryResult = {
+  title: string | null;
+  sections: Array<{
+    _key: string;
+    _type: "richTextSection";
+    content: Array<
+      | {
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "blockquote" | "h2" | "h3" | "h4" | "normal";
+          listItem?: "bullet" | "number";
+          markDefs: Array<{
+            _key: string;
+            _type: "link";
+            type: "email" | "file" | "page" | "phone" | "url" | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+            url: string | null;
+            openInNewTab: boolean | null;
+            file: {
+              asset?: SanityFileAssetReference;
+              media?: unknown;
+              _type: "file";
+            } | null;
+            email: string | null;
+            phone: string | null;
+          }> | null;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }
+      | {
+          file?: FileBlockFile;
+          title?: string;
+          showPreview?: boolean;
+          _type: "fileBlock";
+          _key: string;
+        }
+      | {
+          image?: ImageBlockImage;
+          alt?: string;
+          caption?: string;
+          size?: "full" | "large" | "medium" | "small";
+          alignment?: "center" | "left" | "wrapLeft";
+          _type: "imageBlock";
+          _key: string;
+        }
+    > | null;
+  }> | null;
+} | null;
+
+// Source: lib/sanity/queries.ts
+// Variable: homeQuery
+// Query: *[_type == "home"][0]{  title,  sections[]{  ...,  _type == "richTextSection" => {content[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}}}  }}}}}
+export type HomeQueryResult = {
+  title: string | null;
+  sections: Array<{
+    _key: string;
+    _type: "richTextSection";
+    content: Array<
+      | {
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "blockquote" | "h2" | "h3" | "h4" | "normal";
+          listItem?: "bullet" | "number";
+          markDefs: Array<{
+            _key: string;
+            _type: "link";
+            type: "email" | "file" | "page" | "phone" | "url" | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+            url: string | null;
+            openInNewTab: boolean | null;
+            file: {
+              asset?: SanityFileAssetReference;
+              media?: unknown;
+              _type: "file";
+            } | null;
+            email: string | null;
+            phone: string | null;
+          }> | null;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }
+      | {
+          file?: FileBlockFile;
+          title?: string;
+          showPreview?: boolean;
+          _type: "fileBlock";
+          _key: string;
+        }
+      | {
+          image?: ImageBlockImage;
+          alt?: string;
+          caption?: string;
+          size?: "full" | "large" | "medium" | "small";
+          alignment?: "center" | "left" | "wrapLeft";
+          _type: "imageBlock";
+          _key: string;
+        }
+    > | null;
+  }> | null;
+} | null;
+
+// Source: lib/sanity/queries.ts
+// Variable: pageMetaQuery
+// Query: *[_type == "page" && path.current == $path][0]{title, seo{title, description, image, noIndex}}
+export type PageMetaQueryResult = {
+  title: string | null;
+  seo: {
+    title: string | null;
+    description: string | null;
+    image: {
+      asset?: SanityImageAssetReference;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      _type: "image";
+    } | null;
+    noIndex: boolean | null;
+  } | null;
+} | null;
+
+// Source: lib/sanity/queries.ts
+// Variable: homeMetaQuery
+// Query: *[_type == "home"][0]{seo{title, description, image, noIndex}}
+export type HomeMetaQueryResult = {
+  seo: {
+    title: string | null;
+    description: string | null;
+    image: {
+      asset?: SanityImageAssetReference;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      _type: "image";
+    } | null;
+    noIndex: boolean | null;
+  } | null;
+} | null;
+
+// Source: lib/sanity/queries.ts
+// Variable: navigationQuery
+// Query: *[_type == "navigation"][0]{  "items": items[]{    _key,    _type,    _type == "navLink" => {      "label": coalesce(label, link.page->title),      link{  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}}    },    _type == "navGroup" => {      label,      "links": links[]{        _key,        "label": coalesce(label, link.page->title),        link{  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}}      }    }  }}
+export type NavigationQueryResult = {
+  items: Array<
+    | {
+        _key: string;
+        _type: "navGroup";
+        label: string | null;
+        links: Array<{
+          _key: string;
+          label: string | null;
+          link: {
+            type: "email" | "file" | "page" | "phone" | "url" | null;
+            url: string | null;
+            email: string | null;
+            phone: string | null;
+            file: {
+              asset?: SanityFileAssetReference;
+              media?: unknown;
+              _type: "file";
+            } | null;
+            openInNewTab: boolean | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+          } | null;
+        }> | null;
+      }
+    | {
+        _key: string;
+        _type: "navLink";
+        label: string | null;
+        link: {
+          type: "email" | "file" | "page" | "phone" | "url" | null;
+          url: string | null;
+          email: string | null;
+          phone: string | null;
+          file: {
+            asset?: SanityFileAssetReference;
+            media?: unknown;
+            _type: "file";
+          } | null;
+          openInNewTab: boolean | null;
+          page:
+            | {
+                _type: "home";
+                title: string | null;
+                path: null;
+              }
+            | {
+                _type: "page";
+                title: string | null;
+                path: string | null;
+              }
+            | null;
+        } | null;
+      }
+  > | null;
+} | null;
+
+// Source: lib/sanity/queries.ts
+// Variable: sitemapQuery
+// Query: {  "home": *[_type == "home"][0]{_updatedAt},  "pages": *[_type == "page" && defined(path.current) && seo.noIndex != true]{    "path": path.current,    _updatedAt  }}
+export type SitemapQueryResult = {
+  home: {
+    _updatedAt: string;
+  } | null;
+  pages: Array<{
+    path: string;
+    _updatedAt: string;
+  }>;
+};
+
+// Source: lib/sanity/queries.ts
 // Variable: pagePathsQuery
-// Query: *[_type == "pages" && defined(metadata.path.current)]{  "path": metadata.path.current,  _updatedAt}
-export type PagePathsQueryResult = Array<{
-  path: string;
-  _updatedAt: string;
-}>;
+// Query: *[_type == "page" && defined(path.current)].path.current
+export type PagePathsQueryResult = Array<string>;
 
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '*[_type == "settings"][0]{title, description, brandLogo, footerText}': SettingsQueryResult;
-    '\n*[_type == "pages" && metadata.path.current == $path][0]{\n  metadata{title, description, "path": path.current},\n  content\n}\n': PageQueryResult;
-    '*[_type == "index"][0]{content}': IndexQueryResult;
-    '\n*[_type == "pages" && metadata.path.current == $path][0].metadata{title, description}\n': PageMetaQueryResult;
-    '\n*[_type == "navigation"][0]{\n  "items": items[]{\n    _key,\n    title,\n    "routes": routes[]{\n      _key,\n      title,\n      "path": page->metadata.path.current\n    }\n  }\n}\n': RoutesQueryResult;
-    '\n*[_type == "pages" && defined(metadata.path.current)]{\n  "path": metadata.path.current,\n  _updatedAt\n}\n': PagePathsQueryResult;
+    '\n*[_type == "settings"][0]{\n  title, description, logo, footerText, email, phone, shareImage,\n  socialLinks[]{_key, platform, url}\n}\n': SettingsQueryResult;
+    '\n*[_type == "page" && path.current == $path][0]{\n  title,\n  sections[]{\n  ...,\n  _type == "richTextSection" => {content[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n}}\n}\n}\n': PageQueryResult;
+    '\n*[_type == "home"][0]{\n  title,\n  sections[]{\n  ...,\n  _type == "richTextSection" => {content[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n}}\n}\n}\n': HomeQueryResult;
+    '\n*[_type == "page" && path.current == $path][0]{title, seo{title, description, image, noIndex}}\n': PageMetaQueryResult;
+    '*[_type == "home"][0]{seo{title, description, image, noIndex}}': HomeMetaQueryResult;
+    '\n*[_type == "navigation"][0]{\n  "items": items[]{\n    _key,\n    _type,\n    _type == "navLink" => {\n      "label": coalesce(label, link.page->title),\n      link{\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}\n    },\n    _type == "navGroup" => {\n      label,\n      "links": links[]{\n        _key,\n        "label": coalesce(label, link.page->title),\n        link{\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}\n      }\n    }\n  }\n}\n': NavigationQueryResult;
+    '\n{\n  "home": *[_type == "home"][0]{_updatedAt},\n  "pages": *[_type == "page" && defined(path.current) && seo.noIndex != true]{\n    "path": path.current,\n    _updatedAt\n  }\n}\n': SitemapQueryResult;
+    '\n*[_type == "page" && defined(path.current)].path.current\n': PagePathsQueryResult;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

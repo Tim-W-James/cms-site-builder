@@ -11,8 +11,9 @@ import Footer from "@/components/Footer";
 import Navigation from "@/components/Nav";
 import { publicEnv } from "@/lib/env/public";
 import { getServerEnv } from "@/lib/env/server";
+import { toNavEntries } from "@/lib/navigation";
 import { liveWaitFor, SanityLive } from "@/lib/sanity/live";
-import { fetchRoutes, fetchSettings } from "@/lib/sanity/queries";
+import { fetchNavigation, fetchSettings } from "@/lib/sanity/queries";
 
 const { siteUrl, allowIndexing } = getServerEnv();
 
@@ -30,8 +31,8 @@ export const viewport: Viewport = {
 const SiteLayout = async ({ children }: { children: ReactNode }) => {
   const { isEnabled: isDraftMode } = await draftMode();
   const perspective = isDraftMode ? "drafts" : "published";
-  const [routes, settings] = await Promise.all([
-    fetchRoutes(perspective),
+  const [navigation, settings] = await Promise.all([
+    fetchNavigation(perspective),
     fetchSettings(perspective),
   ]);
   const siteTitle = settings.title ?? "Title";
@@ -43,7 +44,7 @@ const SiteLayout = async ({ children }: { children: ReactNode }) => {
           {isDraftMode ? <AlertBanner /> : null}
           <Navigation
             brand={
-              settings.brandLogo?.asset ? (
+              settings.logo?.asset ? (
                 <Image
                   alt={siteTitle}
                   className="h-10 w-auto"
@@ -52,17 +53,17 @@ const SiteLayout = async ({ children }: { children: ReactNode }) => {
                   height={40}
                   loading="eager"
                   projectId={publicEnv.projectId}
-                  src={settings.brandLogo}
+                  src={settings.logo}
                 />
               ) : (
                 siteTitle
               )
             }
-            routes={routes}
+            entries={toNavEntries(navigation)}
           />
         </header>
         <main className="grow">{children}</main>
-        <Footer footerText={settings.footerText} siteTitle={siteTitle} />
+        <Footer settings={settings} siteTitle={siteTitle} />
         <SanityLive includeDrafts={isDraftMode} waitFor={liveWaitFor} />
         {isDraftMode ? <VisualEditing /> : <SpeedInsights />}
       </body>

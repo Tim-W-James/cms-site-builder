@@ -8,6 +8,6 @@ import { fetchPagePaths } from "@/lib/sanity/queries";
 export const fetchPageParams = async () => {
   const paths = await fetchPagePaths();
   return paths.length > 0
-    ? paths.map(({ path }) => ({ path }))
+    ? paths.map((path) => ({ path }))
     : [{ path: "__placeholder" }];
 };

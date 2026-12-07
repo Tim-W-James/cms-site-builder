@@ -3,11 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
-import type { Routes } from "@/lib/sanity/queries";
+import SmartLink from "@/components/SmartLink";
+import type { NavEntry, NavLinkEntry } from "@/lib/navigation";
 
-type NavLink = { key: string; title: string; href: string };
-
-const toHref = (path: string | null | undefined) => `/${path ?? ""}`;
+const isCurrent = ({ to }: NavLinkEntry, pathname: string) =>
+  to.kind === "internal" && to.href === pathname;
 
 const linkClassName = (isActive: boolean) =>
   `block rounded-md px-3 py-2 hover:bg-muted ${isActive ? "font-semibold text-primary" : ""}`;
@@ -16,31 +16,31 @@ const NavItemLink = ({
   link,
   pathname,
 }: {
-  link: NavLink;
+  link: NavLinkEntry;
   pathname: string;
 }) => {
-  const isActive = pathname === link.href;
+  const isActive = isCurrent(link, pathname);
   return (
     <li>
-      <Link
-        aria-current={isActive ? "page" : undefined}
+      <SmartLink
         className={linkClassName(isActive)}
-        href={link.href}
+        isCurrentPage={isActive}
+        to={link.to}
       >
-        {link.title}
-      </Link>
+        {link.label}
+      </SmartLink>
     </li>
   );
 };
 
 /** A dropdown that closes on outside clicks and Escape, like a native menu. */
 const NavGroup = ({
-  title,
+  label,
   links,
   pathname,
 }: {
-  title: string;
-  links: NavLink[];
+  label: string;
+  links: NavLinkEntry[];
   pathname: string;
 }) => {
   const detailsRef = useRef<HTMLDetailsElement>(null);
@@ -71,14 +71,14 @@ const NavGroup = ({
     };
   }, []);
 
-  const isActive = links.some(({ href }) => href === pathname);
+  const isActive = links.some((link) => isCurrent(link, pathname));
   return (
     <li>
       <details className="group relative" name="nav-group" ref={detailsRef}>
         <summary
           className={`${linkClassName(isActive)} flex cursor-pointer list-none items-center gap-1 [&::-webkit-details-marker]:hidden`}
         >
-          {title}
+          {label}
           <span
             aria-hidden="true"
             className="text-xs transition-transform group-open:rotate-180"
@@ -97,10 +97,10 @@ const NavGroup = ({
 };
 
 const Navigation = ({
-  routes,
+  entries,
   brand,
 }: {
-  routes: Routes;
+  entries: NavEntry[];
   /** Rendered as the home link, e.g. the site logo or title. */
   brand: ReactNode;
 }) => {
@@ -145,37 +145,18 @@ const Navigation = ({
             className="flex flex-col gap-1 pt-2 lg:flex-row lg:pt-0"
             key={pathname}
           >
-            <NavItemLink
-              link={{ key: "home", title: "Home", href: "/" }}
-              pathname={pathname}
-            />
-            {routes.items?.map((item) => {
-              const title = item.title ?? "Untitled";
-              const links = (item.routes ?? []).map((route) => ({
-                key: route._key,
-                title: route.title ?? "Untitled",
-                href: toHref(route.path),
-              }));
-              const [firstLink] = links;
-
-              if (links.length > 1) {
-                return (
-                  <NavGroup
-                    key={item._key}
-                    links={links}
-                    pathname={pathname}
-                    title={title}
-                  />
-                );
-              }
-              return (
-                <NavItemLink
-                  key={item._key}
-                  link={{ key: item._key, title, href: firstLink?.href ?? "/" }}
+            {entries.map((entry) =>
+              entry.kind === "group" ? (
+                <NavGroup
+                  key={entry.key}
+                  label={entry.label}
+                  links={entry.links}
                   pathname={pathname}
                 />
-              );
-            })}
+              ) : (
+                <NavItemLink key={entry.key} link={entry} pathname={pathname} />
+              ),
+            )}
           </ul>
         </div>
       </div>

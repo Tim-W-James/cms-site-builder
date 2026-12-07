@@ -15,18 +15,18 @@ export const presentation = () =>
     },
     resolve: {
       mainDocuments: defineDocuments([
-        { route: "/", type: "index" },
+        { route: "/", type: "home" },
         {
           route: "/:path",
-          filter: `_type == "pages" && metadata.path.current == $path`,
+          filter: `_type == "page" && path.current == $path`,
         },
       ]),
       locations: {
-        index: defineLocations({
+        home: defineLocations({
           locations: [{ title: "Home", href: "/" }],
         }),
-        pages: defineLocations({
-          select: { title: "metadata.title", path: "metadata.path.current" },
+        page: defineLocations({
+          select: { title: "title", path: "path.current" },
           resolve: (doc) =>
             doc?.path
               ? {
@@ -37,11 +37,11 @@ export const presentation = () =>
               : null,
         }),
         navigation: defineLocations({
-          message: "Navigation is displayed on every page",
+          message: "The menu is displayed on every page",
           tone: "positive",
         }),
         settings: defineLocations({
-          message: "Settings are used for every page's metadata",
+          message: "Settings are used on every page",
           tone: "positive",
         }),
       },

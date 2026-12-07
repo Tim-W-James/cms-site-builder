@@ -1,0 +1,125 @@
+import { DocumentPdfIcon } from "@sanity/icons/DocumentPdf";
+import { ImageIcon } from "@sanity/icons/Image";
+import { defineArrayMember, defineField, defineType } from "sanity";
+
+/** Rich text with headings, links, images and files, used inside sections. */
+export default defineType({
+  name: "richText",
+  title: "Rich text",
+  type: "array",
+  of: [
+    defineArrayMember({
+      type: "block",
+      // The page title is the only top-level heading, so H1 isn't offered
+      styles: [
+        { title: "Normal", value: "normal" },
+        { title: "Heading", value: "h2" },
+        { title: "Subheading", value: "h3" },
+        { title: "Small heading", value: "h4" },
+        { title: "Quote", value: "blockquote" },
+      ],
+      marks: {
+        decorators: [
+          { title: "Bold", value: "strong" },
+          { title: "Italic", value: "em" },
+          { title: "Underline", value: "underline" },
+        ],
+        annotations: [defineArrayMember({ name: "link", type: "link" })],
+      },
+    }),
+    defineArrayMember({
+      name: "imageBlock",
+      title: "Image",
+      type: "object",
+      icon: ImageIcon,
+      fields: [
+        defineField({
+          name: "image",
+          title: "Image",
+          type: "image",
+          options: { hotspot: true },
+          validation: (rule) => rule.required(),
+        }),
+        defineField({
+          name: "alt",
+          title: "Image description",
+          description:
+            'Describe what the image shows, e.g. "Jane presenting at a conference". Read aloud to visitors using screen readers and used by search engines.',
+          type: "string",
+          validation: (rule) => rule.required(),
+        }),
+        defineField({
+          name: "caption",
+          title: "Caption",
+          description: "Optional text shown under the image.",
+          type: "string",
+        }),
+        defineField({
+          name: "size",
+          title: "Size",
+          type: "string",
+          options: {
+            list: [
+              { title: "Small", value: "small" },
+              { title: "Medium", value: "medium" },
+              { title: "Large", value: "large" },
+              { title: "Full width", value: "full" },
+            ],
+            layout: "radio",
+            direction: "horizontal",
+          },
+          initialValue: "large",
+        }),
+        defineField({
+          name: "alignment",
+          title: "Position",
+          type: "string",
+          options: {
+            list: [
+              { title: "Left", value: "left" },
+              { title: "Centre", value: "center" },
+              { title: "Left, with text beside it", value: "wrapLeft" },
+            ],
+            layout: "radio",
+          },
+          initialValue: "left",
+        }),
+      ],
+      preview: {
+        select: { title: "alt", subtitle: "caption", media: "image" },
+      },
+    }),
+    defineArrayMember({
+      name: "fileBlock",
+      title: "File",
+      type: "object",
+      icon: DocumentPdfIcon,
+      fields: [
+        defineField({
+          name: "file",
+          title: "File",
+          type: "file",
+          validation: (rule) => rule.required(),
+        }),
+        defineField({
+          name: "title",
+          title: "File name",
+          description:
+            'Shown to visitors and used as the downloaded file\'s name, e.g. "Jane Smith CV".',
+          type: "string",
+        }),
+        defineField({
+          name: "showPreview",
+          title: "Show PDF on the page",
+          description:
+            "For PDFs, display the document on the page instead of only a download link.",
+          type: "boolean",
+          initialValue: true,
+        }),
+      ],
+      preview: {
+        select: { title: "title", subtitle: "file.asset.originalFilename" },
+      },
+    }),
+  ],
+});
