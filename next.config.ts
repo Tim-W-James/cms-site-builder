@@ -1,0 +1,18 @@
+import type { NextConfig } from "next";
+import { sanity } from "next-sanity/live/cache-life";
+
+const config: NextConfig = {
+  cacheComponents: true,
+  partialPrefetching: true,
+  // Sanity Live revalidates cache tags as content changes, so cached entries
+  // can otherwise live indefinitely.
+  cacheLife: { default: sanity },
+  // Memoises client components automatically. `experimental.turbopackRustReactCompiler`
+  // swaps in the faster native implementation once it's stable.
+  reactCompiler: true,
+  images: {
+    remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io" }],
+  },
+};
+
+export default config;

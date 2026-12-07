@@ -6,7 +6,7 @@ export const singletonPlugin = definePlugin<{ type: string[] }>(({ type }) => ({
     newDocumentOptions: (prev, { creationContext }) => {
       if (creationContext.type === "global") {
         return prev.filter(
-          (templateItem) => !type.includes(templateItem.templateId)
+          (templateItem) => !type.includes(templateItem.templateId),
         );
       }
 

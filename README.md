@@ -110,10 +110,13 @@
   - Create pages with rich text editors
   - Add images, embedded PDFs, and files to be served and optimised by Next js
   - Custom navigation and dynamic page routes
-  - Preview draft changes in Sanity Studio or at `https://SITE_URL/api/preview`
-  - ISR (Incremental Static Regeneration) for published changes, without
-    requiring a manual rebuild
-- Built with Next js for static site generation and integrations with Sanity
+  - Preview draft changes live with click-to-edit overlays in the Studio's
+    Presentation tool
+  - Published changes appear without a manual rebuild, via the Sanity Live
+    Content API and Next.js Cache Components
+  - Generated sitemap, robots.txt, canonical URLs and Open Graph metadata
+- Built with the Next.js App Router for static generation and integrations with
+  Sanity
 - Unstyled Bootstrap starter that can be customised to display content from the
   CMS as desired
 
@@ -136,9 +139,6 @@ Future plans:
   - Customise the base theme from within the CMS and create a dark theme
   - Icons
 - Better type safety for the CMS schemas
-- Additional runtime type checking on the frontend for the CMS data. Currently,
-  the rich text content (using portable text) has runtime type checking, but
-  this needs to be done for other schemas
 
 See the [open issues](https://github.com/Tim-W-James/cms-site-builder/issues)
 for a list of proposed features (and known issues).

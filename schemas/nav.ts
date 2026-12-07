@@ -1,4 +1,4 @@
-import { MasterDetailIcon } from "@sanity/icons";
+import { MasterDetailIcon } from "@sanity/icons/MasterDetail";
 import { defineType } from "sanity";
 
 export default defineType({

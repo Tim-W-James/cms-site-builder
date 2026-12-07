@@ -1,19 +1,20 @@
-import { PortableTextComponents } from "@portabletext/react";
-import clsx from "clsx";
+import type { InferComponents } from "next-sanity";
+import type { PageBody } from "@/lib/sanity/queries";
 
-import FileComponent from "./../portableText/FileComponent";
-import ImageComponent from "./../portableText/ImageComponent";
+import FileComponent from "./FileComponent";
 import FileLink from "./FileLink";
+import ImageComponent from "./ImageComponent";
 import UrlLink from "./UrlLink";
 
-const PortableTextRenderer: PortableTextComponents = {
+/** Type-checked against the custom block and annotation types in the page schema. */
+const PortableTextRenderer = {
   types: {
     embeddedImage: ImageComponent,
     embeddedFile: FileComponent,
   },
   block: {
     blockquote: ({ children }) => (
-      <blockquote className={clsx("blockquote")}>{children}</blockquote>
+      <blockquote className="blockquote">{children}</blockquote>
     ),
   },
   marks: {
@@ -33,5 +34,5 @@ const PortableTextRenderer: PortableTextComponents = {
     bullet: ({ children }) => <li>{children}</li>,
     number: ({ children }) => <li>{children}</li>,
   },
-};
+} satisfies InferComponents<PageBody>;
 export default PortableTextRenderer;
