@@ -57,6 +57,8 @@ export default defineType({
         defineField({
           name: "size",
           title: "Size",
+          description:
+            "How wide the image appears on large screens. Phones always show images full width.",
           type: "string",
           options: {
             list: [
@@ -73,6 +75,8 @@ export default defineType({
         defineField({
           name: "alignment",
           title: "Position",
+          description:
+            "Text beside the image works best with Small or Medium images.",
           type: "string",
           options: {
             list: [

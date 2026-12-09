@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import CmsPage from "@/components/CmsPage";
+import JsonLd from "@/components/JsonLd";
+import { getServerEnv } from "@/lib/env/server";
+import { homeJsonLd } from "@/lib/jsonLd";
 import { buildPageMetadata } from "@/lib/metadata";
+import { imageUrl } from "@/lib/sanity/image";
 import { fetchHomeMeta, fetchSettings } from "@/lib/sanity/queries";
+
+const logoWidth = 600;
 
 export const generateMetadata = async (): Promise<Metadata> => {
   const [settings, homeMeta] = await Promise.all([
@@ -11,5 +17,33 @@ export const generateMetadata = async (): Promise<Metadata> => {
   return buildPageMetadata({ settings, seo: homeMeta?.seo });
 };
 
-const HomePage = () => <CmsPage />;
+const HomePage = async () => {
+  const settings = await fetchSettings();
+  const siteName = settings.title ?? "Title";
+  const isOrganization = settings.ownerType === "organization";
+  return (
+    <>
+      <JsonLd
+        data={homeJsonLd({
+          siteUrl: getServerEnv().siteUrl,
+          siteName,
+          description: settings.description,
+          owner: {
+            type: isOrganization ? "organization" : "person",
+            name: settings.ownerName ?? siteName,
+            email: settings.email,
+            phone: settings.phone,
+            logoUrl: isOrganization
+              ? imageUrl(settings.logo, logoWidth)
+              : undefined,
+            profileUrls: (settings.socialLinks ?? []).flatMap(({ url }) =>
+              url ? [url] : [],
+            ),
+          },
+        })}
+      />
+      <CmsPage />
+    </>
+  );
+};
 export default HomePage;

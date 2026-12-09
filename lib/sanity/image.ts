@@ -24,3 +24,24 @@ export const shareImageUrl = (image: ImageWithAsset | null | undefined) =>
         .withOptions({ ...shareImageSize, fit: "crop", format: "jpg" })
         .url()
     : undefined;
+
+/** An image scaled to a width, e.g. a logo for structured data. */
+export const imageUrl = (
+  image: ImageWithAsset | null | undefined,
+  width: number,
+) => (image?.asset ? builder.image(image).width(width).url() : undefined);
+
+/**
+ * A square PNG for favicons and app icons. Non-square images such as wide
+ * logos are padded rather than cropped, or `undefined` without an image.
+ */
+export const squareImageUrl = (
+  image: ImageWithAsset | null | undefined,
+  size: number,
+) =>
+  image?.asset
+    ? builder
+        .image(image)
+        .withOptions({ width: size, height: size, fit: "fill", format: "png" })
+        .url()
+    : undefined;

@@ -1,5 +1,7 @@
 import { SearchIcon } from "@sanity/icons/Search";
 import { defineField, defineType } from "sanity";
+import { isAdvancedMode } from "@/plugins/advancedMode";
+import SeoInput from "@/schemas/fields/SeoInput";
 
 /** Shared expectation-setting copy: edits are live immediately, search results are not. */
 export const searchUpdateNote =
@@ -11,6 +13,7 @@ export default defineType({
   type: "object",
   icon: SearchIcon,
   options: { collapsible: false },
+  components: { input: SeoInput },
   fields: [
     defineField({
       name: "title",
@@ -56,6 +59,8 @@ export default defineType({
         "Asks search engines not to list this page. Pages already listed can take weeks to disappear. Visitors with the link can still open it.",
       type: "boolean",
       initialValue: false,
+      // Stays visible once switched on, so editors can see why a page isn't in search results
+      hidden: ({ value }) => !(value || isAdvancedMode()),
     }),
   ],
 });

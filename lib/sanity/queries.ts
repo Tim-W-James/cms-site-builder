@@ -1,4 +1,5 @@
 import { defineQuery, type StegaCleaned } from "next-sanity";
+import { clientSectionFields } from "@/client/sections/queries";
 import {
   type FetchOptions,
   sanityFetchClean,
@@ -19,17 +20,67 @@ const richTextFields = `
   }
 `;
 
+const buttonFields = `..., link{${linkFields}}`;
+
+const postListFields = `
+  _id, _type, title, "path": path.current, publishedAt,
+  "summary": excerpt, coverImage, tags
+`;
+
+const projectListFields = `
+  _id, _type, title, "path": path.current, when,
+  summary, coverImage, tags
+`;
+
+const latestPosts = `*[_type == "post" && defined(path.current)] | order(publishedAt desc)`;
+const latestProjects = `*[_type == "project" && defined(path.current)] | order(_createdAt desc)`;
+
+const contactFields = "email, phone, socialLinks[]{_key, platform, url}";
+
+/** Dereferences links in every section type; other fields pass through. */
 const sectionsFields = `
   ...,
-  _type == "richTextSection" => {content[]{${richTextFields}}}
+  _type == "heroSection" => {buttons[]{${buttonFields}}},
+  _type == "richTextSection" => {content[]{${richTextFields}}},
+  _type == "imageTextSection" => {
+    text[]{${richTextFields}},
+    buttons[]{${buttonFields}}
+  },
+  _type == "cardGridSection" => {
+    intro[]{${richTextFields}},
+    cards[]{..., text[]{${richTextFields}}, link{${linkFields}}},
+    "items": select(
+      source == "posts" => ${latestPosts}[0...12]{${postListFields}},
+      source == "projects" => ${latestProjects}[0...12]{${projectListFields}}
+    )
+  },
+  _type == "callToActionSection" => {
+    text[]{${richTextFields}},
+    buttons[]{${buttonFields}}
+  },
+  _type == "gallerySection" => {intro[]{${richTextFields}}},
+  _type == "faqSection" => {
+    intro[]{${richTextFields}},
+    items[]{..., answer[]{${richTextFields}}}
+  },
+  _type == "timelineSection" => {
+    intro[]{${richTextFields}},
+    entries[]{..., description[]{${richTextFields}}}
+  },
+  _type == "contactSection" => {
+    intro[]{${richTextFields}},
+    "contact": *[_type == "settings"][0]{${contactFields}}
+  },
+  ${clientSectionFields}
 `;
 
 const seoFields = "seo{title, description, image, noIndex}";
 
 const settingsQuery = defineQuery(`
 *[_type == "settings"][0]{
-  title, description, logo, footerText, email, phone, shareImage,
-  socialLinks[]{_key, platform, url}
+  title, description, logo, favicon, footerText, email, phone, shareImage,
+  language, theme, socialLinks[]{_key, platform, url},
+  ownerType, ownerName, googleSiteVerification
 }
 `);
 
@@ -77,11 +128,59 @@ const navigationQuery = defineQuery(`
 const sitemapQuery = defineQuery(`
 {
   "home": *[_type == "home"][0]{_updatedAt},
-  "pages": *[_type == "page" && defined(path.current) && seo.noIndex != true]{
-    "path": path.current,
-    _updatedAt
-  }
+  "documents": *[
+    _type in ["page", "post", "project"] &&
+    defined(path.current) &&
+    seo.noIndex != true
+  ]{_type, "path": path.current, _updatedAt}
 }
+`);
+
+const postsQuery = defineQuery(`${latestPosts}{${postListFields}}`);
+
+const postQuery = defineQuery(`
+*[_type == "post" && path.current == $path][0]{
+  title, publishedAt, excerpt, coverImage, tags,
+  content[]{${richTextFields}}
+}
+`);
+
+const postMetaQuery = defineQuery(`
+*[_type == "post" && path.current == $path][0]{
+  title, excerpt, publishedAt, _updatedAt, coverImage, ${seoFields}
+}
+`);
+
+const postPathsQuery = defineQuery(`
+*[_type == "post" && defined(path.current)].path.current
+`);
+
+const projectsQuery = defineQuery(`${latestProjects}{${projectListFields}}`);
+
+const projectQuery = defineQuery(`
+*[_type == "project" && path.current == $path][0]{
+  title, summary, coverImage, when, client, tags,
+  link{${linkFields}},
+  content[]{${richTextFields}}
+}
+`);
+
+const projectMetaQuery = defineQuery(`
+*[_type == "project" && path.current == $path][0]{
+  title, summary, coverImage, ${seoFields}
+}
+`);
+
+const projectPathsQuery = defineQuery(`
+*[_type == "project" && defined(path.current)].path.current
+`);
+
+const redirectQuery = defineQuery(`
+*[_type == "redirect" && from == $path][0]{isPermanent, to{${linkFields}}}
+`);
+
+const sharedFileQuery = defineQuery(`
+*[_type == "sharedFile" && name.current == $name][0].file
 `);
 
 const pagePathsQuery = defineQuery(`
@@ -95,11 +194,17 @@ export const fetchSettings = async (
     title: null,
     description: null,
     logo: null,
+    favicon: null,
     footerText: null,
     email: null,
     phone: null,
     shareImage: null,
+    language: null,
+    theme: null,
     socialLinks: null,
+    ownerType: null,
+    ownerName: null,
+    googleSiteVerification: null,
   };
 
 /** Fetches a page by path, or the home page when `path` is omitted. */
@@ -125,6 +230,35 @@ export const fetchNavigation = async (
 
 export const fetchSitemapEntries = () =>
   sanityFetchClean({ query: sitemapQuery });
+
+export const fetchRedirect = (path: string) =>
+  sanityFetchClean({ query: redirectQuery, params: { path } });
+
+export const fetchSharedFile = (name: string) =>
+  sanityFetchClean({ query: sharedFileQuery, params: { name } });
+
+export const fetchPosts = (options: FetchOptions) =>
+  sanityFetchContent({ query: postsQuery, ...options });
+
+export const fetchPost = (path: string, options: FetchOptions) =>
+  sanityFetchContent({ query: postQuery, params: { path }, ...options });
+
+export const fetchPostMeta = (path: string) =>
+  sanityFetchClean({ query: postMetaQuery, params: { path } });
+
+export const fetchPostPaths = () => sanityFetchClean({ query: postPathsQuery });
+
+export const fetchProjects = (options: FetchOptions) =>
+  sanityFetchContent({ query: projectsQuery, ...options });
+
+export const fetchProject = (path: string, options: FetchOptions) =>
+  sanityFetchContent({ query: projectQuery, params: { path }, ...options });
+
+export const fetchProjectMeta = (path: string) =>
+  sanityFetchClean({ query: projectMetaQuery, params: { path } });
+
+export const fetchProjectPaths = () =>
+  sanityFetchClean({ query: projectPathsQuery });
 
 export const fetchPagePaths = () => sanityFetchClean({ query: pagePathsQuery });
 

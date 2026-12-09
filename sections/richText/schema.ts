@@ -1,5 +1,6 @@
 import { TextIcon } from "@sanity/icons/Text";
 import { defineField, defineType } from "sanity";
+import { styleField } from "@/sections/fields";
 
 type PreviewBlock = { _type?: string; children?: { text?: string }[] };
 
@@ -22,6 +23,7 @@ export default defineType({
       title: "Content",
       type: "richText",
     }),
+    styleField({ width: "narrow" }),
   ],
   preview: {
     select: { content: "content" },

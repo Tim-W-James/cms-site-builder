@@ -23,6 +23,7 @@ const OpenGraphImage = async ({
     title: pageMeta?.seo?.title ?? pageMeta?.title ?? siteTitle,
     description: pageMeta?.seo?.description ?? settings.description,
     siteTitle,
+    theme: settings.theme,
     imageUrl: shareImageUrl(pageMeta?.seo?.image ?? settings.shareImage),
   });
 };

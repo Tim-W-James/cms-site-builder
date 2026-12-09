@@ -1,27 +1,33 @@
 import type { Metadata } from "next";
 import type { Seo, Settings } from "@/lib/sanity/queries";
+import { documentTitle } from "@/lib/seo";
 
 /**
- * Metadata for the home page (no `path`) or a page. Page titles are suffixed
- * with the website name; the home page uses its search title or the website
- * name alone.
+ * Metadata for the home page (no `path`), a page, post or project, where
+ * `path` is the address without a leading slash, e.g. `blog/hello`. Titles
+ * are suffixed with the website name, except the home page's.
  */
 export const buildPageMetadata = ({
   settings,
   seo,
   pageTitle,
   path,
+  publishedTime,
 }: {
   settings: Settings;
   seo?: Seo | null;
   pageTitle?: string | null;
   path?: string;
+  /** Marks the page as an article, e.g. a blog post. */
+  publishedTime?: string | null;
 }): Metadata => {
   const siteTitle = settings.title ?? "Title";
-  const title =
-    path === undefined
-      ? (seo?.title ?? siteTitle)
-      : `${seo?.title ?? pageTitle ?? siteTitle} | ${siteTitle}`;
+  const title = documentTitle({
+    siteTitle,
+    seoTitle: seo?.title,
+    pageTitle,
+    isHome: path === undefined,
+  });
   const description = seo?.description ?? settings.description ?? "Description";
   const canonical = path ? `/${path}` : "/";
 
@@ -35,7 +41,9 @@ export const buildPageMetadata = ({
       description,
       url: canonical,
       siteName: siteTitle,
-      type: "website",
+      ...(publishedTime
+        ? { type: "article", publishedTime }
+        : { type: "website" }),
     },
     // Images come from the `opengraph-image` route files
     twitter: { card: "summary_large_image", title, description },

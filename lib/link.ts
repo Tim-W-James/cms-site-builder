@@ -1,4 +1,5 @@
 import { stegaClean } from "@sanity/client/stega";
+import { blogIndexHref, documentHref, projectsIndexHref } from "@/lib/routes";
 import { resolveFileAsset } from "@/lib/sanity/fileUrl";
 
 /** What a `link` can point to, in the order editors see the options. */
@@ -8,6 +9,8 @@ export const linkTypes = [
   { title: "A file", value: "file" },
   { title: "An email address", value: "email" },
   { title: "A phone number", value: "phone" },
+  { title: "Your blog's main page", value: "blog" },
+  { title: "Your portfolio's main page", value: "projects" },
 ] as const;
 
 export type LinkType = (typeof linkTypes)[number]["value"];
@@ -49,11 +52,14 @@ export const resolveLink = (
   const { type, page, url, email, phone, file, openInNewTab } =
     stegaClean(link);
   switch (type) {
-    case "page":
-      if (page?._type === "home") {
-        return { kind: "internal", href: "/" };
-      }
-      return page?.path ? { kind: "internal", href: `/${page.path}` } : null;
+    case "page": {
+      const href = page ? documentHref(page._type, page.path) : undefined;
+      return href ? { kind: "internal", href } : null;
+    }
+    case "blog":
+      return { kind: "internal", href: blogIndexHref };
+    case "projects":
+      return { kind: "internal", href: projectsIndexHref };
     case "url":
       return url ? external(url, openInNewTab ?? false) : null;
     case "email":

@@ -1,6 +1,19 @@
 import type { StructureResolver } from "sanity/structure";
+import { isAdvancedMode } from "@/plugins/advancedMode";
+import { siteConfig } from "@/site.config";
 
-const listedTypeNames = new Set(["home", "page", "navigation", "settings"]);
+const listedTypeNames = new Set([
+  "home",
+  "page",
+  "navigation",
+  "settings",
+  "redirect",
+  "sharedFile",
+  "post",
+  "project",
+]);
+
+const { blog, projects } = siteConfig.modules;
 
 /**
  * Pages first, then site-wide documents. Types added later (e.g. for a
@@ -12,9 +25,19 @@ export const structure: StructureResolver = (S) =>
     .items([
       S.listItem().singleton("home"),
       S.documentTypeListItem("page").title("Pages"),
+      ...(blog.enabled
+        ? [S.documentTypeListItem("post").title(blog.title)]
+        : []),
+      ...(projects.enabled
+        ? [S.documentTypeListItem("project").title(projects.title)]
+        : []),
+      S.documentTypeListItem("sharedFile").title("Files"),
       S.divider(),
       S.listItem().singleton("navigation"),
       S.listItem().singleton("settings"),
+      ...(isAdvancedMode()
+        ? [S.documentTypeListItem("redirect").title("Redirects")]
+        : []),
       ...S.documentTypeListItems().filter((listItem) => {
         const id = listItem.getId();
         return id !== undefined && !listedTypeNames.has(id);

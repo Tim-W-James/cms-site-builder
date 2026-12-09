@@ -12,20 +12,39 @@ import Navigation from "@/components/Nav";
 import { publicEnv } from "@/lib/env/public";
 import { getServerEnv } from "@/lib/env/server";
 import { toNavEntries } from "@/lib/navigation";
+import { squareImageUrl } from "@/lib/sanity/image";
 import { liveWaitFor, SanityLive } from "@/lib/sanity/live";
 import { fetchNavigation, fetchSettings } from "@/lib/sanity/queries";
+import { extractVerificationToken } from "@/lib/seo";
+import { resolveTheme } from "@/lib/theme/resolveTheme";
+import { themeColors, themeToCss } from "@/lib/theme/themeToCss";
+import { siteConfig } from "@/site.config";
+import { fontVariablesClassName } from "./fonts";
 
-const { siteUrl, allowIndexing } = getServerEnv();
-
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  manifest: "/favicon/site.webmanifest",
-  icons: { icon: "/favicon/favicon.ico" },
-  robots: allowIndexing ? undefined : { index: false, follow: false },
+export const generateMetadata = async (): Promise<Metadata> => {
+  const { siteUrl, allowIndexing } = getServerEnv();
+  const settings = await fetchSettings();
+  const icon = settings.favicon ?? settings.logo;
+  return {
+    metadataBase: new URL(siteUrl),
+    icons: {
+      icon: squareImageUrl(icon, 64) ?? "/favicon/favicon.ico",
+      apple: squareImageUrl(icon, 180),
+    },
+    robots: allowIndexing ? undefined : { index: false, follow: false },
+    verification: {
+      google: extractVerificationToken(settings.googleSiteVerification),
+    },
+    // Lets feed readers find the blog from any page
+    alternates: siteConfig.modules.blog.enabled
+      ? { types: { "application/rss+xml": "/blog/rss.xml" } }
+      : undefined,
+  };
 };
 
-export const viewport: Viewport = {
-  themeColor: "#000",
+export const generateViewport = async (): Promise<Viewport> => {
+  const { theme } = await fetchSettings();
+  return { themeColor: themeColors(resolveTheme(theme)) };
 };
 
 const SiteLayout = async ({ children }: { children: ReactNode }) => {
@@ -38,7 +57,11 @@ const SiteLayout = async ({ children }: { children: ReactNode }) => {
   const siteTitle = settings.title ?? "Title";
 
   return (
-    <html lang="en">
+    <html className={fontVariablesClassName} lang={settings.language ?? "en"}>
+      <head>
+        {/* Applies the theme chosen in Settings; values are sanitised by resolveTheme */}
+        <style>{themeToCss(resolveTheme(settings.theme))}</style>
+      </head>
       <body className="flex min-h-screen flex-col">
         <header>
           {isDraftMode ? <AlertBanner /> : null}

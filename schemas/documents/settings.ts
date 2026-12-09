@@ -1,6 +1,7 @@
 import { CogIcon } from "@sanity/icons/Cog";
 import { defineArrayMember, defineField, defineType } from "sanity";
 import { socialPlatforms } from "@/lib/socialPlatforms";
+import { hiddenUnlessAdvanced, isAdvancedMode } from "@/plugins/advancedMode";
 import { searchUpdateNote } from "@/schemas/objects/seo";
 
 export default defineType({
@@ -27,6 +28,25 @@ export default defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: "language",
+      title: "Language",
+      description:
+        "The language your website is written in, used by browsers, screen readers and search engines.",
+      type: "string",
+      group: "general",
+      options: {
+        list: [
+          { title: "English", value: "en" },
+          { title: "English (Australia)", value: "en-AU" },
+          { title: "English (United Kingdom)", value: "en-GB" },
+          { title: "English (United States)", value: "en-US" },
+          { title: "English (New Zealand)", value: "en-NZ" },
+        ],
+      },
+      initialValue: "en",
+      hidden: hiddenUnlessAdvanced,
+    }),
+    defineField({
       name: "footerText",
       title: "Footer text",
       description:
@@ -35,10 +55,26 @@ export default defineType({
       group: "general",
     }),
     defineField({
+      name: "theme",
+      title: "Theme",
+      description:
+        "Colours and fonts for the whole website. Use Presentation to preview a change before publishing.",
+      type: "theme",
+      group: "branding",
+    }),
+    defineField({
       name: "logo",
       title: "Logo",
       description:
         "Shown in the menu instead of the website name. A wide image with a transparent background works best.",
+      type: "image",
+      group: "branding",
+    }),
+    defineField({
+      name: "favicon",
+      title: "Browser tab icon",
+      description:
+        "The small icon in browser tabs and bookmarks. A simple square image works best; leave blank to use the logo. Browsers keep the old icon for a while after it changes.",
       type: "image",
       group: "branding",
     }),
@@ -104,6 +140,39 @@ export default defineType({
             "Descriptions over 160 characters are usually cut off by Google.",
           ),
       ],
+    }),
+    defineField({
+      name: "ownerType",
+      title: "This website is about",
+      description:
+        "Helps search engines show the right details about who's behind the website.",
+      type: "string",
+      group: "seo",
+      options: {
+        list: [
+          { title: "A person", value: "person" },
+          { title: "A business or organisation", value: "organization" },
+        ],
+        layout: "radio",
+      },
+      initialValue: "person",
+    }),
+    defineField({
+      name: "ownerName",
+      title: "Your name or business name",
+      description: "Leave blank if it's the same as the website name.",
+      type: "string",
+      group: "seo",
+    }),
+    defineField({
+      name: "googleSiteVerification",
+      title: "Google Search Console verification",
+      description:
+        "Proves to Google Search Console that you own this website. Choose the HTML tag method in Search Console, then paste the whole tag or just the code here and publish.",
+      type: "string",
+      group: "seo",
+      // Stays visible once set, so editors can see it's configured
+      hidden: ({ value }) => !(value || isAdvancedMode()),
     }),
     defineField({
       name: "shareImage",

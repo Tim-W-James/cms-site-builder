@@ -14,6 +14,21 @@ describe("resolveLink", () => {
       { kind: "internal", href: "/about-us" },
     ],
     [
+      "a blog post",
+      { type: "page", page: { _type: "post", path: "hello" } },
+      { kind: "internal", href: "/blog/hello" },
+    ],
+    [
+      "a project",
+      { type: "page", page: { _type: "project", path: "rebrand" } },
+      { kind: "internal", href: "/projects/rebrand" },
+    ],
+    [
+      "the blog's main page",
+      { type: "blog" },
+      { kind: "internal", href: "/blog" },
+    ],
+    [
       "another website in a new tab",
       { type: "url", url: "https://example.com", openInNewTab: true },
       { kind: "external", href: "https://example.com", openInNewTab: true },

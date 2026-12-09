@@ -1,17 +1,27 @@
-import { draftMode } from "next/headers";
-import { notFound } from "next/navigation";
-import { Suspense } from "react";
-import {
-  type FetchOptions,
-  getDraftFetchOptions,
-  publishedFetchOptions,
-} from "@/lib/sanity/live";
-import { fetchPage } from "@/lib/sanity/queries";
+import { notFound, permanentRedirect, redirect } from "next/navigation";
+import DraftAware from "@/components/DraftAware";
+import { resolveLink } from "@/lib/link";
+import type { FetchOptions } from "@/lib/sanity/live";
+import { fetchPage, fetchRedirect } from "@/lib/sanity/queries";
+import { hasOwnHeading } from "@/sections/hasOwnHeading";
 import Sections from "@/sections/Sections";
 
 type CmsPageProps = {
   /** Omit for the home page. */
   path?: string;
+};
+
+/** Follows a redirect from an old page address, otherwise shows the 404 page. */
+const redirectOrNotFound = async (path: string) => {
+  const match = await fetchRedirect(path);
+  const target = resolveLink(match?.to);
+  if (target) {
+    if (match?.isPermanent === false) {
+      redirect(target.href);
+    }
+    permanentRedirect(target.href);
+  }
+  notFound();
 };
 
 const PageContent = async ({
@@ -21,37 +31,23 @@ const PageContent = async ({
   const page = await fetchPage(path, options);
   // The home page renders placeholders until it has been created in the CMS
   if (!page && path !== undefined) {
-    notFound();
+    await redirectOrNotFound(path);
   }
 
   return (
     <article className="pb-8">
-      <header className="site-container pt-8 pb-2">
-        <h1 className="font-bold text-4xl">{page?.title ?? "Heading"}</h1>
-      </header>
+      {hasOwnHeading(page?.sections) ? null : (
+        <header className="site-container pt-8 pb-2">
+          <h1 className="font-bold text-4xl">{page?.title ?? "Heading"}</h1>
+        </header>
+      )}
       <Sections sections={page?.sections} />
     </article>
   );
 };
 
-const DraftPageContent = async ({ path }: CmsPageProps) => (
-  <PageContent path={path} {...(await getDraftFetchOptions())} />
+/** The home page, or a page by path. */
+const CmsPage = ({ path }: CmsPageProps) => (
+  <DraftAware render={(options) => <PageContent path={path} {...options} />} />
 );
-
-/**
- * Serves published content from the cache, or streams draft content with
- * stega encoding for Visual Editing while Draft Mode is enabled.
- */
-const CmsPage = async ({ path }: CmsPageProps) => {
-  const { isEnabled: isDraftMode } = await draftMode();
-  if (isDraftMode) {
-    return (
-      <Suspense fallback={<div className="site-container py-8">Loading…</div>}>
-        <DraftPageContent path={path} />
-      </Suspense>
-    );
-  }
-
-  return <PageContent path={path} {...publishedFetchOptions} />;
-};
 export default CmsPage;

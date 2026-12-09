@@ -16,6 +16,7 @@ const OpenGraphImage = async () => {
     title: homeMeta?.seo?.title ?? siteTitle,
     description: homeMeta?.seo?.description ?? settings.description,
     siteTitle,
+    theme: settings.theme,
     imageUrl: shareImageUrl(homeMeta?.seo?.image ?? settings.shareImage),
   });
 };

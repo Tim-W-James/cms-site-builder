@@ -45,3 +45,17 @@ export const validatePagePath = (path: string | undefined): true | string => {
   }
   return true;
 };
+
+/** The `path.current` of a document, or `undefined` if it has none. */
+export const readPath = (document: unknown) => {
+  if (typeof document !== "object" || document === null) {
+    return;
+  }
+  const path = "path" in document ? document.path : undefined;
+  return typeof path === "object" &&
+    path !== null &&
+    "current" in path &&
+    typeof path.current === "string"
+    ? path.current
+    : undefined;
+};

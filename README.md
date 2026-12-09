@@ -106,19 +106,24 @@
 
 [![cms-site-builder Screen Shot][product-screenshot]](https://github.com/Tim-W-James/cms-site-builder)
 
-- Define content on a headless CMS (Sanity.io):
-  - Create pages with rich text editors
-  - Add images, embedded PDFs, and files to be served and optimised by Next js
-  - Custom navigation and dynamic page routes
-  - Preview draft changes live with click-to-edit overlays in the Studio's
-    Presentation tool
-  - Published changes appear without a manual rebuild, via the Sanity Live
-    Content API and Next.js Cache Components
-  - Generated sitemap, robots.txt, canonical URLs and Open Graph metadata
-- Built with the Next.js App Router for static generation and integrations with
-  Sanity
-- Unstyled Bootstrap starter that can be customised to display content from the
-  CMS as desired
+A starter for SEO-optimised promotional sites (blogs, portfolios, résumés)
+that non-technical clients manage themselves in Sanity Studio:
+
+- Pages built from sections (banner, text, image with text, cards, call to
+  action, gallery, testimonials, questions and answers, video, timeline,
+  contact), with optional blog (and RSS) and portfolio modules
+- Theming from the Studio: accessible colour and font presets, light, dark or
+  device-matched colour modes, and custom brand colours
+- A Studio simplified for clients: click-to-edit previews, plain-English help
+  text, a built-in Help guide, and an "Advanced" switch that reveals developer
+  tools and extra options
+- SEO built in: sitemap, robots.txt that blocks preview deployments, canonical
+  URLs, Open Graph images, structured data, automatic redirects when a page's
+  address changes, and a search result preview while editing
+- Published changes appear without a rebuild, via the Sanity Live Content API
+  and Next.js Cache Components
+- Next.js App Router, Tailwind CSS v4 and TypeScript, with a typed content
+  model generated from the Sanity schema
 
 Read [this](https://timjames.dev/blog/creating-a-site-builder-with-nextjs-and-sanity-cms-1e61) blog for a detailed guide.
 
@@ -131,17 +136,18 @@ Find an example of this template being used on a project at
 
 ### Roadmap
 
-Future plans:
+See [ROADMAP.md](./ROADMAP.md) for the plan, the decisions behind it, and
+what's left to do. The [open issues](https://github.com/Tim-W-James/cms-site-builder/issues)
+list known issues.
 
-- Additional out-of-the-box content in the CMS:
-  - Header with social links
-  - Footers
-  - Customise the base theme from within the CMS and create a dark theme
-  - Icons
-- Better type safety for the CMS schemas
+### Customising for a client
 
-See the [open issues](https://github.com/Tim-W-James/cms-site-builder/issues)
-for a list of proposed features (and known issues).
+- **`site.config.ts`**: switch the blog and portfolio modules on or off and
+  set their titles.
+- **`/client`**: add sections and schema types for one client without editing
+  template files, so template updates merge cleanly. See
+  [client/README.md](./client/README.md).
+- Branding, theme, contact details and content are all set in the Studio.
 
 <!-- ### Features
 
@@ -156,9 +162,9 @@ for a list of proposed features (and known issues).
 ## Getting Started
 
 Adapted from the [NextJS + SanityCMS blog
-starter](https://github.com/sanity-io/nextjs-blog-cms-sanity-v3). Refer to the
-[README](./SANITY.md) for development/deployment instructions (noting that the schemas are
-different).
+starter](https://github.com/sanity-io/nextjs-blog-cms-sanity-v3). Refer to
+[SANITY.md](./SANITY.md) for development and deployment instructions, and its
+"Setting up a new client" checklist.
 
 <!-- LICENSE -->
 <!-- https://choosealicense.com -->

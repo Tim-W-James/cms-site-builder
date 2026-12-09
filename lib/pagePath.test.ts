@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { slugify, validatePagePath } from "@/lib/pagePath";
+import { readPath, slugify, validatePagePath } from "@/lib/pagePath";
 
 describe("slugify", () => {
   it.each([
@@ -41,5 +41,16 @@ describe("validatePagePath", () => {
     ["studio", '"studio" is used by the website itself. Choose another path.'],
   ])("rejects %j", (path, message) => {
     expect(validatePagePath(path)).toBe(message);
+  });
+});
+
+describe("readPath", () => {
+  it.each([
+    [{ path: { current: "about" } }, "about"],
+    [{ path: {} }, undefined],
+    [{ title: "About" }, undefined],
+    [null, undefined],
+  ])("reads %j as %j", (document, expected) => {
+    expect(readPath(document)).toBe(expected);
   });
 });

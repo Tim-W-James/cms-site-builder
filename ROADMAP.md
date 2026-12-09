@@ -167,21 +167,33 @@ configuration in the CMS.
 
 ## Phase 3: Sections (page builder)
 
-- [ ] **3.1 Section registry.** `sections/<name>/schema.ts` and
+- [x] **3.1 Section registry.** `sections/<name>/schema.ts` and
   `sections/<name>/Section.tsx`. A registry maps `_type` to its component,
   using `satisfies` against the generated types. Client sections register from
   `client/sections` (D9).
   - Started in Phase 2: [sections/schemaTypes.ts](sections/schemaTypes.ts)
     lists schemas and [sections/Sections.tsx](sections/Sections.tsx) maps each
     `_type` to its component through a mapped type, so a section without a
-    component fails type-checking. Remaining: `client/` registration, and
-    confirming the generic `SectionView` still type-checks once there are
-    several section types.
-- [ ] **3.2 Shared section options:** background (default, muted, primary) and
+    component fails type-checking (confirmed by removing one).
+  - Note: client extension points are in [client/](client/README.md):
+    `clientSectionSchemaTypes`, `clientSectionComponents`,
+    `clientSectionFields` (a GROQ fragment typegen resolves across the import)
+    and `clientSchemaTypes`. Components receive `SectionProps<T>` from
+    [sections/types.ts](sections/types.ts), including `isFirst`.
+- [x] **3.2 Shared section options:** background (default, muted, primary) and
   width (narrow, normal, wide) as enums. No free-form styling.
-- [ ] **3.3 Visual insert menu:** `options.insertMenu` with a grid view and
+  - Note: the `sectionStyle` object is rendered by
+    [SectionShell](sections/SectionShell.tsx). Colours come in two layers in
+    [globals.css](app/(site)/globals.css): `--brand-*` is the palette, and
+    `--theme-*` is what utilities read. `surface-muted` and `surface-primary`
+    remap `--theme-*` so text and buttons on a coloured background stay
+    legible. Phase 4 sets `--brand-*` only.
+- [x] **3.3 Visual insert menu:** `options.insertMenu` with a grid view and
   preview images in `public/studio/sections/`.
-- [ ] **3.4 Sections.**
+  - Note: previews are simple 400×250 SVG wireframes. They're well-formed but
+    haven't been checked visually; replace them with screenshots once a
+    client theme exists.
+- [x] **3.4 Sections.**
   - **Hero:** heading, subheading, image, up to two buttons, layout variant.
   - **Rich text.**
   - **Image with text:** image on the left or right.
@@ -193,6 +205,18 @@ configuration in the CMS.
   - **Video embed:** YouTube or Vimeo behind a click-to-load facade.
   - **Timeline / experience.**
   - **Contact details:** from settings.
+  - Note: the Hero is titled "Banner" for editors. When it's a page's first
+    section, its heading is rendered as the `<h1>` and the page title header
+    is omitted ([hasOwnHeading.ts](sections/hasOwnHeading.ts)).
+  - Note: shared pieces are `imageWithAlt` (alt text warns when missing),
+    `simpleText` (paragraphs, lists, bold, italic, links), `button`
+    ([ButtonGroup](components/ButtonGroup.tsx)) and
+    [SanityImage](components/SanityImage.tsx). Video parsing is in
+    [lib/video.ts](lib/video.ts) (unit tested). The player loads YouTube
+    (privacy-enhanced domain) or Vimeo only when clicked.
+  - Note: the card grid is manual only. Sourcing cards from projects or posts
+    is part of Phase 7.
+  - Not yet checked visually: no dev server has been run.
 
 ## Phase 4: Theming
 
@@ -200,71 +224,159 @@ configuration in the CMS.
   Check its maintenance and advisories first.
   - Note: added in Phase 2 for the path and link logic. Run with `pnpm test`.
     The config is `vitest.config.mts`.
-- [ ] **4.2 `theme` field in settings (Branding tab).**
+- [x] **4.2 `theme` field in settings (Branding tab).**
   - A preset (radio input with swatches; 6–8 presets) and colour mode (light,
     dark or system).
   - Advanced mode adds custom colours (primary, accent, background,
     foreground) and heading/body fonts.
-- [ ] **4.3 `themeToCss(theme)`:** a pure function that emits CSS custom
-  properties for light and dark. Inject it in the site layout. Unit tested.
-- [ ] **4.4 Contrast validation:** a pure WCAG contrast function. Warn below AA
+  - Note: the `theme` object is in [schemas/objects/theme.ts](schemas/objects/theme.ts),
+    with inputs [ThemePresetInput](schemas/fields/ThemePresetInput.tsx) (swatch
+    cards) and [ColorInput](schemas/fields/ColorInput.tsx) (a native colour
+    picker plus a text box; no plugin needed). The 8 presets are in
+    [lib/theme/presets.ts](lib/theme/presets.ts).
+  - Note: the accent colour was dropped because nothing uses it. Custom colours
+    are brand, background and text, and apply in light mode only; dark mode
+    keeps the preset's palette so it stays readable. Custom colours and fonts
+    sit in a collapsed "Custom colours and fonts" fieldset that every editor
+    can see until Phase 5 gates it.
+- [x] **4.3 `themeToCss(theme)`:** a pure function that emits the `--brand-*`
+  CSS custom properties for light and dark. Inject it in the site layout. Unit tested.
+  - Note: `resolveTheme` ([lib/theme/resolveTheme.ts](lib/theme/resolveTheme.ts))
+    sanitises editor input, so only known presets, known fonts and `#rrggbb`
+    colours reach the injected `<style>`. `themeToCss` derives muted, border
+    and primary-foreground from three colours per mode (`color-mix`, and the
+    more readable of black or white). Its `:root:root` selector outranks the
+    defaults in `globals.css` regardless of stylesheet order. "System" mode
+    uses `prefers-color-scheme`, so there's no flash of the wrong theme and no
+    client JavaScript.
+- [x] **4.4 Contrast validation:** a pure WCAG contrast function. Warn below AA
   (4.5:1) for text on background and on primary. Unit tested.
-- [ ] **4.5 Fonts (D8).**
+  - Note: the checks are text on background and the brand colour (links) on
+    background. Text on the brand colour always passes because its foreground
+    is picked automatically. Tests also check that every preset meets AA in
+    both modes.
+- [x] **4.5 Fonts (D8).**
   - `lib/theme/fontOptions.ts`: plain data, safe for the Studio bundle.
   - `app/(site)/fonts.ts`: maps each option to a `next/font` instance, typed
     `satisfies Record<FontKey, NextFont>`.
-- [ ] **4.6 Settings-driven branding:**
+  - Note: 10 Google fonts are offered. Every font's variable class is on
+    `<html>`, and with `preload: false` only the fonts the theme references
+    are downloaded. Builds download the fonts from Google, so they need
+    network access.
+- [x] **4.6 Settings-driven branding:**
   - favicon (settings image, falling back to the logo)
   - `app/manifest.ts`
   - `generateViewport` theme colour
   - OG image colours, font and logo
   - `<html lang>` from settings
+  - Note: the favicon falls back to the logo, padded to a square rather than
+    cropped ([squareImageUrl](lib/sanity/image.ts)). `app/manifest.ts`
+    replaces the static `site.webmanifest`. The OG image uses the brand colour
+    but stays in Inter, because `next/font` doesn't expose font files to
+    `ImageResponse`. The language list covers English variants only; add
+    options for other clients.
 
 ## Phase 5: Studio UX
 
-- [ ] **5.1 Advanced mode toggle (D3).** A Studio navbar switch writes to
+- [x] **5.1 Advanced mode toggle (D3).** A Studio navbar switch writes to
   `localStorage` and reloads. `isAdvancedMode()` reads it safely, falling back
   to `false` when storage is unavailable.
-- [ ] **5.2 Gate advanced features:** the Vision tool, redirects, raw type
+  - Note: [plugins/advancedMode.ts](plugins/advancedMode.ts) and
+    [AdvancedModeNavbar](plugins/AdvancedModeNavbar.tsx). `sanity.config.ts`
+    reads the setting once per load, so tools, workspace features and fields
+    all follow it after the reload. On the server it's always `false`, because
+    Node 24's experimental `localStorage` warns when read.
+- [x] **5.2 Gate advanced features:** the Vision tool, redirects, raw type
   lists, SEO overrides, `noIndex`, custom theme colours and fonts, and the
   Search Console field.
-- [ ] **5.3 Disable confusing workspace features:** releases, scheduled drafts,
+  - Note: Vision is only registered in advanced mode. `seo.noIndex`, the
+    theme's custom fieldset and `settings.language` are hidden unless advanced
+    mode is on, but `noIndex` and the custom fieldset stay visible once they
+    have a value, so editors can see why the site behaves differently. Gate the
+    redirect type and Search Console field the same way when Phase 6 adds
+    them.
+- [x] **5.3 Disable confusing workspace features:** releases, scheduled drafts,
   media library, announcements, comments. Verify the option names against the
   installed `sanity` typings.
-- [ ] **5.4 Tools and structure.**
+  - Note: tasks, releases, scheduled drafts, scheduled publishing, media
+    library and comments are on only in advanced mode. Announcements are
+    always off.
+- [x] **5.4 Tools and structure.**
   - Presentation comes first, titled "Edit website".
   - Structure groups: Pages (Home, pages), Blog, Portfolio, then Menu and
     Settings.
   - Rename "Navigation" to "Menu".
-- [ ] **5.5 Help tool:** a short guide (create a page, add it to the menu,
+  - Note: the structure tool is titled "All content". Blog and Portfolio
+    entries come with Phase 7.
+- [x] **5.5 Help tool:** a short guide (create a page, add it to the menu,
   publish) plus the expectations in 6.7.
-- [ ] **5.6 Document actions:** no Delete or Duplicate on singletons. The
+  - Note: [plugins/HelpTool.tsx](plugins/HelpTool.tsx). Update its "Things
+    that affect links" section when redirects land in 6.2.
+- [x] **5.6 Document actions:** no Delete or Duplicate on singletons. The
   delete confirmation for pages suggests adding a redirect.
-- [ ] **5.7 Studio branding:** icon and logo.
-- [ ] **5.8 Copy audit:** every client-visible field and type has a plain-English
+  - Note: singletons also lose Unpublish. The redirect suggestion when
+    deleting a page moved to 6.2, since it depends on redirects.
+- [x] **5.7 Studio branding:** icon and logo.
+  - Note: [StudioIcon](plugins/StudioIcon.tsx) fetches the Settings favicon
+    or logo through the public CDN client, falling back to a generic icon.
+    It needs the dataset to be publicly readable (Sanity's default). The
+    Studio title still comes from `NEXT_PUBLIC_SANITY_PROJECT_TITLE`.
+- [x] **5.8 Copy audit:** every client-visible field and type has a plain-English
   `description`.
+  - Note: self-explanatory fields such as "Question" and "Name" are left
+    without a description.
+  - Not yet checked by hand in the Studio: the advanced switch, the Help tool,
+    the Studio icon, and that the disabled features are hidden.
 
 ## Phase 6: SEO
 
-- [ ] **6.1 Search result preview input** on `seo`, showing the title, URL and
+- [x] **6.1 Search result preview input** on `seo`, showing the title, URL and
   description cut off the way Google does. No third-party dependency.
-- [ ] **6.2 Redirects (D6).**
+  - Note: [SeoInput](schemas/fields/SeoInput.tsx) uses `documentTitle` from
+    [lib/seo.ts](lib/seo.ts), the same function as the page metadata, so the
+    preview always matches. Truncation is by characters (60 and 160), an
+    approximation of Google's pixel-width limits. The address shown is the
+    Studio's own host, which is the site's domain.
+- [x] **6.2 Redirects (D6).**
   - A `redirect` type (advanced).
   - A Publish action that creates a redirect when a published page's path
     changes.
   - Redirects are resolved in `[path]` with `permanentRedirect` before
     `notFound()`.
-- [ ] **6.3 Structured data (JSON-LD).**
+  - The delete confirmation for pages suggests adding a redirect (moved from
+    5.6).
+  - Note: [plugins/pageActions.ts](plugins/pageActions.ts) wraps Publish and
+    Delete for pages. Redirects use the deterministic id `redirect-<old-path>`,
+    and moving a page back deletes the redirect from its new path, so loops
+    can't form. Creating the redirect is best-effort: if it fails, a toast
+    says so and the page still publishes. Redirects point at the page
+    reference, so later moves never create chains.
+  - Note: only single-segment paths are resolved, because that's all
+    `[path]` matches. Old multi-level URLs from a previous site still need
+    `redirects()` in `next.config.ts`. The Redirects list and "create new
+    redirect" are advanced-only.
+- [x] **6.3 Structured data (JSON-LD).**
   - `WebSite`, plus `Person` or `Organization` from a settings choice.
   - `sameAs` from the social links.
   - `BreadcrumbList`.
-- [ ] **6.4 Indexing controls.** Per-page `noIndex`, which also excludes the
+  - Note: builders are in [lib/jsonLd.ts](lib/jsonLd.ts) (unit tested) and
+    rendered by [JsonLd](components/JsonLd.tsx), which escapes `<`. Settings
+    gains "This website is about" (person or organisation) and an optional
+    owner name. Organisations get the logo.
+- [x] **6.4 Indexing controls.** Per-page `noIndex`, which also excludes the
   page from the sitemap. Add the home page's `lastModified` to the sitemap.
-- [ ] **6.5 Search Console verification field** (advanced), feeding
+  - Note: done in Phase 2.
+- [x] **6.5 Search Console verification field** (advanced), feeding
   `metadata.verification.google`.
-- [ ] **6.6 Stable file URLs:** `/files/[name]` serves the latest asset for a
+  - Note: `extractVerificationToken` accepts the whole pasted `<meta>` tag or
+    just the code.
+- [x] **6.6 Stable file URLs:** `/files/[name]` serves the latest asset for a
   named file, so links to things like a CV survive file replacement.
-- [ ] **6.7 Expectation-setting copy** in field descriptions and the Help tool:
+  - Note: the `sharedFile` type is listed as "Files" in the Studio. Its route
+    [app/(site)/files/[name]/route.ts](app/(site)/files/[name]/route.ts)
+    issues a 307 redirect to the current CDN upload, so browsers never cache
+    an old version.
+- [x] **6.7 Expectation-setting copy** in field descriptions and the Help tool:
   - Google refreshes results days to weeks after changes and may rewrite
     descriptions.
   - Social previews are cached; link to LinkedIn Post Inspector and the
@@ -274,29 +386,95 @@ configuration in the CMS.
     shared links.
   - Replacing a file changes its URL unless it uses a stable file URL.
   - `noIndex` doesn't remove a page from results immediately.
+  - Note: covered by the field descriptions (`searchUpdateNote` in
+    [seo.ts](schemas/objects/seo.ts), share image, `noIndex`, favicon, path
+    input) and by the Help tool's sections.
+  - Not yet checked by hand in the Studio: the search preview, the redirect
+    created on publish, the delete warning, and the Files route.
 
 ## Phase 7: Modules (D4)
 
-- [ ] **7.1 `site.config.ts`:** `features: { blog: boolean; projects: boolean }`
+- [x] **7.1 `site.config.ts`:** `features: { blog: boolean; projects: boolean }`
   controls schema registration, Studio structure, routes (`notFound()` when a
   module is off), the sitemap and menu link options.
-- [ ] **7.2 Blog.**
+  - Note: changed from the plan. Schema types stay registered when a module
+    is off, because typegen reads the extracted schema and dropping types
+    would break type-checking of the module's routes. The switch in
+    [site.config.ts](site.config.ts) instead hides the module from the Studio
+    (structure and create menus), returns 404 from its routes, leaves it out
+    of the sitemap and RSS, and adds validation errors to links and card
+    sources that point at it. Type-check also passes with both modules off.
+  - Note: index titles and descriptions ("Blog", "Portfolio") are set in
+    `site.config.ts`, not in the CMS. Move them to Settings if clients need to
+    edit them.
+  - Note: [lib/routes.ts](lib/routes.ts) `documentHref` is the single map from
+    document type to URL. It's used by links, card grids, the sitemap and RSS.
+- [x] **7.2 Blog.**
   - A `post` type (title, path, date, excerpt, cover image, tags, rich text).
   - `/blog` and `/blog/[slug]` routes, plus `/blog/rss.xml`.
   - `BlogPosting` JSON-LD and a "latest posts" section.
-- [ ] **7.3 Portfolio.**
+  - Note: rather than a separate section, the Cards section gained a "Show"
+    option: cards written by hand, latest posts or latest projects. The feed
+    builder is [lib/rss.ts](lib/rss.ts) (unit tested), and the layout links it
+    via `alternates.types`. Changing a post's address doesn't create a
+    redirect, because redirects only cover single-level paths; `PathInput`
+    shows posts and projects a different warning.
+  - Note: [DraftAware](components/DraftAware.tsx) was extracted from
+    `CmsPage` now that there are several call sites. `SimpleText` was renamed
+    [Prose](components/portableText/Prose.tsx). Dates are formatted
+    "1 March 2026" (`en-GB`, UTC) in [lib/date.ts](lib/date.ts).
+- [x] **7.3 Portfolio.**
   - A `project` type.
   - `/projects` and `/projects/[slug]` routes.
   - The card grid can use projects as its source.
+  - Note: projects have a summary, cover, "when", client, tags, an optional
+    link (shown as a "View project" button) and a rich-text description.
+    They're listed newest-created first; add an order field if clients need
+    manual ordering.
+  - Not yet checked visually: no dev server has been run, and there's no
+    post or project content in the dataset.
 
 ## Phase 8: Documentation and handover
 
-- [ ] **8.1 Client setup checklist** in SANITY.md:
+- [x] **8.1 Client setup checklist** in SANITY.md:
   - environment variables
   - deploying the revalidation Function (standard, not optional: without it,
     published changes can stay stale)
   - Search Console and sitemap submission
   - inviting the client as an editor
   - choosing a theme
-- [ ] **8.2 README:** replace the roadmap section with a link to this file, and
+  - Note: "Setting up a new client" in [SANITY.md](SANITY.md) also covers
+    keeping this repository as an upstream remote. The features list and
+    important-files table there were updated for the new structure.
+- [x] **8.2 README:** replace the roadmap section with a link to this file, and
   document `client/` and `site.config.ts`.
+
+## Follow-ups
+
+Not yet done or not yet verified. Pick these up next.
+
+- [ ] **Manual check in a browser.** No dev server has been run during
+  Phases 1–8. Check the site at phone and desktop widths (nav, dropdowns,
+  every section, each section background, dark and system modes, blog and
+  portfolio pages). Then check the Studio: Advanced switch, Help tool, theme
+  swatches, colour picker, path auto-fill and lock, search preview, redirect
+  on publish, delete warning, insert-menu previews, and the Studio icon.
+- [ ] **Seed content.** The dataset has no content in the new schema (old
+  `index`, `pages` and `navigation` documents aren't read). Consider a seed
+  script or a `sanity dataset import` file of example content for demos and
+  visual checks.
+- [ ] **Insert-menu previews.** Replace the SVG wireframes in
+  `public/studio/sections/` with screenshots once the sections have been
+  checked visually. Update `screenshot.png` in the README too.
+- [ ] **Advisory.** `@tailwindcss/typography` pins
+  `postcss-selector-parser@6.0.10` (moderate, build time only). Remove the
+  pin once upstream updates, or add a pnpm override.
+- [ ] **Possible enhancements**, each needing a decision first:
+  - Blog and portfolio index titles editable in Settings rather than
+    `site.config.ts`.
+  - Manual ordering for projects.
+  - Redirects for multi-level paths, such as old post addresses or a previous
+    site's URLs.
+  - OG images in the theme's fonts (needs font files for `ImageResponse`).
+  - Social icons in the footer.
+  - A contact form provider.

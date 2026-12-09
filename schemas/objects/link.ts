@@ -1,6 +1,7 @@
 import { LinkIcon } from "@sanity/icons/Link";
 import { defineField, defineType, type ValidationContext } from "sanity";
 import { type LinkType, linkTypes } from "@/lib/link";
+import { siteConfig } from "@/site.config";
 
 const linkTypeOf = (parent: unknown): unknown =>
   typeof parent === "object" && parent !== null && "type" in parent
@@ -35,13 +36,28 @@ export default defineType({
       type: "string",
       options: { list: [...linkTypes], layout: "radio" },
       initialValue: "page",
-      validation: (rule) => rule.required(),
+      validation: (rule) =>
+        rule
+          .required()
+          .custom((value) =>
+            (value === "blog" && !siteConfig.modules.blog.enabled) ||
+            (value === "projects" && !siteConfig.modules.projects.enabled)
+              ? "This website doesn't have that section. Choose another link."
+              : true,
+          ),
     }),
     defineField({
       name: "page",
       title: "Page",
+      description:
+        "A link to a page that isn't published yet appears once that page is published.",
       type: "reference",
-      to: [{ type: "home" }, { type: "page" }],
+      to: [
+        { type: "home" },
+        { type: "page" },
+        { type: "post" },
+        { type: "project" },
+      ],
       hidden: onlyFor("page"),
       validation: (rule) =>
         rule.custom(requiredFor("page", "Choose a page to link to.")),
@@ -60,6 +76,8 @@ export default defineType({
     defineField({
       name: "openInNewTab",
       title: "Open in a new tab",
+      description:
+        "Keeps your website open in the visitor's browser behind the other site.",
       type: "boolean",
       initialValue: true,
       hidden: onlyFor("url"),

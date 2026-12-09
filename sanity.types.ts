@@ -43,10 +43,209 @@ export type FileBlockFile = {
   _type: "file";
 };
 
+export type ContactSection = {
+  _type: "contactSection";
+  heading?: string;
+  intro?: SimpleText;
+  style?: SectionStyle;
+};
+
+export type TimelineSection = {
+  _type: "timelineSection";
+  heading?: string;
+  intro?: SimpleText;
+  entries?: Array<{
+    title?: string;
+    organisation?: string;
+    period?: string;
+    description?: SimpleText;
+    _type: "timelineEntry";
+    _key: string;
+  }>;
+  style?: SectionStyle;
+};
+
+export type VideoSection = {
+  _type: "videoSection";
+  heading?: string;
+  url?: string;
+  title?: string;
+  caption?: string;
+  style?: SectionStyle;
+};
+
+export type FaqSection = {
+  _type: "faqSection";
+  heading?: string;
+  intro?: SimpleText;
+  items?: Array<{
+    question?: string;
+    answer?: SimpleText;
+    _type: "faqItem";
+    _key: string;
+  }>;
+  style?: SectionStyle;
+};
+
+export type TestimonialsSection = {
+  _type: "testimonialsSection";
+  heading?: string;
+  testimonials?: Array<{
+    quote?: string;
+    name?: string;
+    role?: string;
+    photo?: ImageWithAlt;
+    _type: "testimonial";
+    _key: string;
+  }>;
+  style?: SectionStyle;
+};
+
+export type GallerySection = {
+  _type: "gallerySection";
+  heading?: string;
+  intro?: SimpleText;
+  images?: Array<{
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    caption?: string;
+    _type: "galleryImage";
+    _key: string;
+  }>;
+  columns?: 2 | 3 | 4;
+  style?: SectionStyle;
+};
+
+export type CallToActionSection = {
+  _type: "callToActionSection";
+  heading?: string;
+  text?: SimpleText;
+  buttons?: Array<
+    {
+      _key: string;
+    } & Button
+  >;
+  style?: SectionStyle;
+};
+
+export type CardGridSection = {
+  _type: "cardGridSection";
+  heading?: string;
+  intro?: SimpleText;
+  source?: "manual" | "posts" | "projects";
+  count?: 3 | 6 | 9 | 12;
+  cards?: Array<{
+    image?: ImageWithAlt;
+    title?: string;
+    text?: SimpleText;
+    link?: Link;
+    _type: "card";
+    _key: string;
+  }>;
+  columns?: 2 | 3 | 4;
+  style?: SectionStyle;
+};
+
+export type ImageTextSection = {
+  _type: "imageTextSection";
+  heading?: string;
+  text?: SimpleText;
+  image?: ImageWithAlt;
+  imagePosition?: "left" | "right";
+  buttons?: Array<
+    {
+      _key: string;
+    } & Button
+  >;
+  style?: SectionStyle;
+};
+
 export type RichTextSection = {
   _type: "richTextSection";
   content?: RichText;
+  style?: SectionStyle;
 };
+
+export type HeroSection = {
+  _type: "heroSection";
+  heading?: string;
+  subheading?: string;
+  image?: ImageWithAlt;
+  buttons?: Array<
+    {
+      _key: string;
+    } & Button
+  >;
+  layout?: "split" | "overlay" | "centered";
+  style?: SectionStyle;
+};
+
+export type Theme = {
+  _type: "theme";
+  preset?:
+    | "classic"
+    | "ocean"
+    | "forest"
+    | "sunset"
+    | "plum"
+    | "rose"
+    | "elegant"
+    | "editorial";
+  colorMode?: "light" | "dark" | "system";
+  primaryColor?: string;
+  backgroundColor?: string;
+  textColor?: string;
+  headingFont?:
+    | "inter"
+    | "dmSans"
+    | "montserrat"
+    | "nunito"
+    | "poppins"
+    | "sourceSans"
+    | "spaceGrotesk"
+    | "lora"
+    | "merriweather"
+    | "playfairDisplay";
+  bodyFont?:
+    | "inter"
+    | "dmSans"
+    | "montserrat"
+    | "nunito"
+    | "poppins"
+    | "sourceSans"
+    | "spaceGrotesk"
+    | "lora"
+    | "merriweather"
+    | "playfairDisplay";
+};
+
+export type SectionStyle = {
+  _type: "sectionStyle";
+  background?: "default" | "muted" | "primary";
+  width?: "narrow" | "normal" | "wide";
+};
+
+export type SimpleText = Array<{
+  children?: Array<{
+    marks?: Array<string>;
+    text?: string;
+    _type: "span";
+    _key: string;
+  }>;
+  style?: "normal";
+  listItem?: "bullet" | "number";
+  markDefs?: Array<
+    {
+      _key: string;
+    } & Link
+  >;
+  level?: number;
+  _type: "block";
+  _key: string;
+}>;
 
 export type RichText = Array<
   | {
@@ -99,6 +298,22 @@ export type Seo = {
   noIndex?: boolean;
 };
 
+export type ImageWithAlt = {
+  _type: "imageWithAlt";
+  asset?: SanityImageAssetReference;
+  media?: unknown;
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
+  alt?: string;
+};
+
+export type Button = {
+  _type: "button";
+  label?: string;
+  link?: Link;
+  variant?: "solid" | "outline";
+};
+
 export type HomeReference = {
   _ref: string;
   _type: "reference";
@@ -113,10 +328,24 @@ export type PageReference = {
   [internalGroqTypeReferenceTo]?: "page";
 };
 
+export type PostReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "post";
+};
+
+export type ProjectReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "project";
+};
+
 export type Link = {
   _type: "link";
-  type?: "page" | "url" | "file" | "email" | "phone";
-  page?: HomeReference | PageReference;
+  type?: "page" | "url" | "file" | "email" | "phone" | "blog" | "projects";
+  page?: HomeReference | PageReference | PostReference | ProjectReference;
   url?: string;
   openInNewTab?: boolean;
   file?: {
@@ -128,6 +357,38 @@ export type Link = {
   phone?: string;
 };
 
+export type SharedFile = {
+  _id: string;
+  _type: "sharedFile";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title?: string;
+  name?: Slug;
+  file?: {
+    asset?: SanityFileAssetReference;
+    media?: unknown;
+    _type: "file";
+  };
+};
+
+export type Slug = {
+  _type: "slug";
+  current?: string;
+  source?: string;
+};
+
+export type Redirect = {
+  _id: string;
+  _type: "redirect";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  from?: string;
+  to?: Link;
+  isPermanent?: boolean;
+};
+
 export type Settings = {
   _id: string;
   _type: "settings";
@@ -135,8 +396,17 @@ export type Settings = {
   _updatedAt: string;
   _rev: string;
   title?: string;
+  language?: "en" | "en-AU" | "en-GB" | "en-US" | "en-NZ";
   footerText?: string;
+  theme?: Theme;
   logo?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  };
+  favicon?: {
     asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
@@ -162,6 +432,9 @@ export type Settings = {
     _key: string;
   }>;
   description?: string;
+  ownerType?: "person" | "organization";
+  ownerName?: string;
+  googleSiteVerification?: string;
   shareImage?: {
     asset?: SanityImageAssetReference;
     media?: unknown;
@@ -214,6 +487,40 @@ export type Navigation = {
   >;
 };
 
+export type Project = {
+  _id: string;
+  _type: "project";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title?: string;
+  path?: Slug;
+  summary?: string;
+  coverImage?: ImageWithAlt;
+  when?: string;
+  client?: string;
+  tags?: Array<string>;
+  link?: Link;
+  content?: RichText;
+  seo?: Seo;
+};
+
+export type Post = {
+  _id: string;
+  _type: "post";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title?: string;
+  path?: Slug;
+  publishedAt?: string;
+  excerpt?: string;
+  coverImage?: ImageWithAlt;
+  tags?: Array<string>;
+  content?: RichText;
+  seo?: Seo;
+};
+
 export type Page = {
   _id: string;
   _type: "page";
@@ -223,17 +530,41 @@ export type Page = {
   title?: string;
   path?: Slug;
   sections?: Array<
-    {
-      _key: string;
-    } & RichTextSection
+    | ({
+        _key: string;
+      } & HeroSection)
+    | ({
+        _key: string;
+      } & RichTextSection)
+    | ({
+        _key: string;
+      } & ImageTextSection)
+    | ({
+        _key: string;
+      } & CardGridSection)
+    | ({
+        _key: string;
+      } & CallToActionSection)
+    | ({
+        _key: string;
+      } & GallerySection)
+    | ({
+        _key: string;
+      } & TestimonialsSection)
+    | ({
+        _key: string;
+      } & FaqSection)
+    | ({
+        _key: string;
+      } & VideoSection)
+    | ({
+        _key: string;
+      } & TimelineSection)
+    | ({
+        _key: string;
+      } & ContactSection)
   >;
   seo?: Seo;
-};
-
-export type Slug = {
-  _type: "slug";
-  current?: string;
-  source?: string;
 };
 
 export type Home = {
@@ -244,49 +575,41 @@ export type Home = {
   _rev: string;
   title?: string;
   sections?: Array<
-    {
-      _key: string;
-    } & RichTextSection
+    | ({
+        _key: string;
+      } & HeroSection)
+    | ({
+        _key: string;
+      } & RichTextSection)
+    | ({
+        _key: string;
+      } & ImageTextSection)
+    | ({
+        _key: string;
+      } & CardGridSection)
+    | ({
+        _key: string;
+      } & CallToActionSection)
+    | ({
+        _key: string;
+      } & GallerySection)
+    | ({
+        _key: string;
+      } & TestimonialsSection)
+    | ({
+        _key: string;
+      } & FaqSection)
+    | ({
+        _key: string;
+      } & VideoSection)
+    | ({
+        _key: string;
+      } & TimelineSection)
+    | ({
+        _key: string;
+      } & ContactSection)
   >;
   seo?: Seo;
-};
-
-export type SanityReleaseMetadata = {
-  _type: "sanity.releaseMetadata";
-  title?: string;
-  description?: string;
-  releaseType?: "asap" | "scheduled" | "undecided";
-  intendedPublishAt?: string;
-  cardinality?: "many" | "one";
-};
-
-export type SystemRelease = {
-  _id: string;
-  _type: "system.release";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  name?: string;
-  state?:
-    | "active"
-    | "archiving"
-    | "unarchiving"
-    | "archived"
-    | "published"
-    | "publishing"
-    | "scheduled"
-    | "scheduling";
-  error?: {
-    message?: string;
-  };
-  publishAt?: string;
-  publishedAt?: string;
-  metadata?: SanityReleaseMetadata;
-  finalDocumentStates?: Array<{
-    id?: string;
-    _key: string;
-  }>;
-  userId?: string;
 };
 
 export type SanityImagePaletteSwatch = {
@@ -391,21 +714,40 @@ export type AllSanitySchemaTypes =
   | ImageBlockImage
   | SanityFileAssetReference
   | FileBlockFile
+  | ContactSection
+  | TimelineSection
+  | VideoSection
+  | FaqSection
+  | TestimonialsSection
+  | GallerySection
+  | CallToActionSection
+  | CardGridSection
+  | ImageTextSection
   | RichTextSection
+  | HeroSection
+  | Theme
+  | SectionStyle
+  | SimpleText
   | RichText
   | Seo
+  | ImageWithAlt
+  | Button
   | HomeReference
   | PageReference
+  | PostReference
+  | ProjectReference
   | Link
+  | SharedFile
+  | Slug
+  | Redirect
   | Settings
   | SanityImageCrop
   | SanityImageHotspot
   | Navigation
+  | Project
+  | Post
   | Page
-  | Slug
   | Home
-  | SanityReleaseMetadata
-  | SystemRelease
   | SanityImagePaletteSwatch
   | SanityImagePalette
   | SanityImageDimensions
@@ -417,11 +759,18 @@ export type AllSanitySchemaTypes =
 
 // Source: lib/sanity/queries.ts
 // Variable: settingsQuery
-// Query: *[_type == "settings"][0]{  title, description, logo, footerText, email, phone, shareImage,  socialLinks[]{_key, platform, url}}
+// Query: *[_type == "settings"][0]{  title, description, logo, favicon, footerText, email, phone, shareImage,  language, theme, socialLinks[]{_key, platform, url},  ownerType, ownerName, googleSiteVerification}
 export type SettingsQueryResult = {
   title: string | null;
   description: string | null;
   logo: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  } | null;
+  favicon: {
     asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
@@ -438,6 +787,8 @@ export type SettingsQueryResult = {
     crop?: SanityImageCrop;
     _type: "image";
   } | null;
+  language: "en-AU" | "en-GB" | "en-NZ" | "en-US" | "en" | null;
+  theme: Theme | null;
   socialLinks: Array<{
     _key: string;
     platform:
@@ -454,30 +805,42 @@ export type SettingsQueryResult = {
       | null;
     url: string | null;
   }> | null;
+  ownerType: "organization" | "person" | null;
+  ownerName: string | null;
+  googleSiteVerification: string | null;
 } | null;
 
 // Source: lib/sanity/queries.ts
 // Variable: pageQuery
-// Query: *[_type == "page" && path.current == $path][0]{  title,  sections[]{  ...,  _type == "richTextSection" => {content[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}}}  }}}}}
+// Query: *[_type == "page" && path.current == $path][0]{  title,  sections[]{  ...,  _type == "heroSection" => {buttons[]{..., link{  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}}}},  _type == "richTextSection" => {content[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}}}  }}},  _type == "imageTextSection" => {    text[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}}}  }},    buttons[]{..., link{  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}}}  },  _type == "cardGridSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}}}  }},    cards[]{..., text[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}}}  }}, link{  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}}},    "items": select(      source == "posts" => *[_type == "post" && defined(path.current)] | order(publishedAt desc)[0...12]{  _id, _type, title, "path": path.current, publishedAt,  "summary": excerpt, coverImage, tags},      source == "projects" => *[_type == "project" && defined(path.current)] | order(_createdAt desc)[0...12]{  _id, _type, title, "path": path.current, when,  summary, coverImage, tags}    )  },  _type == "callToActionSection" => {    text[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}}}  }},    buttons[]{..., link{  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}}}  },  _type == "gallerySection" => {intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}}}  }}},  _type == "faqSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}}}  }},    items[]{..., answer[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}}}  }}}  },  _type == "timelineSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}}}  }},    entries[]{..., description[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}}}  }}}  },  _type == "contactSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}}}  }},    "contact": *[_type == "settings"][0]{email, phone, socialLinks[]{_key, platform, url}}  },  }}
 export type PageQueryResult = {
   title: string | null;
-  sections: Array<{
-    _key: string;
-    _type: "richTextSection";
-    content: Array<
-      | {
+  sections: Array<
+    | {
+        _key: string;
+        _type: "callToActionSection";
+        heading?: string;
+        text: Array<{
           children?: Array<{
             marks?: Array<string>;
             text?: string;
             _type: "span";
             _key: string;
           }>;
-          style?: "blockquote" | "h2" | "h3" | "h4" | "normal";
+          style?: "normal";
           listItem?: "bullet" | "number";
           markDefs: Array<{
             _key: string;
             _type: "link";
-            type: "email" | "file" | "page" | "phone" | "url" | null;
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
             page:
               | {
                   _type: "home";
@@ -486,6 +849,16 @@ export type PageQueryResult = {
                 }
               | {
                   _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
                   title: string | null;
                   path: string | null;
                 }
@@ -503,49 +876,966 @@ export type PageQueryResult = {
           level?: number;
           _type: "block";
           _key: string;
-        }
-      | {
-          file?: FileBlockFile;
-          title?: string;
-          showPreview?: boolean;
-          _type: "fileBlock";
+        }> | null;
+        buttons: Array<{
           _key: string;
-        }
-      | {
-          image?: ImageBlockImage;
+          _type: "button";
+          label?: string;
+          link: {
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
+            url: string | null;
+            email: string | null;
+            phone: string | null;
+            file: {
+              asset?: SanityFileAssetReference;
+              media?: unknown;
+              _type: "file";
+            } | null;
+            openInNewTab: boolean | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+          } | null;
+          variant?: "outline" | "solid";
+        }> | null;
+        style?: SectionStyle;
+      }
+    | {
+        _key: string;
+        _type: "cardGridSection";
+        heading?: string;
+        intro: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "normal";
+          listItem?: "bullet" | "number";
+          markDefs: Array<{
+            _key: string;
+            _type: "link";
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+            url: string | null;
+            openInNewTab: boolean | null;
+            file: {
+              asset?: SanityFileAssetReference;
+              media?: unknown;
+              _type: "file";
+            } | null;
+            email: string | null;
+            phone: string | null;
+          }> | null;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }> | null;
+        source?: "manual" | "posts" | "projects";
+        count?: 12 | 3 | 6 | 9;
+        cards: Array<{
+          image?: ImageWithAlt;
+          title?: string;
+          text: Array<{
+            children?: Array<{
+              marks?: Array<string>;
+              text?: string;
+              _type: "span";
+              _key: string;
+            }>;
+            style?: "normal";
+            listItem?: "bullet" | "number";
+            markDefs: Array<{
+              _key: string;
+              _type: "link";
+              type:
+                | "blog"
+                | "email"
+                | "file"
+                | "page"
+                | "phone"
+                | "projects"
+                | "url"
+                | null;
+              page:
+                | {
+                    _type: "home";
+                    title: string | null;
+                    path: null;
+                  }
+                | {
+                    _type: "page";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | {
+                    _type: "post";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | {
+                    _type: "project";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | null;
+              url: string | null;
+              openInNewTab: boolean | null;
+              file: {
+                asset?: SanityFileAssetReference;
+                media?: unknown;
+                _type: "file";
+              } | null;
+              email: string | null;
+              phone: string | null;
+            }> | null;
+            level?: number;
+            _type: "block";
+            _key: string;
+          }> | null;
+          link: {
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
+            url: string | null;
+            email: string | null;
+            phone: string | null;
+            file: {
+              asset?: SanityFileAssetReference;
+              media?: unknown;
+              _type: "file";
+            } | null;
+            openInNewTab: boolean | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+          } | null;
+          _type: "card";
+          _key: string;
+        }> | null;
+        columns?: 2 | 3 | 4;
+        style?: SectionStyle;
+        items:
+          | Array<{
+              _id: string;
+              _type: "post";
+              title: string | null;
+              path: string;
+              publishedAt: string | null;
+              summary: string | null;
+              coverImage: ImageWithAlt | null;
+              tags: Array<string> | null;
+            }>
+          | Array<{
+              _id: string;
+              _type: "project";
+              title: string | null;
+              path: string;
+              when: string | null;
+              summary: string | null;
+              coverImage: ImageWithAlt | null;
+              tags: Array<string> | null;
+            }>
+          | null;
+      }
+    | {
+        _key: string;
+        _type: "contactSection";
+        heading?: string;
+        intro: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "normal";
+          listItem?: "bullet" | "number";
+          markDefs: Array<{
+            _key: string;
+            _type: "link";
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+            url: string | null;
+            openInNewTab: boolean | null;
+            file: {
+              asset?: SanityFileAssetReference;
+              media?: unknown;
+              _type: "file";
+            } | null;
+            email: string | null;
+            phone: string | null;
+          }> | null;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }> | null;
+        style?: SectionStyle;
+        contact: {
+          email: string | null;
+          phone: string | null;
+          socialLinks: Array<{
+            _key: string;
+            platform:
+              | "bluesky"
+              | "facebook"
+              | "github"
+              | "instagram"
+              | "linkedin"
+              | "mastodon"
+              | "tiktok"
+              | "website"
+              | "x"
+              | "youtube"
+              | null;
+            url: string | null;
+          }> | null;
+        } | null;
+      }
+    | {
+        _key: string;
+        _type: "faqSection";
+        heading?: string;
+        intro: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "normal";
+          listItem?: "bullet" | "number";
+          markDefs: Array<{
+            _key: string;
+            _type: "link";
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+            url: string | null;
+            openInNewTab: boolean | null;
+            file: {
+              asset?: SanityFileAssetReference;
+              media?: unknown;
+              _type: "file";
+            } | null;
+            email: string | null;
+            phone: string | null;
+          }> | null;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }> | null;
+        items: Array<{
+          question?: string;
+          answer: Array<{
+            children?: Array<{
+              marks?: Array<string>;
+              text?: string;
+              _type: "span";
+              _key: string;
+            }>;
+            style?: "normal";
+            listItem?: "bullet" | "number";
+            markDefs: Array<{
+              _key: string;
+              _type: "link";
+              type:
+                | "blog"
+                | "email"
+                | "file"
+                | "page"
+                | "phone"
+                | "projects"
+                | "url"
+                | null;
+              page:
+                | {
+                    _type: "home";
+                    title: string | null;
+                    path: null;
+                  }
+                | {
+                    _type: "page";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | {
+                    _type: "post";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | {
+                    _type: "project";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | null;
+              url: string | null;
+              openInNewTab: boolean | null;
+              file: {
+                asset?: SanityFileAssetReference;
+                media?: unknown;
+                _type: "file";
+              } | null;
+              email: string | null;
+              phone: string | null;
+            }> | null;
+            level?: number;
+            _type: "block";
+            _key: string;
+          }> | null;
+          _type: "faqItem";
+          _key: string;
+        }> | null;
+        style?: SectionStyle;
+      }
+    | {
+        _key: string;
+        _type: "gallerySection";
+        heading?: string;
+        intro: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "normal";
+          listItem?: "bullet" | "number";
+          markDefs: Array<{
+            _key: string;
+            _type: "link";
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+            url: string | null;
+            openInNewTab: boolean | null;
+            file: {
+              asset?: SanityFileAssetReference;
+              media?: unknown;
+              _type: "file";
+            } | null;
+            email: string | null;
+            phone: string | null;
+          }> | null;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }> | null;
+        images?: Array<{
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
           alt?: string;
           caption?: string;
-          size?: "full" | "large" | "medium" | "small";
-          alignment?: "center" | "left" | "wrapLeft";
-          _type: "imageBlock";
+          _type: "galleryImage";
           _key: string;
-        }
-    > | null;
-  }> | null;
+        }>;
+        columns?: 2 | 3 | 4;
+        style?: SectionStyle;
+      }
+    | {
+        _key: string;
+        _type: "heroSection";
+        heading?: string;
+        subheading?: string;
+        image?: ImageWithAlt;
+        buttons: Array<{
+          _key: string;
+          _type: "button";
+          label?: string;
+          link: {
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
+            url: string | null;
+            email: string | null;
+            phone: string | null;
+            file: {
+              asset?: SanityFileAssetReference;
+              media?: unknown;
+              _type: "file";
+            } | null;
+            openInNewTab: boolean | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+          } | null;
+          variant?: "outline" | "solid";
+        }> | null;
+        layout?: "centered" | "overlay" | "split";
+        style?: SectionStyle;
+      }
+    | {
+        _key: string;
+        _type: "imageTextSection";
+        heading?: string;
+        text: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "normal";
+          listItem?: "bullet" | "number";
+          markDefs: Array<{
+            _key: string;
+            _type: "link";
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+            url: string | null;
+            openInNewTab: boolean | null;
+            file: {
+              asset?: SanityFileAssetReference;
+              media?: unknown;
+              _type: "file";
+            } | null;
+            email: string | null;
+            phone: string | null;
+          }> | null;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }> | null;
+        image?: ImageWithAlt;
+        imagePosition?: "left" | "right";
+        buttons: Array<{
+          _key: string;
+          _type: "button";
+          label?: string;
+          link: {
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
+            url: string | null;
+            email: string | null;
+            phone: string | null;
+            file: {
+              asset?: SanityFileAssetReference;
+              media?: unknown;
+              _type: "file";
+            } | null;
+            openInNewTab: boolean | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+          } | null;
+          variant?: "outline" | "solid";
+        }> | null;
+        style?: SectionStyle;
+      }
+    | {
+        _key: string;
+        _type: "richTextSection";
+        content: Array<
+          | {
+              children?: Array<{
+                marks?: Array<string>;
+                text?: string;
+                _type: "span";
+                _key: string;
+              }>;
+              style?: "blockquote" | "h2" | "h3" | "h4" | "normal";
+              listItem?: "bullet" | "number";
+              markDefs: Array<{
+                _key: string;
+                _type: "link";
+                type:
+                  | "blog"
+                  | "email"
+                  | "file"
+                  | "page"
+                  | "phone"
+                  | "projects"
+                  | "url"
+                  | null;
+                page:
+                  | {
+                      _type: "home";
+                      title: string | null;
+                      path: null;
+                    }
+                  | {
+                      _type: "page";
+                      title: string | null;
+                      path: string | null;
+                    }
+                  | {
+                      _type: "post";
+                      title: string | null;
+                      path: string | null;
+                    }
+                  | {
+                      _type: "project";
+                      title: string | null;
+                      path: string | null;
+                    }
+                  | null;
+                url: string | null;
+                openInNewTab: boolean | null;
+                file: {
+                  asset?: SanityFileAssetReference;
+                  media?: unknown;
+                  _type: "file";
+                } | null;
+                email: string | null;
+                phone: string | null;
+              }> | null;
+              level?: number;
+              _type: "block";
+              _key: string;
+            }
+          | {
+              file?: FileBlockFile;
+              title?: string;
+              showPreview?: boolean;
+              _type: "fileBlock";
+              _key: string;
+            }
+          | {
+              image?: ImageBlockImage;
+              alt?: string;
+              caption?: string;
+              size?: "full" | "large" | "medium" | "small";
+              alignment?: "center" | "left" | "wrapLeft";
+              _type: "imageBlock";
+              _key: string;
+            }
+        > | null;
+        style?: SectionStyle;
+      }
+    | {
+        _key: string;
+        _type: "testimonialsSection";
+        heading?: string;
+        testimonials?: Array<{
+          quote?: string;
+          name?: string;
+          role?: string;
+          photo?: ImageWithAlt;
+          _type: "testimonial";
+          _key: string;
+        }>;
+        style?: SectionStyle;
+      }
+    | {
+        _key: string;
+        _type: "timelineSection";
+        heading?: string;
+        intro: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "normal";
+          listItem?: "bullet" | "number";
+          markDefs: Array<{
+            _key: string;
+            _type: "link";
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+            url: string | null;
+            openInNewTab: boolean | null;
+            file: {
+              asset?: SanityFileAssetReference;
+              media?: unknown;
+              _type: "file";
+            } | null;
+            email: string | null;
+            phone: string | null;
+          }> | null;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }> | null;
+        entries: Array<{
+          title?: string;
+          organisation?: string;
+          period?: string;
+          description: Array<{
+            children?: Array<{
+              marks?: Array<string>;
+              text?: string;
+              _type: "span";
+              _key: string;
+            }>;
+            style?: "normal";
+            listItem?: "bullet" | "number";
+            markDefs: Array<{
+              _key: string;
+              _type: "link";
+              type:
+                | "blog"
+                | "email"
+                | "file"
+                | "page"
+                | "phone"
+                | "projects"
+                | "url"
+                | null;
+              page:
+                | {
+                    _type: "home";
+                    title: string | null;
+                    path: null;
+                  }
+                | {
+                    _type: "page";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | {
+                    _type: "post";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | {
+                    _type: "project";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | null;
+              url: string | null;
+              openInNewTab: boolean | null;
+              file: {
+                asset?: SanityFileAssetReference;
+                media?: unknown;
+                _type: "file";
+              } | null;
+              email: string | null;
+              phone: string | null;
+            }> | null;
+            level?: number;
+            _type: "block";
+            _key: string;
+          }> | null;
+          _type: "timelineEntry";
+          _key: string;
+        }> | null;
+        style?: SectionStyle;
+      }
+    | {
+        _key: string;
+        _type: "videoSection";
+        heading?: string;
+        url?: string;
+        title?: string;
+        caption?: string;
+        style?: SectionStyle;
+      }
+  > | null;
 } | null;
 
 // Source: lib/sanity/queries.ts
 // Variable: homeQuery
-// Query: *[_type == "home"][0]{  title,  sections[]{  ...,  _type == "richTextSection" => {content[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}}}  }}}}}
+// Query: *[_type == "home"][0]{  title,  sections[]{  ...,  _type == "heroSection" => {buttons[]{..., link{  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}}}},  _type == "richTextSection" => {content[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}}}  }}},  _type == "imageTextSection" => {    text[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}}}  }},    buttons[]{..., link{  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}}}  },  _type == "cardGridSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}}}  }},    cards[]{..., text[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}}}  }}, link{  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}}},    "items": select(      source == "posts" => *[_type == "post" && defined(path.current)] | order(publishedAt desc)[0...12]{  _id, _type, title, "path": path.current, publishedAt,  "summary": excerpt, coverImage, tags},      source == "projects" => *[_type == "project" && defined(path.current)] | order(_createdAt desc)[0...12]{  _id, _type, title, "path": path.current, when,  summary, coverImage, tags}    )  },  _type == "callToActionSection" => {    text[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}}}  }},    buttons[]{..., link{  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}}}  },  _type == "gallerySection" => {intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}}}  }}},  _type == "faqSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}}}  }},    items[]{..., answer[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}}}  }}}  },  _type == "timelineSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}}}  }},    entries[]{..., description[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}}}  }}}  },  _type == "contactSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}}}  }},    "contact": *[_type == "settings"][0]{email, phone, socialLinks[]{_key, platform, url}}  },  }}
 export type HomeQueryResult = {
   title: string | null;
-  sections: Array<{
-    _key: string;
-    _type: "richTextSection";
-    content: Array<
-      | {
+  sections: Array<
+    | {
+        _key: string;
+        _type: "callToActionSection";
+        heading?: string;
+        text: Array<{
           children?: Array<{
             marks?: Array<string>;
             text?: string;
             _type: "span";
             _key: string;
           }>;
-          style?: "blockquote" | "h2" | "h3" | "h4" | "normal";
+          style?: "normal";
           listItem?: "bullet" | "number";
           markDefs: Array<{
             _key: string;
             _type: "link";
-            type: "email" | "file" | "page" | "phone" | "url" | null;
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
             page:
               | {
                   _type: "home";
@@ -554,6 +1844,16 @@ export type HomeQueryResult = {
                 }
               | {
                   _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
                   title: string | null;
                   path: string | null;
                 }
@@ -571,25 +1871,933 @@ export type HomeQueryResult = {
           level?: number;
           _type: "block";
           _key: string;
-        }
-      | {
-          file?: FileBlockFile;
-          title?: string;
-          showPreview?: boolean;
-          _type: "fileBlock";
+        }> | null;
+        buttons: Array<{
           _key: string;
-        }
-      | {
-          image?: ImageBlockImage;
+          _type: "button";
+          label?: string;
+          link: {
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
+            url: string | null;
+            email: string | null;
+            phone: string | null;
+            file: {
+              asset?: SanityFileAssetReference;
+              media?: unknown;
+              _type: "file";
+            } | null;
+            openInNewTab: boolean | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+          } | null;
+          variant?: "outline" | "solid";
+        }> | null;
+        style?: SectionStyle;
+      }
+    | {
+        _key: string;
+        _type: "cardGridSection";
+        heading?: string;
+        intro: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "normal";
+          listItem?: "bullet" | "number";
+          markDefs: Array<{
+            _key: string;
+            _type: "link";
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+            url: string | null;
+            openInNewTab: boolean | null;
+            file: {
+              asset?: SanityFileAssetReference;
+              media?: unknown;
+              _type: "file";
+            } | null;
+            email: string | null;
+            phone: string | null;
+          }> | null;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }> | null;
+        source?: "manual" | "posts" | "projects";
+        count?: 12 | 3 | 6 | 9;
+        cards: Array<{
+          image?: ImageWithAlt;
+          title?: string;
+          text: Array<{
+            children?: Array<{
+              marks?: Array<string>;
+              text?: string;
+              _type: "span";
+              _key: string;
+            }>;
+            style?: "normal";
+            listItem?: "bullet" | "number";
+            markDefs: Array<{
+              _key: string;
+              _type: "link";
+              type:
+                | "blog"
+                | "email"
+                | "file"
+                | "page"
+                | "phone"
+                | "projects"
+                | "url"
+                | null;
+              page:
+                | {
+                    _type: "home";
+                    title: string | null;
+                    path: null;
+                  }
+                | {
+                    _type: "page";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | {
+                    _type: "post";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | {
+                    _type: "project";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | null;
+              url: string | null;
+              openInNewTab: boolean | null;
+              file: {
+                asset?: SanityFileAssetReference;
+                media?: unknown;
+                _type: "file";
+              } | null;
+              email: string | null;
+              phone: string | null;
+            }> | null;
+            level?: number;
+            _type: "block";
+            _key: string;
+          }> | null;
+          link: {
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
+            url: string | null;
+            email: string | null;
+            phone: string | null;
+            file: {
+              asset?: SanityFileAssetReference;
+              media?: unknown;
+              _type: "file";
+            } | null;
+            openInNewTab: boolean | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+          } | null;
+          _type: "card";
+          _key: string;
+        }> | null;
+        columns?: 2 | 3 | 4;
+        style?: SectionStyle;
+        items:
+          | Array<{
+              _id: string;
+              _type: "post";
+              title: string | null;
+              path: string;
+              publishedAt: string | null;
+              summary: string | null;
+              coverImage: ImageWithAlt | null;
+              tags: Array<string> | null;
+            }>
+          | Array<{
+              _id: string;
+              _type: "project";
+              title: string | null;
+              path: string;
+              when: string | null;
+              summary: string | null;
+              coverImage: ImageWithAlt | null;
+              tags: Array<string> | null;
+            }>
+          | null;
+      }
+    | {
+        _key: string;
+        _type: "contactSection";
+        heading?: string;
+        intro: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "normal";
+          listItem?: "bullet" | "number";
+          markDefs: Array<{
+            _key: string;
+            _type: "link";
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+            url: string | null;
+            openInNewTab: boolean | null;
+            file: {
+              asset?: SanityFileAssetReference;
+              media?: unknown;
+              _type: "file";
+            } | null;
+            email: string | null;
+            phone: string | null;
+          }> | null;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }> | null;
+        style?: SectionStyle;
+        contact: {
+          email: string | null;
+          phone: string | null;
+          socialLinks: Array<{
+            _key: string;
+            platform:
+              | "bluesky"
+              | "facebook"
+              | "github"
+              | "instagram"
+              | "linkedin"
+              | "mastodon"
+              | "tiktok"
+              | "website"
+              | "x"
+              | "youtube"
+              | null;
+            url: string | null;
+          }> | null;
+        } | null;
+      }
+    | {
+        _key: string;
+        _type: "faqSection";
+        heading?: string;
+        intro: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "normal";
+          listItem?: "bullet" | "number";
+          markDefs: Array<{
+            _key: string;
+            _type: "link";
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+            url: string | null;
+            openInNewTab: boolean | null;
+            file: {
+              asset?: SanityFileAssetReference;
+              media?: unknown;
+              _type: "file";
+            } | null;
+            email: string | null;
+            phone: string | null;
+          }> | null;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }> | null;
+        items: Array<{
+          question?: string;
+          answer: Array<{
+            children?: Array<{
+              marks?: Array<string>;
+              text?: string;
+              _type: "span";
+              _key: string;
+            }>;
+            style?: "normal";
+            listItem?: "bullet" | "number";
+            markDefs: Array<{
+              _key: string;
+              _type: "link";
+              type:
+                | "blog"
+                | "email"
+                | "file"
+                | "page"
+                | "phone"
+                | "projects"
+                | "url"
+                | null;
+              page:
+                | {
+                    _type: "home";
+                    title: string | null;
+                    path: null;
+                  }
+                | {
+                    _type: "page";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | {
+                    _type: "post";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | {
+                    _type: "project";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | null;
+              url: string | null;
+              openInNewTab: boolean | null;
+              file: {
+                asset?: SanityFileAssetReference;
+                media?: unknown;
+                _type: "file";
+              } | null;
+              email: string | null;
+              phone: string | null;
+            }> | null;
+            level?: number;
+            _type: "block";
+            _key: string;
+          }> | null;
+          _type: "faqItem";
+          _key: string;
+        }> | null;
+        style?: SectionStyle;
+      }
+    | {
+        _key: string;
+        _type: "gallerySection";
+        heading?: string;
+        intro: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "normal";
+          listItem?: "bullet" | "number";
+          markDefs: Array<{
+            _key: string;
+            _type: "link";
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+            url: string | null;
+            openInNewTab: boolean | null;
+            file: {
+              asset?: SanityFileAssetReference;
+              media?: unknown;
+              _type: "file";
+            } | null;
+            email: string | null;
+            phone: string | null;
+          }> | null;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }> | null;
+        images?: Array<{
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
           alt?: string;
           caption?: string;
-          size?: "full" | "large" | "medium" | "small";
-          alignment?: "center" | "left" | "wrapLeft";
-          _type: "imageBlock";
+          _type: "galleryImage";
           _key: string;
-        }
-    > | null;
-  }> | null;
+        }>;
+        columns?: 2 | 3 | 4;
+        style?: SectionStyle;
+      }
+    | {
+        _key: string;
+        _type: "heroSection";
+        heading?: string;
+        subheading?: string;
+        image?: ImageWithAlt;
+        buttons: Array<{
+          _key: string;
+          _type: "button";
+          label?: string;
+          link: {
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
+            url: string | null;
+            email: string | null;
+            phone: string | null;
+            file: {
+              asset?: SanityFileAssetReference;
+              media?: unknown;
+              _type: "file";
+            } | null;
+            openInNewTab: boolean | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+          } | null;
+          variant?: "outline" | "solid";
+        }> | null;
+        layout?: "centered" | "overlay" | "split";
+        style?: SectionStyle;
+      }
+    | {
+        _key: string;
+        _type: "imageTextSection";
+        heading?: string;
+        text: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "normal";
+          listItem?: "bullet" | "number";
+          markDefs: Array<{
+            _key: string;
+            _type: "link";
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+            url: string | null;
+            openInNewTab: boolean | null;
+            file: {
+              asset?: SanityFileAssetReference;
+              media?: unknown;
+              _type: "file";
+            } | null;
+            email: string | null;
+            phone: string | null;
+          }> | null;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }> | null;
+        image?: ImageWithAlt;
+        imagePosition?: "left" | "right";
+        buttons: Array<{
+          _key: string;
+          _type: "button";
+          label?: string;
+          link: {
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
+            url: string | null;
+            email: string | null;
+            phone: string | null;
+            file: {
+              asset?: SanityFileAssetReference;
+              media?: unknown;
+              _type: "file";
+            } | null;
+            openInNewTab: boolean | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+          } | null;
+          variant?: "outline" | "solid";
+        }> | null;
+        style?: SectionStyle;
+      }
+    | {
+        _key: string;
+        _type: "richTextSection";
+        content: Array<
+          | {
+              children?: Array<{
+                marks?: Array<string>;
+                text?: string;
+                _type: "span";
+                _key: string;
+              }>;
+              style?: "blockquote" | "h2" | "h3" | "h4" | "normal";
+              listItem?: "bullet" | "number";
+              markDefs: Array<{
+                _key: string;
+                _type: "link";
+                type:
+                  | "blog"
+                  | "email"
+                  | "file"
+                  | "page"
+                  | "phone"
+                  | "projects"
+                  | "url"
+                  | null;
+                page:
+                  | {
+                      _type: "home";
+                      title: string | null;
+                      path: null;
+                    }
+                  | {
+                      _type: "page";
+                      title: string | null;
+                      path: string | null;
+                    }
+                  | {
+                      _type: "post";
+                      title: string | null;
+                      path: string | null;
+                    }
+                  | {
+                      _type: "project";
+                      title: string | null;
+                      path: string | null;
+                    }
+                  | null;
+                url: string | null;
+                openInNewTab: boolean | null;
+                file: {
+                  asset?: SanityFileAssetReference;
+                  media?: unknown;
+                  _type: "file";
+                } | null;
+                email: string | null;
+                phone: string | null;
+              }> | null;
+              level?: number;
+              _type: "block";
+              _key: string;
+            }
+          | {
+              file?: FileBlockFile;
+              title?: string;
+              showPreview?: boolean;
+              _type: "fileBlock";
+              _key: string;
+            }
+          | {
+              image?: ImageBlockImage;
+              alt?: string;
+              caption?: string;
+              size?: "full" | "large" | "medium" | "small";
+              alignment?: "center" | "left" | "wrapLeft";
+              _type: "imageBlock";
+              _key: string;
+            }
+        > | null;
+        style?: SectionStyle;
+      }
+    | {
+        _key: string;
+        _type: "testimonialsSection";
+        heading?: string;
+        testimonials?: Array<{
+          quote?: string;
+          name?: string;
+          role?: string;
+          photo?: ImageWithAlt;
+          _type: "testimonial";
+          _key: string;
+        }>;
+        style?: SectionStyle;
+      }
+    | {
+        _key: string;
+        _type: "timelineSection";
+        heading?: string;
+        intro: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "normal";
+          listItem?: "bullet" | "number";
+          markDefs: Array<{
+            _key: string;
+            _type: "link";
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+            url: string | null;
+            openInNewTab: boolean | null;
+            file: {
+              asset?: SanityFileAssetReference;
+              media?: unknown;
+              _type: "file";
+            } | null;
+            email: string | null;
+            phone: string | null;
+          }> | null;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }> | null;
+        entries: Array<{
+          title?: string;
+          organisation?: string;
+          period?: string;
+          description: Array<{
+            children?: Array<{
+              marks?: Array<string>;
+              text?: string;
+              _type: "span";
+              _key: string;
+            }>;
+            style?: "normal";
+            listItem?: "bullet" | "number";
+            markDefs: Array<{
+              _key: string;
+              _type: "link";
+              type:
+                | "blog"
+                | "email"
+                | "file"
+                | "page"
+                | "phone"
+                | "projects"
+                | "url"
+                | null;
+              page:
+                | {
+                    _type: "home";
+                    title: string | null;
+                    path: null;
+                  }
+                | {
+                    _type: "page";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | {
+                    _type: "post";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | {
+                    _type: "project";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | null;
+              url: string | null;
+              openInNewTab: boolean | null;
+              file: {
+                asset?: SanityFileAssetReference;
+                media?: unknown;
+                _type: "file";
+              } | null;
+              email: string | null;
+              phone: string | null;
+            }> | null;
+            level?: number;
+            _type: "block";
+            _key: string;
+          }> | null;
+          _type: "timelineEntry";
+          _key: string;
+        }> | null;
+        style?: SectionStyle;
+      }
+    | {
+        _key: string;
+        _type: "videoSection";
+        heading?: string;
+        url?: string;
+        title?: string;
+        caption?: string;
+        style?: SectionStyle;
+      }
+  > | null;
 } | null;
 
 // Source: lib/sanity/queries.ts
@@ -642,7 +2850,15 @@ export type NavigationQueryResult = {
           _key: string;
           label: string | null;
           link: {
-            type: "email" | "file" | "page" | "phone" | "url" | null;
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
             url: string | null;
             email: string | null;
             phone: string | null;
@@ -663,6 +2879,16 @@ export type NavigationQueryResult = {
                   title: string | null;
                   path: string | null;
                 }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
+                  title: string | null;
+                  path: string | null;
+                }
               | null;
           } | null;
         }> | null;
@@ -672,7 +2898,15 @@ export type NavigationQueryResult = {
         _type: "navLink";
         label: string | null;
         link: {
-          type: "email" | "file" | "page" | "phone" | "url" | null;
+          type:
+            | "blog"
+            | "email"
+            | "file"
+            | "page"
+            | "phone"
+            | "projects"
+            | "url"
+            | null;
           url: string | null;
           email: string | null;
           phone: string | null;
@@ -693,6 +2927,16 @@ export type NavigationQueryResult = {
                 title: string | null;
                 path: string | null;
               }
+            | {
+                _type: "post";
+                title: string | null;
+                path: string | null;
+              }
+            | {
+                _type: "project";
+                title: string | null;
+                path: string | null;
+              }
             | null;
         } | null;
       }
@@ -701,16 +2945,370 @@ export type NavigationQueryResult = {
 
 // Source: lib/sanity/queries.ts
 // Variable: sitemapQuery
-// Query: {  "home": *[_type == "home"][0]{_updatedAt},  "pages": *[_type == "page" && defined(path.current) && seo.noIndex != true]{    "path": path.current,    _updatedAt  }}
+// Query: {  "home": *[_type == "home"][0]{_updatedAt},  "documents": *[    _type in ["page", "post", "project"] &&    defined(path.current) &&    seo.noIndex != true  ]{_type, "path": path.current, _updatedAt}}
 export type SitemapQueryResult = {
   home: {
     _updatedAt: string;
   } | null;
-  pages: Array<{
-    path: string;
-    _updatedAt: string;
-  }>;
+  documents: Array<
+    | {
+        _type: "page";
+        path: string;
+        _updatedAt: string;
+      }
+    | {
+        _type: "post";
+        path: string;
+        _updatedAt: string;
+      }
+    | {
+        _type: "project";
+        path: string;
+        _updatedAt: string;
+      }
+  >;
 };
+
+// Source: lib/sanity/queries.ts
+// Variable: postsQuery
+// Query: *[_type == "post" && defined(path.current)] | order(publishedAt desc){  _id, _type, title, "path": path.current, publishedAt,  "summary": excerpt, coverImage, tags}
+export type PostsQueryResult = Array<{
+  _id: string;
+  _type: "post";
+  title: string | null;
+  path: string;
+  publishedAt: string | null;
+  summary: string | null;
+  coverImage: ImageWithAlt | null;
+  tags: Array<string> | null;
+}>;
+
+// Source: lib/sanity/queries.ts
+// Variable: postQuery
+// Query: *[_type == "post" && path.current == $path][0]{  title, publishedAt, excerpt, coverImage, tags,  content[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}}}  }}}
+export type PostQueryResult = {
+  title: string | null;
+  publishedAt: string | null;
+  excerpt: string | null;
+  coverImage: ImageWithAlt | null;
+  tags: Array<string> | null;
+  content: Array<
+    | {
+        children?: Array<{
+          marks?: Array<string>;
+          text?: string;
+          _type: "span";
+          _key: string;
+        }>;
+        style?: "blockquote" | "h2" | "h3" | "h4" | "normal";
+        listItem?: "bullet" | "number";
+        markDefs: Array<{
+          _key: string;
+          _type: "link";
+          type:
+            | "blog"
+            | "email"
+            | "file"
+            | "page"
+            | "phone"
+            | "projects"
+            | "url"
+            | null;
+          page:
+            | {
+                _type: "home";
+                title: string | null;
+                path: null;
+              }
+            | {
+                _type: "page";
+                title: string | null;
+                path: string | null;
+              }
+            | {
+                _type: "post";
+                title: string | null;
+                path: string | null;
+              }
+            | {
+                _type: "project";
+                title: string | null;
+                path: string | null;
+              }
+            | null;
+          url: string | null;
+          openInNewTab: boolean | null;
+          file: {
+            asset?: SanityFileAssetReference;
+            media?: unknown;
+            _type: "file";
+          } | null;
+          email: string | null;
+          phone: string | null;
+        }> | null;
+        level?: number;
+        _type: "block";
+        _key: string;
+      }
+    | {
+        file?: FileBlockFile;
+        title?: string;
+        showPreview?: boolean;
+        _type: "fileBlock";
+        _key: string;
+      }
+    | {
+        image?: ImageBlockImage;
+        alt?: string;
+        caption?: string;
+        size?: "full" | "large" | "medium" | "small";
+        alignment?: "center" | "left" | "wrapLeft";
+        _type: "imageBlock";
+        _key: string;
+      }
+  > | null;
+} | null;
+
+// Source: lib/sanity/queries.ts
+// Variable: postMetaQuery
+// Query: *[_type == "post" && path.current == $path][0]{  title, excerpt, publishedAt, _updatedAt, coverImage, seo{title, description, image, noIndex}}
+export type PostMetaQueryResult = {
+  title: string | null;
+  excerpt: string | null;
+  publishedAt: string | null;
+  _updatedAt: string;
+  coverImage: ImageWithAlt | null;
+  seo: {
+    title: string | null;
+    description: string | null;
+    image: {
+      asset?: SanityImageAssetReference;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      _type: "image";
+    } | null;
+    noIndex: boolean | null;
+  } | null;
+} | null;
+
+// Source: lib/sanity/queries.ts
+// Variable: postPathsQuery
+// Query: *[_type == "post" && defined(path.current)].path.current
+export type PostPathsQueryResult = Array<string>;
+
+// Source: lib/sanity/queries.ts
+// Variable: projectsQuery
+// Query: *[_type == "project" && defined(path.current)] | order(_createdAt desc){  _id, _type, title, "path": path.current, when,  summary, coverImage, tags}
+export type ProjectsQueryResult = Array<{
+  _id: string;
+  _type: "project";
+  title: string | null;
+  path: string;
+  when: string | null;
+  summary: string | null;
+  coverImage: ImageWithAlt | null;
+  tags: Array<string> | null;
+}>;
+
+// Source: lib/sanity/queries.ts
+// Variable: projectQuery
+// Query: *[_type == "project" && path.current == $path][0]{  title, summary, coverImage, when, client, tags,  link{  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}},  content[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}}}  }}}
+export type ProjectQueryResult = {
+  title: string | null;
+  summary: string | null;
+  coverImage: ImageWithAlt | null;
+  when: string | null;
+  client: string | null;
+  tags: Array<string> | null;
+  link: {
+    type:
+      "blog" | "email" | "file" | "page" | "phone" | "projects" | "url" | null;
+    url: string | null;
+    email: string | null;
+    phone: string | null;
+    file: {
+      asset?: SanityFileAssetReference;
+      media?: unknown;
+      _type: "file";
+    } | null;
+    openInNewTab: boolean | null;
+    page:
+      | {
+          _type: "home";
+          title: string | null;
+          path: null;
+        }
+      | {
+          _type: "page";
+          title: string | null;
+          path: string | null;
+        }
+      | {
+          _type: "post";
+          title: string | null;
+          path: string | null;
+        }
+      | {
+          _type: "project";
+          title: string | null;
+          path: string | null;
+        }
+      | null;
+  } | null;
+  content: Array<
+    | {
+        children?: Array<{
+          marks?: Array<string>;
+          text?: string;
+          _type: "span";
+          _key: string;
+        }>;
+        style?: "blockquote" | "h2" | "h3" | "h4" | "normal";
+        listItem?: "bullet" | "number";
+        markDefs: Array<{
+          _key: string;
+          _type: "link";
+          type:
+            | "blog"
+            | "email"
+            | "file"
+            | "page"
+            | "phone"
+            | "projects"
+            | "url"
+            | null;
+          page:
+            | {
+                _type: "home";
+                title: string | null;
+                path: null;
+              }
+            | {
+                _type: "page";
+                title: string | null;
+                path: string | null;
+              }
+            | {
+                _type: "post";
+                title: string | null;
+                path: string | null;
+              }
+            | {
+                _type: "project";
+                title: string | null;
+                path: string | null;
+              }
+            | null;
+          url: string | null;
+          openInNewTab: boolean | null;
+          file: {
+            asset?: SanityFileAssetReference;
+            media?: unknown;
+            _type: "file";
+          } | null;
+          email: string | null;
+          phone: string | null;
+        }> | null;
+        level?: number;
+        _type: "block";
+        _key: string;
+      }
+    | {
+        file?: FileBlockFile;
+        title?: string;
+        showPreview?: boolean;
+        _type: "fileBlock";
+        _key: string;
+      }
+    | {
+        image?: ImageBlockImage;
+        alt?: string;
+        caption?: string;
+        size?: "full" | "large" | "medium" | "small";
+        alignment?: "center" | "left" | "wrapLeft";
+        _type: "imageBlock";
+        _key: string;
+      }
+  > | null;
+} | null;
+
+// Source: lib/sanity/queries.ts
+// Variable: projectMetaQuery
+// Query: *[_type == "project" && path.current == $path][0]{  title, summary, coverImage, seo{title, description, image, noIndex}}
+export type ProjectMetaQueryResult = {
+  title: string | null;
+  summary: string | null;
+  coverImage: ImageWithAlt | null;
+  seo: {
+    title: string | null;
+    description: string | null;
+    image: {
+      asset?: SanityImageAssetReference;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      _type: "image";
+    } | null;
+    noIndex: boolean | null;
+  } | null;
+} | null;
+
+// Source: lib/sanity/queries.ts
+// Variable: projectPathsQuery
+// Query: *[_type == "project" && defined(path.current)].path.current
+export type ProjectPathsQueryResult = Array<string>;
+
+// Source: lib/sanity/queries.ts
+// Variable: redirectQuery
+// Query: *[_type == "redirect" && from == $path][0]{isPermanent, to{  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}}}
+export type RedirectQueryResult = {
+  isPermanent: boolean | null;
+  to: {
+    type:
+      "blog" | "email" | "file" | "page" | "phone" | "projects" | "url" | null;
+    url: string | null;
+    email: string | null;
+    phone: string | null;
+    file: {
+      asset?: SanityFileAssetReference;
+      media?: unknown;
+      _type: "file";
+    } | null;
+    openInNewTab: boolean | null;
+    page:
+      | {
+          _type: "home";
+          title: string | null;
+          path: null;
+        }
+      | {
+          _type: "page";
+          title: string | null;
+          path: string | null;
+        }
+      | {
+          _type: "post";
+          title: string | null;
+          path: string | null;
+        }
+      | {
+          _type: "project";
+          title: string | null;
+          path: string | null;
+        }
+      | null;
+  } | null;
+} | null;
+
+// Source: lib/sanity/queries.ts
+// Variable: sharedFileQuery
+// Query: *[_type == "sharedFile" && name.current == $name][0].file
+export type SharedFileQueryResult = {
+  asset?: SanityFileAssetReference;
+  media?: unknown;
+  _type: "file";
+} | null;
 
 // Source: lib/sanity/queries.ts
 // Variable: pagePathsQuery
@@ -720,13 +3318,23 @@ export type PagePathsQueryResult = Array<string>;
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '\n*[_type == "settings"][0]{\n  title, description, logo, footerText, email, phone, shareImage,\n  socialLinks[]{_key, platform, url}\n}\n': SettingsQueryResult;
-    '\n*[_type == "page" && path.current == $path][0]{\n  title,\n  sections[]{\n  ...,\n  _type == "richTextSection" => {content[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n}}\n}\n}\n': PageQueryResult;
-    '\n*[_type == "home"][0]{\n  title,\n  sections[]{\n  ...,\n  _type == "richTextSection" => {content[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n}}\n}\n}\n': HomeQueryResult;
+    '\n*[_type == "settings"][0]{\n  title, description, logo, favicon, footerText, email, phone, shareImage,\n  language, theme, socialLinks[]{_key, platform, url},\n  ownerType, ownerName, googleSiteVerification\n}\n': SettingsQueryResult;
+    '\n*[_type == "page" && path.current == $path][0]{\n  title,\n  sections[]{\n  ...,\n  _type == "heroSection" => {buttons[]{..., link{\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}},\n  _type == "richTextSection" => {content[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n}},\n  _type == "imageTextSection" => {\n    text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n},\n    buttons[]{..., link{\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  },\n  _type == "cardGridSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n},\n    cards[]{..., text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n}, link{\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}},\n    "items": select(\n      source == "posts" => *[_type == "post" && defined(path.current)] | order(publishedAt desc)[0...12]{\n  _id, _type, title, "path": path.current, publishedAt,\n  "summary": excerpt, coverImage, tags\n},\n      source == "projects" => *[_type == "project" && defined(path.current)] | order(_createdAt desc)[0...12]{\n  _id, _type, title, "path": path.current, when,\n  summary, coverImage, tags\n}\n    )\n  },\n  _type == "callToActionSection" => {\n    text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n},\n    buttons[]{..., link{\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  },\n  _type == "gallerySection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n}},\n  _type == "faqSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n},\n    items[]{..., answer[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n}}\n  },\n  _type == "timelineSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n},\n    entries[]{..., description[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n}}\n  },\n  _type == "contactSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n},\n    "contact": *[_type == "settings"][0]{email, phone, socialLinks[]{_key, platform, url}}\n  },\n  \n}\n}\n': PageQueryResult;
+    '\n*[_type == "home"][0]{\n  title,\n  sections[]{\n  ...,\n  _type == "heroSection" => {buttons[]{..., link{\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}},\n  _type == "richTextSection" => {content[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n}},\n  _type == "imageTextSection" => {\n    text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n},\n    buttons[]{..., link{\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  },\n  _type == "cardGridSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n},\n    cards[]{..., text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n}, link{\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}},\n    "items": select(\n      source == "posts" => *[_type == "post" && defined(path.current)] | order(publishedAt desc)[0...12]{\n  _id, _type, title, "path": path.current, publishedAt,\n  "summary": excerpt, coverImage, tags\n},\n      source == "projects" => *[_type == "project" && defined(path.current)] | order(_createdAt desc)[0...12]{\n  _id, _type, title, "path": path.current, when,\n  summary, coverImage, tags\n}\n    )\n  },\n  _type == "callToActionSection" => {\n    text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n},\n    buttons[]{..., link{\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  },\n  _type == "gallerySection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n}},\n  _type == "faqSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n},\n    items[]{..., answer[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n}}\n  },\n  _type == "timelineSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n},\n    entries[]{..., description[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n}}\n  },\n  _type == "contactSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n},\n    "contact": *[_type == "settings"][0]{email, phone, socialLinks[]{_key, platform, url}}\n  },\n  \n}\n}\n': HomeQueryResult;
     '\n*[_type == "page" && path.current == $path][0]{title, seo{title, description, image, noIndex}}\n': PageMetaQueryResult;
     '*[_type == "home"][0]{seo{title, description, image, noIndex}}': HomeMetaQueryResult;
     '\n*[_type == "navigation"][0]{\n  "items": items[]{\n    _key,\n    _type,\n    _type == "navLink" => {\n      "label": coalesce(label, link.page->title),\n      link{\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}\n    },\n    _type == "navGroup" => {\n      label,\n      "links": links[]{\n        _key,\n        "label": coalesce(label, link.page->title),\n        link{\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}\n      }\n    }\n  }\n}\n': NavigationQueryResult;
-    '\n{\n  "home": *[_type == "home"][0]{_updatedAt},\n  "pages": *[_type == "page" && defined(path.current) && seo.noIndex != true]{\n    "path": path.current,\n    _updatedAt\n  }\n}\n': SitemapQueryResult;
+    '\n{\n  "home": *[_type == "home"][0]{_updatedAt},\n  "documents": *[\n    _type in ["page", "post", "project"] &&\n    defined(path.current) &&\n    seo.noIndex != true\n  ]{_type, "path": path.current, _updatedAt}\n}\n': SitemapQueryResult;
+    '*[_type == "post" && defined(path.current)] | order(publishedAt desc){\n  _id, _type, title, "path": path.current, publishedAt,\n  "summary": excerpt, coverImage, tags\n}': PostsQueryResult;
+    '\n*[_type == "post" && path.current == $path][0]{\n  title, publishedAt, excerpt, coverImage, tags,\n  content[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n}\n}\n': PostQueryResult;
+    '\n*[_type == "post" && path.current == $path][0]{\n  title, excerpt, publishedAt, _updatedAt, coverImage, seo{title, description, image, noIndex}\n}\n': PostMetaQueryResult;
+    '\n*[_type == "post" && defined(path.current)].path.current\n': PostPathsQueryResult;
+    '*[_type == "project" && defined(path.current)] | order(_createdAt desc){\n  _id, _type, title, "path": path.current, when,\n  summary, coverImage, tags\n}': ProjectsQueryResult;
+    '\n*[_type == "project" && path.current == $path][0]{\n  title, summary, coverImage, when, client, tags,\n  link{\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n},\n  content[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n}\n}\n': ProjectQueryResult;
+    '\n*[_type == "project" && path.current == $path][0]{\n  title, summary, coverImage, seo{title, description, image, noIndex}\n}\n': ProjectMetaQueryResult;
+    '\n*[_type == "project" && defined(path.current)].path.current\n': ProjectPathsQueryResult;
+    '\n*[_type == "redirect" && from == $path][0]{isPermanent, to{\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n': RedirectQueryResult;
+    '\n*[_type == "sharedFile" && name.current == $name][0].file\n': SharedFileQueryResult;
     '\n*[_type == "page" && defined(path.current)].path.current\n': PagePathsQueryResult;
   }
 }

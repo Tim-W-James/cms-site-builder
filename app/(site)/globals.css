@@ -2,21 +2,34 @@
 @plugin "@tailwindcss/typography";
 
 /*
- * Theme tokens. Defaults are neutral; the site layout overrides them at
- * runtime from the theme chosen in Sanity, so utilities such as `bg-primary`
- * and `font-heading` follow each client's branding without a rebuild.
+ * Two layers of colour tokens:
+ * - `--brand-*` hold the site's palette. Defaults are neutral; the site
+ *   layout overrides them at runtime from the theme chosen in Sanity.
+ * - `--theme-*` are what utilities such as `bg-background` and `text-primary`
+ *   read. They default to the brand palette, and `surface-*` utilities remap
+ *   them so content on a coloured section background stays legible.
+ * Reference `--theme-*` (not Tailwind's `--color-*`, which resolve once at
+ * the root) anywhere a value should follow the surrounding surface.
  */
 :root {
-  --theme-background: #ffffff;
-  --theme-foreground: #18181b;
-  --theme-muted: #f4f4f5;
-  --theme-muted-foreground: #52525b;
-  --theme-border: #e4e4e7;
-  --theme-primary: #18181b;
-  --theme-primary-foreground: #ffffff;
-  --theme-font-body:
+  --brand-background: #ffffff;
+  --brand-foreground: #18181b;
+  --brand-muted: #f4f4f5;
+  --brand-muted-foreground: #52525b;
+  --brand-border: #e4e4e7;
+  --brand-primary: #18181b;
+  --brand-primary-foreground: #ffffff;
+  --brand-font-body:
     ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
-  --theme-font-heading: var(--theme-font-body);
+  --brand-font-heading: var(--brand-font-body);
+
+  --theme-background: var(--brand-background);
+  --theme-foreground: var(--brand-foreground);
+  --theme-muted: var(--brand-muted);
+  --theme-muted-foreground: var(--brand-muted-foreground);
+  --theme-border: var(--brand-border);
+  --theme-primary: var(--brand-primary);
+  --theme-primary-foreground: var(--brand-primary-foreground);
 }
 
 @theme inline {
@@ -27,15 +40,15 @@
   --color-border: var(--theme-border);
   --color-primary: var(--theme-primary);
   --color-primary-foreground: var(--theme-primary-foreground);
-  --font-sans: var(--theme-font-body);
-  --font-heading: var(--theme-font-heading);
+  --font-sans: var(--brand-font-body);
+  --font-heading: var(--brand-font-heading);
 }
 
 @layer base {
   *,
   ::before,
   ::after {
-    border-color: var(--color-border);
+    border-color: var(--theme-border);
   }
 
   body {
@@ -46,7 +59,7 @@
   h2,
   h3,
   h4 {
-    font-family: var(--font-heading);
+    font-family: var(--brand-font-heading);
   }
 }
 
@@ -55,20 +68,52 @@
   @apply mx-auto w-full max-w-5xl px-4;
 }
 
+/* A section background in the muted colour */
+@utility surface-muted {
+  --theme-background: var(--brand-muted);
+  --theme-muted: var(--brand-background);
+  background-color: var(--theme-background);
+}
+
+/* A section background in the primary colour, with contrasting content */
+@utility surface-primary {
+  --theme-background: var(--brand-primary);
+  --theme-foreground: var(--brand-primary-foreground);
+  --theme-muted: color-mix(
+    in oklab,
+    var(--brand-primary-foreground) 12%,
+    var(--brand-primary)
+  );
+  --theme-muted-foreground: color-mix(
+    in oklab,
+    var(--brand-primary-foreground) 90%,
+    var(--brand-primary)
+  );
+  --theme-border: color-mix(
+    in oklab,
+    var(--brand-primary-foreground) 30%,
+    var(--brand-primary)
+  );
+  --theme-primary: var(--brand-primary-foreground);
+  --theme-primary-foreground: var(--brand-primary);
+  color: var(--theme-foreground);
+  background-color: var(--theme-background);
+}
+
 /* Maps rich text (`prose`) colours onto the theme tokens */
 @utility prose-theme {
-  --tw-prose-body: var(--color-foreground);
-  --tw-prose-headings: var(--color-foreground);
-  --tw-prose-lead: var(--color-muted-foreground);
-  --tw-prose-links: var(--color-primary);
-  --tw-prose-bold: var(--color-foreground);
-  --tw-prose-counters: var(--color-muted-foreground);
-  --tw-prose-bullets: var(--color-border);
-  --tw-prose-hr: var(--color-border);
-  --tw-prose-quotes: var(--color-foreground);
-  --tw-prose-quote-borders: var(--color-border);
-  --tw-prose-captions: var(--color-muted-foreground);
-  --tw-prose-code: var(--color-foreground);
-  --tw-prose-th-borders: var(--color-border);
-  --tw-prose-td-borders: var(--color-border);
+  --tw-prose-body: var(--theme-foreground);
+  --tw-prose-headings: var(--theme-foreground);
+  --tw-prose-lead: var(--theme-muted-foreground);
+  --tw-prose-links: var(--theme-primary);
+  --tw-prose-bold: var(--theme-foreground);
+  --tw-prose-counters: var(--theme-muted-foreground);
+  --tw-prose-bullets: var(--theme-border);
+  --tw-prose-hr: var(--theme-border);
+  --tw-prose-quotes: var(--theme-foreground);
+  --tw-prose-quote-borders: var(--theme-border);
+  --tw-prose-captions: var(--theme-muted-foreground);
+  --tw-prose-code: var(--theme-foreground);
+  --tw-prose-th-borders: var(--theme-border);
+  --tw-prose-td-borders: var(--theme-border);
 }

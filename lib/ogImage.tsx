@@ -2,6 +2,8 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import process from "node:process";
 import { ImageResponse } from "next/og";
+import { readableForeground } from "@/lib/theme/contrast";
+import { resolveTheme, type ThemeInput } from "@/lib/theme/resolveTheme";
 
 export const ogImageSize = { width: 1200, height: 630 };
 
@@ -14,20 +16,23 @@ const imageOptions = async () => ({
 
 /**
  * Renders the Open Graph card: an uploaded share image when there is one,
- * otherwise the page title, description and site name.
+ * otherwise the page title, description and site name on the brand colour.
  */
 export const renderOgImage = async ({
   title,
   description,
   siteTitle,
   imageUrl,
+  theme,
 }: {
   title: string;
   description?: string | null;
   siteTitle: string;
   imageUrl?: string;
-}) =>
-  imageUrl
+  theme: ThemeInput;
+}) => {
+  const background = resolveTheme(theme).light.primary;
+  return imageUrl
     ? new ImageResponse(
         // biome-ignore lint/performance/noImgElement: rendered to PNG by Satori, not the browser
         <img
@@ -47,8 +52,8 @@ export const renderOgImage = async ({
             width: "100%",
             height: "100%",
             padding: 80,
-            background: "#000",
-            color: "#fff",
+            background,
+            color: readableForeground(background),
             fontFamily: "Inter",
           }}
         >
@@ -62,3 +67,4 @@ export const renderOgImage = async ({
         </div>,
         await imageOptions(),
       );
+};

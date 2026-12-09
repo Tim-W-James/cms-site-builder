@@ -7,20 +7,7 @@ import {
   useEditState,
   useFormValue,
 } from "sanity";
-import { slugify } from "@/lib/pagePath";
-
-const readPath = (document: unknown) => {
-  if (typeof document !== "object" || document === null) {
-    return;
-  }
-  const path = "path" in document ? document.path : undefined;
-  return typeof path === "object" &&
-    path !== null &&
-    "current" in path &&
-    typeof path.current === "string"
-    ? path.current
-    : undefined;
-};
+import { readPath, slugify } from "@/lib/pagePath";
 
 /**
  * Fills the path from the title until the document is first published, so
@@ -84,9 +71,9 @@ const PathInput = (props: SlugInputProps) => {
       {isPublished ? (
         <Card padding={3} radius={2} tone="caution">
           <Text size={1}>
-            Changing the address of a published page breaks links to it from
-            other websites, bookmarks and search results until search engines
-            find the new address.
+            {documentType === "page"
+              ? "When you publish a new address, visitors using the old one are sent here automatically. Search results may show the old address for a few weeks, and anywhere you've shared it is worth updating."
+              : "Changing the address of a published page breaks links to it from other websites, bookmarks and search results."}
           </Text>
         </Card>
       ) : null}

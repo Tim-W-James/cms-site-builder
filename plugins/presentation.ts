@@ -7,6 +7,7 @@ import {
 /** Live preview with click-to-edit overlays, rendered through Draft Mode. */
 export const presentation = () =>
   presentationTool({
+    title: "Edit website",
     previewUrl: {
       previewMode: {
         enable: "/api/draft-mode/enable",
@@ -20,6 +21,14 @@ export const presentation = () =>
           route: "/:path",
           filter: `_type == "page" && path.current == $path`,
         },
+        {
+          route: "/blog/:slug",
+          filter: `_type == "post" && path.current == $slug`,
+        },
+        {
+          route: "/projects/:slug",
+          filter: `_type == "project" && path.current == $slug`,
+        },
       ]),
       locations: {
         home: defineLocations({
@@ -32,6 +41,36 @@ export const presentation = () =>
               ? {
                   locations: [
                     { title: doc.title ?? "Untitled", href: `/${doc.path}` },
+                  ],
+                }
+              : null,
+        }),
+        post: defineLocations({
+          select: { title: "title", path: "path.current" },
+          resolve: (doc) =>
+            doc?.path
+              ? {
+                  locations: [
+                    {
+                      title: doc.title ?? "Untitled",
+                      href: `/blog/${doc.path}`,
+                    },
+                    { title: "Blog", href: "/blog" },
+                  ],
+                }
+              : null,
+        }),
+        project: defineLocations({
+          select: { title: "title", path: "path.current" },
+          resolve: (doc) =>
+            doc?.path
+              ? {
+                  locations: [
+                    {
+                      title: doc.title ?? "Untitled",
+                      href: `/projects/${doc.path}`,
+                    },
+                    { title: "Portfolio", href: "/projects" },
                   ],
                 }
               : null,

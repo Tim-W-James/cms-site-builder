@@ -1,39 +1,13 @@
 import { cacheLife } from "next/cache";
 import SmartLink from "@/components/SmartLink";
-import { type LinkTarget, resolveLink } from "@/lib/link";
+import { toContactLinks } from "@/lib/contactLinks";
 import type { Settings } from "@/lib/sanity/queries";
-import { socialPlatformTitle } from "@/lib/socialPlatforms";
 
 // biome-ignore lint/suspicious/useAwait: "use cache" functions must be async
 const getCurrentYear = async () => {
   "use cache";
   cacheLife("days");
   return new Date().getFullYear();
-};
-
-type ContactLink = { key: string; label: string; to: LinkTarget };
-
-const toContactLinks = ({
-  email,
-  phone,
-  socialLinks,
-}: Settings): ContactLink[] => {
-  const emailTarget = resolveLink({ type: "email", email });
-  const phoneTarget = resolveLink({ type: "phone", phone });
-  return [
-    ...(email && emailTarget
-      ? [{ key: "email", label: email, to: emailTarget }]
-      : []),
-    ...(phone && phoneTarget
-      ? [{ key: "phone", label: phone, to: phoneTarget }]
-      : []),
-    ...(socialLinks ?? []).flatMap(({ _key, platform, url }) => {
-      const to = resolveLink({ type: "url", url, openInNewTab: true });
-      return to
-        ? [{ key: _key, label: socialPlatformTitle(platform), to }]
-        : [];
-    }),
-  ];
 };
 
 const Footer = async ({
