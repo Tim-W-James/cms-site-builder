@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import BlogIndex from "@/components/BlogIndex";
 import DraftAware from "@/components/DraftAware";
-import { listTags } from "@/lib/blog";
 import { buildIndexMetadata } from "@/lib/metadata";
 import { fetchBlogTagParams } from "@/lib/pageParams";
 import { publishedFetchOptions } from "@/lib/sanity/live";
 import { fetchPosts, fetchSettings } from "@/lib/sanity/queries";
+import { listTags } from "@/lib/tags";
 import { siteConfig } from "@/site.config";
 
 const { blog } = siteConfig.modules;

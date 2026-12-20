@@ -110,8 +110,9 @@ A starter for SEO-optimised promotional sites (blogs, portfolios, résumés)
 that non-technical clients manage themselves in Sanity Studio:
 
 - Pages built from sections (banner, text, image with text, cards, call to
-  action, gallery, testimonials, logos, packages, price list, questions and answers, video, timeline,
-  contact, and embedded maps, forms and bookings), with optional blog (and
+  action, gallery, testimonials, press and awards, logos, packages, price list,
+  questions and answers, video, timeline, credits, events, people, contact, and
+  embedded maps, forms, bookings and music), with optional blog (and
   RSS) and portfolio modules
 - Theming from the Studio: accessible colour and font presets, light, dark or
   device-matched colour modes with an optional switch for visitors, custom

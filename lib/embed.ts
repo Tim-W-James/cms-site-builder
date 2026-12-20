@@ -22,6 +22,26 @@ const spotifyPath =
 
 const spotifyHeight = 352;
 
+const soundCloudPath = /^\/[\w-]+\/(?:sets\/)?[\w-]+(?:\/s-\w+)?\/?$/u;
+const soundCloudSubdomain = /^(?:www|m)\./u;
+const soundCloudHosts = new Set(["soundcloud.com", "api.soundcloud.com"]);
+const soundCloudListPattern = /\/(?:sets|playlists)\//u;
+const bandcampPath =
+  /^\/EmbeddedPlayer\/(?:v=\d+\/)?(?<type>album|track)=(?<id>\d+)(?:\/|$)/u;
+
+const trackHeight = 166;
+const playlistHeight = 450;
+const bandcampTrackHeight = 120;
+const bandcampAlbumHeight = 340;
+
+const parseUrl = (value: string | null) => {
+  try {
+    return value ? new URL(value) : null;
+  } catch {
+    return null;
+  }
+};
+
 const withParams = (url: URL, params: Record<string, string>) => {
   const result = new URL(url);
   for (const [name, value] of Object.entries(params)) {
@@ -101,6 +121,54 @@ const spotify: EmbedProvider = {
   },
 };
 
+/** Embed code names the track in a `url` parameter; links are the track itself. */
+const soundCloud: EmbedProvider = {
+  name: "SoundCloud",
+  toEmbed: (url) => {
+    const isPlayer =
+      url.hostname === "w.soundcloud.com" && url.pathname === "/player/";
+    const track = isPlayer ? parseUrl(url.searchParams.get("url")) : url;
+    const host = track?.hostname.replace(soundCloudSubdomain, "");
+    if (
+      !(
+        track &&
+        host &&
+        soundCloudHosts.has(host) &&
+        (isPlayer || soundCloudPath.test(track.pathname))
+      )
+    ) {
+      return null;
+    }
+    const src = new URL("https://w.soundcloud.com/player/");
+    src.searchParams.set(
+      "url",
+      isPlayer ? track.href : `https://soundcloud.com${track.pathname}`,
+    );
+    return {
+      src: src.href,
+      height: soundCloudListPattern.test(track.pathname)
+        ? playlistHeight
+        : trackHeight,
+    };
+  },
+};
+
+/** Only embed code works, as links don't contain the number the player needs. */
+const bandcamp: EmbedProvider = {
+  name: "Bandcamp",
+  toEmbed: ({ hostname, pathname }) => {
+    const { type, id } = bandcampPath.exec(pathname)?.groups ?? {};
+    if (hostname !== "bandcamp.com" || !type || !id) {
+      return null;
+    }
+    const isAlbum = type === "album";
+    return {
+      src: `https://bandcamp.com/EmbeddedPlayer/${type}=${id}/size=large/tracklist=${isAlbum}/artwork=small/transparent=true/`,
+      height: isAlbum ? bandcampAlbumHeight : bandcampTrackHeight,
+    };
+  },
+};
+
 /**
  * Services an editor can embed. Only these are allowed, as an embed can run
  * its own code inside the page.
@@ -113,6 +181,8 @@ const embedProviders = [
   tally,
   typeform,
   spotify,
+  soundCloud,
+  bandcamp,
 ];
 
 export const embedProviderNames = embedProviders.map(({ name }) => name);

@@ -85,9 +85,10 @@ const HelpTool = () => (
         {siteConfig.modules.projects.enabled ? (
           <Section title="Choosing which projects come first">
             <Paragraph>
-              Open <strong>{siteConfig.modules.projects.title} order</strong>,
+              Open <strong>{siteConfig.modules.projects.title} page</strong>,
               add the projects you want at the top and drag them into place. The
-              rest follow, newest first.
+              rest follow, newest first. You can also choose there whether cover
+              images keep their original proportions.
             </Paragraph>
             <Paragraph>
               To feature particular projects or blog posts on a page, add a{" "}
@@ -96,6 +97,55 @@ const HelpTool = () => (
             </Paragraph>
           </Section>
         ) : null}
+
+        {siteConfig.modules.projects.enabled ? (
+          <Section title="Showing off a project">
+            <Paragraph>
+              Use <strong>Credits and details</strong> for facts such as the
+              director, materials or location. For galleries and videos that run
+              wider than the text, add sections under{" "}
+              <strong>More content</strong>.
+            </Paragraph>
+            <Paragraph>
+              Tags become categories visitors can filter by, e.g. Weddings or
+              Short films, so use the same few tags across your projects.
+            </Paragraph>
+          </Section>
+        ) : null}
+
+        <Section title="Videos">
+          <Paragraph>
+            Put the video on YouTube or Vimeo first, then paste its address. For
+            an unlisted Vimeo video, use the link from Vimeo's Share button. Add
+            a <strong>Cover image</strong> for Vimeo videos, and choose the{" "}
+            <strong>Shape</strong> that matches the video.
+          </Paragraph>
+        </Section>
+
+        <Section title="Moving banners">
+          <Paragraph>
+            In a <strong>Banner</strong> with text over an image, add{" "}
+            <strong>Slideshow images</strong> or a short silent{" "}
+            <strong>Background video</strong>. Visitors can pause it, and those
+            who ask their device for less movement see the image instead.
+          </Paragraph>
+        </Section>
+
+        <Section title="Events">
+          <Paragraph>
+            Add an <strong>Events</strong> section for exhibitions, screenings
+            or performances. Enter them in any order; the next one is shown
+            first, and each moves to Past events the day after it ends.
+          </Paragraph>
+        </Section>
+
+        <Section title="Artwork details">
+          <Paragraph>
+            Open an image in a gallery and expand{" "}
+            <strong>Artwork details</strong> to add its title, medium, size and
+            whether it's available.
+          </Paragraph>
+        </Section>
 
         <Section title="Hiding part of a page">
           <Paragraph>
@@ -115,7 +165,7 @@ const HelpTool = () => (
           </Paragraph>
         </Section>
 
-        <Section title="Maps, forms and bookings">
+        <Section title="Maps, forms, bookings and music">
           <Paragraph>
             Add a <strong>Map, form or booking</strong> section to show
             something from another service. Set it up there first, e.g. a
@@ -125,7 +175,8 @@ const HelpTool = () => (
           </Paragraph>
           <Paragraph>
             For Google Maps, find your place, choose Share, then{" "}
-            <strong>Embed a map</strong>, and paste the HTML it gives you.
+            <strong>Embed a map</strong>, and paste the HTML it gives you. For
+            Bandcamp, choose Share/Embed and paste the embed code.
           </Paragraph>
         </Section>
 

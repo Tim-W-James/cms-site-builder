@@ -60,7 +60,10 @@ const contactFields = `
 /** Dereferences links in every section type; other fields pass through. */
 const sectionsFields = `
   ...,
-  _type == "heroSection" => {buttons[]{${buttonFields}}},
+  _type == "heroSection" => {
+    buttons[]{${buttonFields}},
+    "videoUrl": video.asset->url
+  },
   _type == "richTextSection" => {content[]{${richTextFields}}},
   _type == "imageTextSection" => {
     text[]{${richTextFields}},
@@ -96,6 +99,15 @@ const sectionsFields = `
   _type == "timelineSection" => {
     intro[]{${richTextFields}},
     entries[]{..., description[]{${richTextFields}}}
+  },
+  _type == "creditsSection" => {intro[]{${richTextFields}}},
+  _type == "eventsSection" => {
+    intro[]{${richTextFields}},
+    events[]{..., buttons[]{${buttonFields}}}
+  },
+  _type == "peopleSection" => {
+    intro[]{${richTextFields}},
+    people[]{..., bio[]{${richTextFields}}}
   },
   _type == "contactSection" => {
     intro[]{${richTextFields}},
@@ -196,11 +208,17 @@ const postPathsQuery = defineQuery(`
 
 const projectsQuery = defineQuery(`${orderedProjects}{${listItemFields}}`);
 
+const portfolioOptionsQuery = defineQuery(`
+*[_type == "projectOrder"][0]{imageShape}
+`);
+
 const projectQuery = defineQuery(`
 *[_type == "project" && path.current == $path][0]{
   title, summary, coverImage, when, client, tags,
   link{${linkFields}},
-  content[]{${richTextFields}}
+  content[]{${richTextFields}},
+  details[]{_key, label, value},
+  sections[isHidden != true]{${sectionsFields}}
 }
 `);
 
@@ -309,6 +327,11 @@ export const fetchPostPaths = () => sanityFetchClean({ query: postPathsQuery });
 
 export const fetchProjects = (options: FetchOptions) =>
   sanityFetchContent({ query: projectsQuery, ...options });
+
+/** How the portfolio's main page and categories look. */
+export const fetchPortfolioOptions = (
+  perspective: FetchOptions["perspective"],
+) => sanityFetchClean({ query: portfolioOptionsQuery, perspective });
 
 export const fetchProject = (path: string, options: FetchOptions) =>
   sanityFetchContent({ query: projectQuery, params: { path }, ...options });

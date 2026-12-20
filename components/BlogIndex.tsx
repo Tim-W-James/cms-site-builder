@@ -2,8 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ContentCard from "@/components/ContentCard";
 import IndexPage from "@/components/IndexPage";
-import TagList from "@/components/TagList";
-import { countPages, filterByTag, listTags, postsOnPage } from "@/lib/blog";
+import TagFilter from "@/components/TagFilter";
+import { countPages, postsOnPage } from "@/lib/blog";
 import { formatDate } from "@/lib/date";
 import {
   blogIndexHref,
@@ -13,6 +13,7 @@ import {
 } from "@/lib/routes";
 import type { FetchOptions } from "@/lib/sanity/live";
 import { fetchPosts } from "@/lib/sanity/queries";
+import { filterByTag, listTags } from "@/lib/tags";
 import { siteConfig } from "@/site.config";
 
 const { blog } = siteConfig.modules;
@@ -78,26 +79,17 @@ const BlogIndex = async ({
       description={blog.description}
       emptyMessage="No posts yet."
       filters={
-        tags.length > 0 ? (
-          <nav aria-label="Blog topics">
-            <TagList
-              tags={[
-                {
-                  key: "",
-                  label: "All posts",
-                  href: blogIndexHref,
-                  isCurrent: !currentTag && page === 1,
-                },
-                ...tags.map(({ name, slug }) => ({
-                  key: slug,
-                  label: name,
-                  href: blogTagHref(slug),
-                  isCurrent: slug === currentTag?.slug,
-                })),
-              ]}
-            />
-          </nav>
-        ) : null
+        <TagFilter
+          all={{
+            label: "All posts",
+            href: blogIndexHref,
+            isCurrent: !currentTag && page === 1,
+          }}
+          currentSlug={currentTag?.slug}
+          label="Blog topics"
+          tagHref={blogTagHref}
+          tags={tags}
+        />
       }
       pagination={
         !currentTag && pageCount > 1 ? (

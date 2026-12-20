@@ -520,10 +520,42 @@ configuration in the CMS.
   tag, and `/blog/page/[page]` continues from `/blog`, 12 posts at a time.
   - Note: tag addresses come from `slugify`, so spellings that differ only in
     case share a page. Tags with no Latin letters or numbers aren't linked.
-    Logic is in [lib/blog.ts](lib/blog.ts) (unit tested).
+    Logic is in [lib/blog.ts](lib/blog.ts) and [lib/tags.ts](lib/tags.ts)
+    (unit tested).
 - [x] **9.15 Vercel Web Analytics** alongside Speed Insights, in the site layout
   only, so the Studio and draft previews aren't counted.
-  - Not yet checked visually (9.13–9.15): no dev server has been run.
+- [x] **9.16 Video covers, shapes and unlisted links.** Videos take a cover
+  image and a shape (widescreen, cinema, square or vertical), and unlisted
+  Vimeo addresses keep the code their player needs.
+  - Note: Vimeo's own thumbnails need an API call, so the Studio warns when a
+    Vimeo video has no cover image instead.
+- [x] **9.17 Sections in projects.** "More content" takes any page section,
+  shown below the description at full width. `Sections` has `isBelowContent`
+  so a Banner there doesn't add a second `<h1>`.
+- [x] **9.18 Credits and details** on projects: a list of labels and text.
+- [x] **9.19 Portfolio categories** at `/projects/tags/[tag]`, sharing
+  [lib/tags.ts](lib/tags.ts) (unit tested) and
+  [TagFilter](components/TagFilter.tsx) with the blog.
+- [x] **9.20 Next and previous project** links, in portfolio order.
+- [x] **9.21 Credits, Press and awards, and People sections.** Credits groups
+  compact lists for an actor's CV; People has contact details for each person.
+- [x] **9.22 Events section.** Events move to a past list the day after they
+  end.
+  - Note: pages are static, so [fetchToday](lib/today.ts) is cached for a day
+    and [EventList](components/EventList.tsx) corrects it to the visitor's date
+    in the browser. Logic is in [lib/events.ts](lib/events.ts) (unit tested).
+- [x] **9.23 Moving banners.** "Text over image" banners take a silent MP4 or
+  up to 8 more images. Both can be paused, and neither plays for visitors who
+  prefer reduced motion.
+  - Note: videos are served from Sanity's CDN and count towards its bandwidth,
+    so the Studio warns when one is over 15 MB.
+- [x] **9.24 Portfolio cover images** can keep their original proportions, set
+  under "Portfolio page" (the `projectOrder` document).
+- [x] **9.25 SoundCloud and Bandcamp** embeds. Bandcamp needs its embed code, as
+  its links don't contain the number the player uses.
+- [x] **9.26 Artwork details** on gallery images: title, medium, size and
+  availability.
+  - Not yet checked visually (9.13–9.26): no dev server has been run.
 
 ## Follow-ups
 

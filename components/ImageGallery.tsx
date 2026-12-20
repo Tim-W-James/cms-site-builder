@@ -1,12 +1,14 @@
 import { stegaClean } from "next-sanity";
+import GalleryCaption from "@/components/GalleryCaption";
 import Lightbox from "@/components/Lightbox";
 import SanityImage from "@/components/SanityImage";
+import { hasCaption, type ImageCaption } from "@/lib/artwork";
 
-type GalleryImage = Parameters<typeof SanityImage>[0]["image"] & {
-  _key: string;
-  asset?: unknown;
-  caption?: string | null;
-};
+type GalleryImage = Parameters<typeof SanityImage>[0]["image"] &
+  ImageCaption & {
+    _key: string;
+    asset?: unknown;
+  };
 
 const gridClassNames: Record<number, string> = {
   2: "sm:grid-cols-2",
@@ -47,7 +49,15 @@ const ImageGallery = ({
       ? [
           {
             key: image._key,
-            caption: image.caption,
+            caption: hasCaption(image) ? (
+              <GalleryCaption
+                availability={image.availability}
+                caption={image.caption}
+                dimensions={image.dimensions}
+                medium={image.medium}
+                title={image.title}
+              />
+            ) : null,
             thumbnail: isCropped ? (
               <span className="relative block aspect-square">
                 <SanityImage

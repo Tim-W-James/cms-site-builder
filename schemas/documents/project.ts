@@ -1,6 +1,7 @@
 import { CaseIcon } from "@sanity/icons/Case";
 import { defineArrayMember, defineField, defineType } from "sanity";
 import { pathField } from "@/schemas/fields/pathField";
+import { sectionsField } from "@/sections/schemaTypes";
 
 export default defineType({
   name: "project",
@@ -55,7 +56,7 @@ export default defineType({
       name: "tags",
       title: "Tags",
       description:
-        "Optional, e.g. the services or skills involved. Press Enter after each one.",
+        "Optional, e.g. Weddings or Short films. Press Enter after each one. Visitors can click one to see every project with it, so reuse the same tags.",
       type: "array",
       group: "content",
       of: [defineArrayMember({ type: "string" })],
@@ -71,8 +72,49 @@ export default defineType({
     defineField({
       name: "content",
       title: "Description",
+      description:
+        "Shown in a column that's comfortable to read. For wide galleries and videos, use More content below.",
       type: "richText",
       group: "content",
+    }),
+    defineField({
+      name: "details",
+      title: "Credits and details",
+      description:
+        "Optional facts listed under the description, e.g. Director, Medium, Dimensions or Location.",
+      type: "array",
+      group: "content",
+      of: [
+        defineArrayMember({
+          name: "projectDetail",
+          title: "Detail",
+          type: "object",
+          fields: [
+            defineField({
+              name: "label",
+              title: "Label",
+              description: 'e.g. "Director" or "Medium"',
+              type: "string",
+              validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: "value",
+              title: "Text",
+              description:
+                'e.g. "Jane Smith" or "Oil on linen". Put each name on its own line if there are several.',
+              type: "text",
+              rows: 2,
+              validation: (rule) => rule.required(),
+            }),
+          ],
+          preview: { select: { title: "label", subtitle: "value" } },
+        }),
+      ],
+    }),
+    sectionsField("content", {
+      title: "More content",
+      description:
+        "Optional sections shown below the description, e.g. a wide Gallery or Video. Use Add item to choose one, and drag to reorder.",
     }),
     defineField({
       name: "seo",

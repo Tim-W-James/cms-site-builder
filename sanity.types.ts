@@ -30,7 +30,15 @@ export type SanityImageAssetReference = {
 
 export type ImageBlockImage = {
   asset?: SanityImageAssetReference;
-  media?: unknown; // Unable to locate the referenced type "media" in schema
+  media?: unknown; // Unable to locate the referenced type "image.media" in schema
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
+  _type: "image";
+};
+
+export type CoverImage = {
+  asset?: SanityImageAssetReference;
+  media?: unknown; // Unable to locate the referenced type "coverImage.media" in schema
   hotspot?: SanityImageHotspot;
   crop?: SanityImageCrop;
   _type: "image";
@@ -233,6 +241,74 @@ export type ContactSection = {
   style?: SectionStyle;
 };
 
+export type PeopleSection = {
+  _type: "peopleSection";
+  heading?: string;
+  intro?: SimpleText;
+  people?: Array<{
+    name?: string;
+    role?: string;
+    photo?: ImageWithAlt;
+    bio?: SimpleText;
+    email?: string;
+    phone?: string;
+    url?: string;
+    _type: "person";
+    _key: string;
+  }>;
+  columns?: 2 | 3 | 4;
+  anchor?: string;
+  isHidden?: boolean;
+  style?: SectionStyle;
+};
+
+export type EventsSection = {
+  _type: "eventsSection";
+  heading?: string;
+  intro?: SimpleText;
+  events?: Array<{
+    title?: string;
+    startsOn?: string;
+    endsOn?: string;
+    time?: string;
+    venue?: string;
+    description?: string;
+    buttons?: Array<
+      {
+        _key: string;
+      } & Button
+    >;
+    _type: "event";
+    _key: string;
+  }>;
+  isPastHidden?: boolean;
+  anchor?: string;
+  isHidden?: boolean;
+  style?: SectionStyle;
+};
+
+export type CreditsSection = {
+  _type: "creditsSection";
+  heading?: string;
+  intro?: SimpleText;
+  groups?: Array<{
+    title?: string;
+    credits?: Array<{
+      title?: string;
+      role?: string;
+      company?: string;
+      year?: string;
+      _type: "credit";
+      _key: string;
+    }>;
+    _type: "creditGroup";
+    _key: string;
+  }>;
+  anchor?: string;
+  isHidden?: boolean;
+  style?: SectionStyle;
+};
+
 export type TimelineSection = {
   _type: "timelineSection";
   heading?: string;
@@ -255,6 +331,14 @@ export type VideoSection = {
   heading?: string;
   url?: string;
   title?: string;
+  coverImage?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  };
+  shape?: "widescreen" | "cinema" | "square" | "vertical";
   caption?: string;
   anchor?: string;
   isHidden?: boolean;
@@ -334,6 +418,23 @@ export type LogosSection = {
   style?: SectionStyle;
 };
 
+export type PressSection = {
+  _type: "pressSection";
+  heading?: string;
+  items?: Array<{
+    name?: string;
+    detail?: string;
+    quote?: string;
+    image?: ImageWithAlt;
+    url?: string;
+    _type: "pressItem";
+    _key: string;
+  }>;
+  anchor?: string;
+  isHidden?: boolean;
+  style?: SectionStyle;
+};
+
 export type TestimonialsSection = {
   _type: "testimonialsSection";
   heading?: string;
@@ -361,6 +462,10 @@ export type GallerySection = {
     crop?: SanityImageCrop;
     alt?: string;
     caption?: string;
+    title?: string;
+    medium?: string;
+    dimensions?: string;
+    availability?: "available" | "reserved" | "sold";
     _type: "galleryImage";
     _key: string;
   }>;
@@ -456,6 +561,16 @@ export type HeroSection = {
   >;
   layout?: "split" | "overlay" | "centered";
   isFullHeight?: boolean;
+  video?: {
+    asset?: SanityFileAssetReference;
+    media?: unknown;
+    _type: "file";
+  };
+  moreImages?: Array<
+    {
+      _key: string;
+    } & ImageWithAlt
+  >;
   anchor?: string;
   isHidden?: boolean;
   style?: SectionStyle;
@@ -569,6 +684,10 @@ export type RichText = Array<
         crop?: SanityImageCrop;
         alt?: string;
         caption?: string;
+        title?: string;
+        medium?: string;
+        dimensions?: string;
+        availability?: "available" | "reserved" | "sold";
         _type: "galleryImage";
         _key: string;
       }>;
@@ -580,6 +699,8 @@ export type RichText = Array<
   | {
       url?: string;
       title?: string;
+      coverImage?: CoverImage;
+      shape?: "widescreen" | "cinema" | "square" | "vertical";
       caption?: string;
       _type: "videoBlock";
       _key: string;
@@ -1054,6 +1175,7 @@ export type ProjectOrder = {
       _key: string;
     } & ProjectReference
   >;
+  imageShape?: "cropped" | "original";
 };
 
 export type Project = {
@@ -1071,6 +1193,71 @@ export type Project = {
   tags?: Array<string>;
   link?: Link;
   content?: RichText;
+  details?: Array<{
+    label?: string;
+    value?: string;
+    _type: "projectDetail";
+    _key: string;
+  }>;
+  sections?: Array<
+    | ({
+        _key: string;
+      } & HeroSection)
+    | ({
+        _key: string;
+      } & RichTextSection)
+    | ({
+        _key: string;
+      } & ImageTextSection)
+    | ({
+        _key: string;
+      } & CardGridSection)
+    | ({
+        _key: string;
+      } & CallToActionSection)
+    | ({
+        _key: string;
+      } & GallerySection)
+    | ({
+        _key: string;
+      } & TestimonialsSection)
+    | ({
+        _key: string;
+      } & PressSection)
+    | ({
+        _key: string;
+      } & LogosSection)
+    | ({
+        _key: string;
+      } & PricingSection)
+    | ({
+        _key: string;
+      } & PriceListSection)
+    | ({
+        _key: string;
+      } & FaqSection)
+    | ({
+        _key: string;
+      } & VideoSection)
+    | ({
+        _key: string;
+      } & TimelineSection)
+    | ({
+        _key: string;
+      } & CreditsSection)
+    | ({
+        _key: string;
+      } & EventsSection)
+    | ({
+        _key: string;
+      } & PeopleSection)
+    | ({
+        _key: string;
+      } & ContactSection)
+    | ({
+        _key: string;
+      } & EmbedSection)
+  >;
   seo?: Seo;
 };
 
@@ -1122,6 +1309,9 @@ export type Page = {
       } & TestimonialsSection)
     | ({
         _key: string;
+      } & PressSection)
+    | ({
+        _key: string;
       } & LogosSection)
     | ({
         _key: string;
@@ -1138,6 +1328,15 @@ export type Page = {
     | ({
         _key: string;
       } & TimelineSection)
+    | ({
+        _key: string;
+      } & CreditsSection)
+    | ({
+        _key: string;
+      } & EventsSection)
+    | ({
+        _key: string;
+      } & PeopleSection)
     | ({
         _key: string;
       } & ContactSection)
@@ -1179,6 +1378,9 @@ export type Home = {
       } & TestimonialsSection)
     | ({
         _key: string;
+      } & PressSection)
+    | ({
+        _key: string;
       } & LogosSection)
     | ({
         _key: string;
@@ -1195,6 +1397,15 @@ export type Home = {
     | ({
         _key: string;
       } & TimelineSection)
+    | ({
+        _key: string;
+      } & CreditsSection)
+    | ({
+        _key: string;
+      } & EventsSection)
+    | ({
+        _key: string;
+      } & PeopleSection)
     | ({
         _key: string;
       } & ContactSection)
@@ -1305,6 +1516,7 @@ export type Geopoint = {
 export type AllSanitySchemaTypes =
   | SanityImageAssetReference
   | ImageBlockImage
+  | CoverImage
   | SanityFileAssetReference
   | FileBlockFile
   | DarkColors
@@ -1319,12 +1531,16 @@ export type AllSanitySchemaTypes =
   | TextStylesButton
   | EmbedSection
   | ContactSection
+  | PeopleSection
+  | EventsSection
+  | CreditsSection
   | TimelineSection
   | VideoSection
   | FaqSection
   | PriceListSection
   | PricingSection
   | LogosSection
+  | PressSection
   | TestimonialsSection
   | GallerySection
   | CallToActionSection
@@ -1528,7 +1744,7 @@ export type BrandingQueryResult = {
 
 // Source: lib/sanity/queries.ts
 // Variable: pageQuery
-// Query: *[_type == "page" && path.current == $path][0]{  title,  sections[isHidden != true]{  ...,  _type == "heroSection" => {buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}},  _type == "richTextSection" => {content[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}},  _type == "imageTextSection" => {    text[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  },  _type == "cardGridSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    cards[]{..., text[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}, link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    "items": select(      source == "posts" => *[_type == "post" && defined(path.current)] | order(publishedAt desc)[0...12]{  _id, _type, title, "path": path.current, publishedAt, when,  "summary": coalesce(summary, excerpt), coverImage, tags},      source == "projects" => [  ...coalesce((*[_type == "projectOrder"][0].projects[]->)[defined(path.current)], []),  ...*[    _type == "project" &&    defined(path.current) &&    !(_id in coalesce(*[_type == "projectOrder"][0].projects[]._ref, []))  ] | order(_createdAt desc)][0...12]{  _id, _type, title, "path": path.current, publishedAt, when,  "summary": coalesce(summary, excerpt), coverImage, tags},      source == "chosen" => coalesce(        (chosen[]->)[defined(path.current)]{  _id, _type, title, "path": path.current, publishedAt, when,  "summary": coalesce(summary, excerpt), coverImage, tags},        []      )    )  },  _type == "callToActionSection" => {    text[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  },  _type == "embedSection" => {intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}},  _type == "gallerySection" => {intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}},  _type == "pricingSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    plans[]{..., buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  },  _type == "priceListSection" => {intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}},  _type == "faqSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    items[]{..., answer[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}}  },  _type == "timelineSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    entries[]{..., description[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}}  },  _type == "contactSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    "contact": *[_type == "settings"][0]{  email, phone, address{street, city, state, postcode, country},  openingHours[]{_key, days, opens, closes},  socialLinks[]{_key, platform, label, url}}  },  }}
+// Query: *[_type == "page" && path.current == $path][0]{  title,  sections[isHidden != true]{  ...,  _type == "heroSection" => {    buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    "videoUrl": video.asset->url  },  _type == "richTextSection" => {content[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}},  _type == "imageTextSection" => {    text[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  },  _type == "cardGridSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    cards[]{..., text[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}, link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    "items": select(      source == "posts" => *[_type == "post" && defined(path.current)] | order(publishedAt desc)[0...12]{  _id, _type, title, "path": path.current, publishedAt, when,  "summary": coalesce(summary, excerpt), coverImage, tags},      source == "projects" => [  ...coalesce((*[_type == "projectOrder"][0].projects[]->)[defined(path.current)], []),  ...*[    _type == "project" &&    defined(path.current) &&    !(_id in coalesce(*[_type == "projectOrder"][0].projects[]._ref, []))  ] | order(_createdAt desc)][0...12]{  _id, _type, title, "path": path.current, publishedAt, when,  "summary": coalesce(summary, excerpt), coverImage, tags},      source == "chosen" => coalesce(        (chosen[]->)[defined(path.current)]{  _id, _type, title, "path": path.current, publishedAt, when,  "summary": coalesce(summary, excerpt), coverImage, tags},        []      )    )  },  _type == "callToActionSection" => {    text[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  },  _type == "embedSection" => {intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}},  _type == "gallerySection" => {intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}},  _type == "pricingSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    plans[]{..., buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  },  _type == "priceListSection" => {intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}},  _type == "faqSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    items[]{..., answer[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}}  },  _type == "timelineSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    entries[]{..., description[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}}  },  _type == "creditsSection" => {intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}},  _type == "eventsSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    events[]{..., buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  },  _type == "peopleSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    people[]{..., bio[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}}  },  _type == "contactSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    "contact": *[_type == "settings"][0]{  email, phone, address{street, city, state, postcode, country},  openingHours[]{_key, days, opens, closes},  socialLinks[]{_key, platform, label, url}}  },  }}
 export type PageQueryResult = {
   title: string | null;
   sections: Array<
@@ -1963,6 +2179,82 @@ export type PageQueryResult = {
       }
     | {
         _key: string;
+        _type: "creditsSection";
+        heading?: string;
+        intro: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "normal";
+          listItem?: "bullet" | "number";
+          markDefs: Array<{
+            _key: string;
+            _type: "link";
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+            section: string | null;
+            url: string | null;
+            openInNewTab: boolean | null;
+            file?: SharedFileReference;
+            email: string | null;
+            phone: string | null;
+            fileName: string | null;
+          }> | null;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }> | null;
+        groups?: Array<{
+          title?: string;
+          credits?: Array<{
+            title?: string;
+            role?: string;
+            company?: string;
+            year?: string;
+            _type: "credit";
+            _key: string;
+          }>;
+          _type: "creditGroup";
+          _key: string;
+        }>;
+        anchor?: string;
+        isHidden?: boolean;
+        style?: SectionStyle;
+      }
+    | {
+        _key: string;
         _type: "embedSection";
         heading?: string;
         intro: Array<{
@@ -2023,6 +2315,125 @@ export type PageQueryResult = {
         code?: string;
         title?: string;
         height?: "medium" | "short" | "tall";
+        anchor?: string;
+        isHidden?: boolean;
+        style?: SectionStyle;
+      }
+    | {
+        _key: string;
+        _type: "eventsSection";
+        heading?: string;
+        intro: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "normal";
+          listItem?: "bullet" | "number";
+          markDefs: Array<{
+            _key: string;
+            _type: "link";
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+            section: string | null;
+            url: string | null;
+            openInNewTab: boolean | null;
+            file?: SharedFileReference;
+            email: string | null;
+            phone: string | null;
+            fileName: string | null;
+          }> | null;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }> | null;
+        events: Array<{
+          title?: string;
+          startsOn?: string;
+          endsOn?: string;
+          time?: string;
+          venue?: string;
+          description?: string;
+          buttons: Array<{
+            _key: string;
+            _type: "button";
+            label?: string;
+            link: {
+              type:
+                | "blog"
+                | "email"
+                | "file"
+                | "page"
+                | "phone"
+                | "projects"
+                | "url"
+                | null;
+              section: string | null;
+              url: string | null;
+              email: string | null;
+              phone: string | null;
+              openInNewTab: boolean | null;
+              page:
+                | {
+                    _type: "home";
+                    title: string | null;
+                    path: null;
+                  }
+                | {
+                    _type: "page";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | {
+                    _type: "post";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | {
+                    _type: "project";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | null;
+              fileName: string | null;
+            } | null;
+            variant?: "outline" | "solid";
+          }> | null;
+          _type: "event";
+          _key: string;
+        }> | null;
+        isPastHidden?: boolean;
         anchor?: string;
         isHidden?: boolean;
         style?: SectionStyle;
@@ -2216,6 +2627,10 @@ export type PageQueryResult = {
           crop?: SanityImageCrop;
           alt?: string;
           caption?: string;
+          title?: string;
+          medium?: string;
+          dimensions?: string;
+          availability?: "available" | "reserved" | "sold";
           _type: "galleryImage";
           _key: string;
         }>;
@@ -2278,9 +2693,20 @@ export type PageQueryResult = {
         }> | null;
         layout?: "centered" | "overlay" | "split";
         isFullHeight?: boolean;
+        video?: {
+          asset?: SanityFileAssetReference;
+          media?: unknown;
+          _type: "file";
+        };
+        moreImages?: Array<
+          {
+            _key: string;
+          } & ImageWithAlt
+        >;
         anchor?: string;
         isHidden?: boolean;
         style?: SectionStyle;
+        videoUrl: string | null;
       }
     | {
         _key: string;
@@ -2404,6 +2830,152 @@ export type PageQueryResult = {
           alt?: string;
           url?: string;
           _type: "logo";
+          _key: string;
+        }>;
+        anchor?: string;
+        isHidden?: boolean;
+        style?: SectionStyle;
+      }
+    | {
+        _key: string;
+        _type: "peopleSection";
+        heading?: string;
+        intro: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "normal";
+          listItem?: "bullet" | "number";
+          markDefs: Array<{
+            _key: string;
+            _type: "link";
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+            section: string | null;
+            url: string | null;
+            openInNewTab: boolean | null;
+            file?: SharedFileReference;
+            email: string | null;
+            phone: string | null;
+            fileName: string | null;
+          }> | null;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }> | null;
+        people: Array<{
+          name?: string;
+          role?: string;
+          photo?: ImageWithAlt;
+          bio: Array<{
+            children?: Array<{
+              marks?: Array<string>;
+              text?: string;
+              _type: "span";
+              _key: string;
+            }>;
+            style?: "normal";
+            listItem?: "bullet" | "number";
+            markDefs: Array<{
+              _key: string;
+              _type: "link";
+              type:
+                | "blog"
+                | "email"
+                | "file"
+                | "page"
+                | "phone"
+                | "projects"
+                | "url"
+                | null;
+              page:
+                | {
+                    _type: "home";
+                    title: string | null;
+                    path: null;
+                  }
+                | {
+                    _type: "page";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | {
+                    _type: "post";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | {
+                    _type: "project";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | null;
+              section: string | null;
+              url: string | null;
+              openInNewTab: boolean | null;
+              file?: SharedFileReference;
+              email: string | null;
+              phone: string | null;
+              fileName: string | null;
+            }> | null;
+            level?: number;
+            _type: "block";
+            _key: string;
+          }> | null;
+          email?: string;
+          phone?: string;
+          url?: string;
+          _type: "person";
+          _key: string;
+        }> | null;
+        columns?: 2 | 3 | 4;
+        anchor?: string;
+        isHidden?: boolean;
+        style?: SectionStyle;
+      }
+    | {
+        _key: string;
+        _type: "pressSection";
+        heading?: string;
+        items?: Array<{
+          name?: string;
+          detail?: string;
+          quote?: string;
+          image?: ImageWithAlt;
+          url?: string;
+          _type: "pressItem";
           _key: string;
         }>;
         anchor?: string;
@@ -2672,6 +3244,10 @@ export type PageQueryResult = {
                 crop?: SanityImageCrop;
                 alt?: string;
                 caption?: string;
+                title?: string;
+                medium?: string;
+                dimensions?: string;
+                availability?: "available" | "reserved" | "sold";
                 _type: "galleryImage";
                 _key: string;
               }>;
@@ -2692,6 +3268,8 @@ export type PageQueryResult = {
           | {
               url?: string;
               title?: string;
+              coverImage?: CoverImage;
+              shape?: "cinema" | "square" | "vertical" | "widescreen";
               caption?: string;
               _type: "videoBlock";
               _key: string;
@@ -2848,6 +3426,14 @@ export type PageQueryResult = {
         heading?: string;
         url?: string;
         title?: string;
+        coverImage?: {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          _type: "image";
+        };
+        shape?: "cinema" | "square" | "vertical" | "widescreen";
         caption?: string;
         anchor?: string;
         isHidden?: boolean;
@@ -2858,7 +3444,7 @@ export type PageQueryResult = {
 
 // Source: lib/sanity/queries.ts
 // Variable: homeQuery
-// Query: *[_type == "home"][0]{  title,  sections[isHidden != true]{  ...,  _type == "heroSection" => {buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}},  _type == "richTextSection" => {content[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}},  _type == "imageTextSection" => {    text[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  },  _type == "cardGridSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    cards[]{..., text[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}, link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    "items": select(      source == "posts" => *[_type == "post" && defined(path.current)] | order(publishedAt desc)[0...12]{  _id, _type, title, "path": path.current, publishedAt, when,  "summary": coalesce(summary, excerpt), coverImage, tags},      source == "projects" => [  ...coalesce((*[_type == "projectOrder"][0].projects[]->)[defined(path.current)], []),  ...*[    _type == "project" &&    defined(path.current) &&    !(_id in coalesce(*[_type == "projectOrder"][0].projects[]._ref, []))  ] | order(_createdAt desc)][0...12]{  _id, _type, title, "path": path.current, publishedAt, when,  "summary": coalesce(summary, excerpt), coverImage, tags},      source == "chosen" => coalesce(        (chosen[]->)[defined(path.current)]{  _id, _type, title, "path": path.current, publishedAt, when,  "summary": coalesce(summary, excerpt), coverImage, tags},        []      )    )  },  _type == "callToActionSection" => {    text[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  },  _type == "embedSection" => {intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}},  _type == "gallerySection" => {intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}},  _type == "pricingSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    plans[]{..., buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  },  _type == "priceListSection" => {intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}},  _type == "faqSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    items[]{..., answer[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}}  },  _type == "timelineSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    entries[]{..., description[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}}  },  _type == "contactSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    "contact": *[_type == "settings"][0]{  email, phone, address{street, city, state, postcode, country},  openingHours[]{_key, days, opens, closes},  socialLinks[]{_key, platform, label, url}}  },  }}
+// Query: *[_type == "home"][0]{  title,  sections[isHidden != true]{  ...,  _type == "heroSection" => {    buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    "videoUrl": video.asset->url  },  _type == "richTextSection" => {content[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}},  _type == "imageTextSection" => {    text[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  },  _type == "cardGridSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    cards[]{..., text[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}, link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    "items": select(      source == "posts" => *[_type == "post" && defined(path.current)] | order(publishedAt desc)[0...12]{  _id, _type, title, "path": path.current, publishedAt, when,  "summary": coalesce(summary, excerpt), coverImage, tags},      source == "projects" => [  ...coalesce((*[_type == "projectOrder"][0].projects[]->)[defined(path.current)], []),  ...*[    _type == "project" &&    defined(path.current) &&    !(_id in coalesce(*[_type == "projectOrder"][0].projects[]._ref, []))  ] | order(_createdAt desc)][0...12]{  _id, _type, title, "path": path.current, publishedAt, when,  "summary": coalesce(summary, excerpt), coverImage, tags},      source == "chosen" => coalesce(        (chosen[]->)[defined(path.current)]{  _id, _type, title, "path": path.current, publishedAt, when,  "summary": coalesce(summary, excerpt), coverImage, tags},        []      )    )  },  _type == "callToActionSection" => {    text[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  },  _type == "embedSection" => {intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}},  _type == "gallerySection" => {intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}},  _type == "pricingSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    plans[]{..., buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  },  _type == "priceListSection" => {intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}},  _type == "faqSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    items[]{..., answer[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}}  },  _type == "timelineSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    entries[]{..., description[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}}  },  _type == "creditsSection" => {intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}},  _type == "eventsSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    events[]{..., buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  },  _type == "peopleSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    people[]{..., bio[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}}  },  _type == "contactSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    "contact": *[_type == "settings"][0]{  email, phone, address{street, city, state, postcode, country},  openingHours[]{_key, days, opens, closes},  socialLinks[]{_key, platform, label, url}}  },  }}
 export type HomeQueryResult = {
   title: string | null;
   sections: Array<
@@ -3293,6 +3879,82 @@ export type HomeQueryResult = {
       }
     | {
         _key: string;
+        _type: "creditsSection";
+        heading?: string;
+        intro: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "normal";
+          listItem?: "bullet" | "number";
+          markDefs: Array<{
+            _key: string;
+            _type: "link";
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+            section: string | null;
+            url: string | null;
+            openInNewTab: boolean | null;
+            file?: SharedFileReference;
+            email: string | null;
+            phone: string | null;
+            fileName: string | null;
+          }> | null;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }> | null;
+        groups?: Array<{
+          title?: string;
+          credits?: Array<{
+            title?: string;
+            role?: string;
+            company?: string;
+            year?: string;
+            _type: "credit";
+            _key: string;
+          }>;
+          _type: "creditGroup";
+          _key: string;
+        }>;
+        anchor?: string;
+        isHidden?: boolean;
+        style?: SectionStyle;
+      }
+    | {
+        _key: string;
         _type: "embedSection";
         heading?: string;
         intro: Array<{
@@ -3353,6 +4015,125 @@ export type HomeQueryResult = {
         code?: string;
         title?: string;
         height?: "medium" | "short" | "tall";
+        anchor?: string;
+        isHidden?: boolean;
+        style?: SectionStyle;
+      }
+    | {
+        _key: string;
+        _type: "eventsSection";
+        heading?: string;
+        intro: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "normal";
+          listItem?: "bullet" | "number";
+          markDefs: Array<{
+            _key: string;
+            _type: "link";
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+            section: string | null;
+            url: string | null;
+            openInNewTab: boolean | null;
+            file?: SharedFileReference;
+            email: string | null;
+            phone: string | null;
+            fileName: string | null;
+          }> | null;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }> | null;
+        events: Array<{
+          title?: string;
+          startsOn?: string;
+          endsOn?: string;
+          time?: string;
+          venue?: string;
+          description?: string;
+          buttons: Array<{
+            _key: string;
+            _type: "button";
+            label?: string;
+            link: {
+              type:
+                | "blog"
+                | "email"
+                | "file"
+                | "page"
+                | "phone"
+                | "projects"
+                | "url"
+                | null;
+              section: string | null;
+              url: string | null;
+              email: string | null;
+              phone: string | null;
+              openInNewTab: boolean | null;
+              page:
+                | {
+                    _type: "home";
+                    title: string | null;
+                    path: null;
+                  }
+                | {
+                    _type: "page";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | {
+                    _type: "post";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | {
+                    _type: "project";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | null;
+              fileName: string | null;
+            } | null;
+            variant?: "outline" | "solid";
+          }> | null;
+          _type: "event";
+          _key: string;
+        }> | null;
+        isPastHidden?: boolean;
         anchor?: string;
         isHidden?: boolean;
         style?: SectionStyle;
@@ -3546,6 +4327,10 @@ export type HomeQueryResult = {
           crop?: SanityImageCrop;
           alt?: string;
           caption?: string;
+          title?: string;
+          medium?: string;
+          dimensions?: string;
+          availability?: "available" | "reserved" | "sold";
           _type: "galleryImage";
           _key: string;
         }>;
@@ -3608,9 +4393,20 @@ export type HomeQueryResult = {
         }> | null;
         layout?: "centered" | "overlay" | "split";
         isFullHeight?: boolean;
+        video?: {
+          asset?: SanityFileAssetReference;
+          media?: unknown;
+          _type: "file";
+        };
+        moreImages?: Array<
+          {
+            _key: string;
+          } & ImageWithAlt
+        >;
         anchor?: string;
         isHidden?: boolean;
         style?: SectionStyle;
+        videoUrl: string | null;
       }
     | {
         _key: string;
@@ -3734,6 +4530,152 @@ export type HomeQueryResult = {
           alt?: string;
           url?: string;
           _type: "logo";
+          _key: string;
+        }>;
+        anchor?: string;
+        isHidden?: boolean;
+        style?: SectionStyle;
+      }
+    | {
+        _key: string;
+        _type: "peopleSection";
+        heading?: string;
+        intro: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "normal";
+          listItem?: "bullet" | "number";
+          markDefs: Array<{
+            _key: string;
+            _type: "link";
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+            section: string | null;
+            url: string | null;
+            openInNewTab: boolean | null;
+            file?: SharedFileReference;
+            email: string | null;
+            phone: string | null;
+            fileName: string | null;
+          }> | null;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }> | null;
+        people: Array<{
+          name?: string;
+          role?: string;
+          photo?: ImageWithAlt;
+          bio: Array<{
+            children?: Array<{
+              marks?: Array<string>;
+              text?: string;
+              _type: "span";
+              _key: string;
+            }>;
+            style?: "normal";
+            listItem?: "bullet" | "number";
+            markDefs: Array<{
+              _key: string;
+              _type: "link";
+              type:
+                | "blog"
+                | "email"
+                | "file"
+                | "page"
+                | "phone"
+                | "projects"
+                | "url"
+                | null;
+              page:
+                | {
+                    _type: "home";
+                    title: string | null;
+                    path: null;
+                  }
+                | {
+                    _type: "page";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | {
+                    _type: "post";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | {
+                    _type: "project";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | null;
+              section: string | null;
+              url: string | null;
+              openInNewTab: boolean | null;
+              file?: SharedFileReference;
+              email: string | null;
+              phone: string | null;
+              fileName: string | null;
+            }> | null;
+            level?: number;
+            _type: "block";
+            _key: string;
+          }> | null;
+          email?: string;
+          phone?: string;
+          url?: string;
+          _type: "person";
+          _key: string;
+        }> | null;
+        columns?: 2 | 3 | 4;
+        anchor?: string;
+        isHidden?: boolean;
+        style?: SectionStyle;
+      }
+    | {
+        _key: string;
+        _type: "pressSection";
+        heading?: string;
+        items?: Array<{
+          name?: string;
+          detail?: string;
+          quote?: string;
+          image?: ImageWithAlt;
+          url?: string;
+          _type: "pressItem";
           _key: string;
         }>;
         anchor?: string;
@@ -4002,6 +4944,10 @@ export type HomeQueryResult = {
                 crop?: SanityImageCrop;
                 alt?: string;
                 caption?: string;
+                title?: string;
+                medium?: string;
+                dimensions?: string;
+                availability?: "available" | "reserved" | "sold";
                 _type: "galleryImage";
                 _key: string;
               }>;
@@ -4022,6 +4968,8 @@ export type HomeQueryResult = {
           | {
               url?: string;
               title?: string;
+              coverImage?: CoverImage;
+              shape?: "cinema" | "square" | "vertical" | "widescreen";
               caption?: string;
               _type: "videoBlock";
               _key: string;
@@ -4178,6 +5126,14 @@ export type HomeQueryResult = {
         heading?: string;
         url?: string;
         title?: string;
+        coverImage?: {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          _type: "image";
+        };
+        shape?: "cinema" | "square" | "vertical" | "widescreen";
         caption?: string;
         anchor?: string;
         isHidden?: boolean;
@@ -4709,6 +5665,10 @@ export type PostQueryResult = {
           crop?: SanityImageCrop;
           alt?: string;
           caption?: string;
+          title?: string;
+          medium?: string;
+          dimensions?: string;
+          availability?: "available" | "reserved" | "sold";
           _type: "galleryImage";
           _key: string;
         }>;
@@ -4729,6 +5689,8 @@ export type PostQueryResult = {
     | {
         url?: string;
         title?: string;
+        coverImage?: CoverImage;
+        shape?: "cinema" | "square" | "vertical" | "widescreen";
         caption?: string;
         _type: "videoBlock";
         _key: string;
@@ -4780,8 +5742,15 @@ export type ProjectsQueryResult = Array<{
 }>;
 
 // Source: lib/sanity/queries.ts
+// Variable: portfolioOptionsQuery
+// Query: *[_type == "projectOrder"][0]{imageShape}
+export type PortfolioOptionsQueryResult = {
+  imageShape: "cropped" | "original" | null;
+} | null;
+
+// Source: lib/sanity/queries.ts
 // Variable: projectQuery
-// Query: *[_type == "project" && path.current == $path][0]{  title, summary, coverImage, when, client, tags,  link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current},  content[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}}
+// Query: *[_type == "project" && path.current == $path][0]{  title, summary, coverImage, when, client, tags,  link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current},  content[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},  details[]{_key, label, value},  sections[isHidden != true]{  ...,  _type == "heroSection" => {    buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    "videoUrl": video.asset->url  },  _type == "richTextSection" => {content[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}},  _type == "imageTextSection" => {    text[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  },  _type == "cardGridSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    cards[]{..., text[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}, link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    "items": select(      source == "posts" => *[_type == "post" && defined(path.current)] | order(publishedAt desc)[0...12]{  _id, _type, title, "path": path.current, publishedAt, when,  "summary": coalesce(summary, excerpt), coverImage, tags},      source == "projects" => [  ...coalesce((*[_type == "projectOrder"][0].projects[]->)[defined(path.current)], []),  ...*[    _type == "project" &&    defined(path.current) &&    !(_id in coalesce(*[_type == "projectOrder"][0].projects[]._ref, []))  ] | order(_createdAt desc)][0...12]{  _id, _type, title, "path": path.current, publishedAt, when,  "summary": coalesce(summary, excerpt), coverImage, tags},      source == "chosen" => coalesce(        (chosen[]->)[defined(path.current)]{  _id, _type, title, "path": path.current, publishedAt, when,  "summary": coalesce(summary, excerpt), coverImage, tags},        []      )    )  },  _type == "callToActionSection" => {    text[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  },  _type == "embedSection" => {intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}},  _type == "gallerySection" => {intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}},  _type == "pricingSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    plans[]{..., buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  },  _type == "priceListSection" => {intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}},  _type == "faqSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    items[]{..., answer[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}}  },  _type == "timelineSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    entries[]{..., description[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}}  },  _type == "creditsSection" => {intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}},  _type == "eventsSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    events[]{..., buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  },  _type == "peopleSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    people[]{..., bio[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}}  },  _type == "contactSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    "contact": *[_type == "settings"][0]{  email, phone, address{street, city, state, postcode, country},  openingHours[]{_key, days, opens, closes},  socialLinks[]{_key, platform, label, url}}  },  }}
 export type ProjectQueryResult = {
   title: string | null;
   summary: string | null;
@@ -4892,6 +5861,10 @@ export type ProjectQueryResult = {
           crop?: SanityImageCrop;
           alt?: string;
           caption?: string;
+          title?: string;
+          medium?: string;
+          dimensions?: string;
+          availability?: "available" | "reserved" | "sold";
           _type: "galleryImage";
           _key: string;
         }>;
@@ -4912,9 +5885,1709 @@ export type ProjectQueryResult = {
     | {
         url?: string;
         title?: string;
+        coverImage?: CoverImage;
+        shape?: "cinema" | "square" | "vertical" | "widescreen";
         caption?: string;
         _type: "videoBlock";
         _key: string;
+      }
+  > | null;
+  details: Array<{
+    _key: string;
+    label: string | null;
+    value: string | null;
+  }> | null;
+  sections: Array<
+    | {
+        _key: string;
+        _type: "callToActionSection";
+        heading?: string;
+        text: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "normal";
+          listItem?: "bullet" | "number";
+          markDefs: Array<{
+            _key: string;
+            _type: "link";
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+            section: string | null;
+            url: string | null;
+            openInNewTab: boolean | null;
+            file?: SharedFileReference;
+            email: string | null;
+            phone: string | null;
+            fileName: string | null;
+          }> | null;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }> | null;
+        buttons: Array<{
+          _key: string;
+          _type: "button";
+          label?: string;
+          link: {
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
+            section: string | null;
+            url: string | null;
+            email: string | null;
+            phone: string | null;
+            openInNewTab: boolean | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+            fileName: string | null;
+          } | null;
+          variant?: "outline" | "solid";
+        }> | null;
+        anchor?: string;
+        isHidden?: boolean;
+        style?: SectionStyle;
+      }
+    | {
+        _key: string;
+        _type: "cardGridSection";
+        heading?: string;
+        intro: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "normal";
+          listItem?: "bullet" | "number";
+          markDefs: Array<{
+            _key: string;
+            _type: "link";
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+            section: string | null;
+            url: string | null;
+            openInNewTab: boolean | null;
+            file?: SharedFileReference;
+            email: string | null;
+            phone: string | null;
+            fileName: string | null;
+          }> | null;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }> | null;
+        source?: "chosen" | "manual" | "posts" | "projects";
+        count?: 12 | 3 | 6 | 9;
+        chosen?: ArrayOf<PostReference | ProjectReference>;
+        cards: Array<{
+          image?: ImageWithAlt;
+          title?: string;
+          text: Array<{
+            children?: Array<{
+              marks?: Array<string>;
+              text?: string;
+              _type: "span";
+              _key: string;
+            }>;
+            style?: "normal";
+            listItem?: "bullet" | "number";
+            markDefs: Array<{
+              _key: string;
+              _type: "link";
+              type:
+                | "blog"
+                | "email"
+                | "file"
+                | "page"
+                | "phone"
+                | "projects"
+                | "url"
+                | null;
+              page:
+                | {
+                    _type: "home";
+                    title: string | null;
+                    path: null;
+                  }
+                | {
+                    _type: "page";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | {
+                    _type: "post";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | {
+                    _type: "project";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | null;
+              section: string | null;
+              url: string | null;
+              openInNewTab: boolean | null;
+              file?: SharedFileReference;
+              email: string | null;
+              phone: string | null;
+              fileName: string | null;
+            }> | null;
+            level?: number;
+            _type: "block";
+            _key: string;
+          }> | null;
+          link: {
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
+            section: string | null;
+            url: string | null;
+            email: string | null;
+            phone: string | null;
+            openInNewTab: boolean | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+            fileName: string | null;
+          } | null;
+          _type: "card";
+          _key: string;
+        }> | null;
+        columns?: 2 | 3 | 4;
+        anchor?: string;
+        isHidden?: boolean;
+        style?: SectionStyle;
+        items:
+          | Array<{
+              _id: string;
+              _type: "post";
+              title: string | null;
+              path: string;
+              publishedAt: string | null;
+              when: null;
+              summary: string | null;
+              coverImage: ImageWithAlt | null;
+              tags: Array<string> | null;
+            }>
+          | Array<{
+              _id: string;
+              _type: "project";
+              title: string | null;
+              path: string;
+              publishedAt: null;
+              when: string | null;
+              summary: string | null;
+              coverImage: ImageWithAlt | null;
+              tags: Array<string> | null;
+            }>
+          | Array<never>
+          | Array<
+              | {
+                  _id: string;
+                  _type: "post";
+                  title: string | null;
+                  path: string;
+                  publishedAt: string | null;
+                  when: null;
+                  summary: string | null;
+                  coverImage: ImageWithAlt | null;
+                  tags: Array<string> | null;
+                }
+              | {
+                  _id: string;
+                  _type: "project";
+                  title: string | null;
+                  path: string;
+                  publishedAt: null;
+                  when: string | null;
+                  summary: string | null;
+                  coverImage: ImageWithAlt | null;
+                  tags: Array<string> | null;
+                }
+            >
+          | null;
+      }
+    | {
+        _key: string;
+        _type: "contactSection";
+        heading?: string;
+        intro: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "normal";
+          listItem?: "bullet" | "number";
+          markDefs: Array<{
+            _key: string;
+            _type: "link";
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+            section: string | null;
+            url: string | null;
+            openInNewTab: boolean | null;
+            file?: SharedFileReference;
+            email: string | null;
+            phone: string | null;
+            fileName: string | null;
+          }> | null;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }> | null;
+        anchor?: string;
+        isHidden?: boolean;
+        style?: SectionStyle;
+        contact: {
+          email: string | null;
+          phone: string | null;
+          address: {
+            street: string | null;
+            city: string | null;
+            state: string | null;
+            postcode: string | null;
+            country: string | null;
+          } | null;
+          openingHours: Array<{
+            _key: string;
+            days: Array<string> | null;
+            opens: string | null;
+            closes: string | null;
+          }> | null;
+          socialLinks: Array<{
+            _key: string;
+            platform:
+              | "behance"
+              | "bluesky"
+              | "dribbble"
+              | "facebook"
+              | "github"
+              | "instagram"
+              | "linkedin"
+              | "mastodon"
+              | "pinterest"
+              | "soundcloud"
+              | "spotify"
+              | "threads"
+              | "tiktok"
+              | "vimeo"
+              | "website"
+              | "whatsapp"
+              | "x"
+              | "youtube"
+              | null;
+            label: string | null;
+            url: string | null;
+          }> | null;
+        } | null;
+      }
+    | {
+        _key: string;
+        _type: "creditsSection";
+        heading?: string;
+        intro: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "normal";
+          listItem?: "bullet" | "number";
+          markDefs: Array<{
+            _key: string;
+            _type: "link";
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+            section: string | null;
+            url: string | null;
+            openInNewTab: boolean | null;
+            file?: SharedFileReference;
+            email: string | null;
+            phone: string | null;
+            fileName: string | null;
+          }> | null;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }> | null;
+        groups?: Array<{
+          title?: string;
+          credits?: Array<{
+            title?: string;
+            role?: string;
+            company?: string;
+            year?: string;
+            _type: "credit";
+            _key: string;
+          }>;
+          _type: "creditGroup";
+          _key: string;
+        }>;
+        anchor?: string;
+        isHidden?: boolean;
+        style?: SectionStyle;
+      }
+    | {
+        _key: string;
+        _type: "embedSection";
+        heading?: string;
+        intro: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "normal";
+          listItem?: "bullet" | "number";
+          markDefs: Array<{
+            _key: string;
+            _type: "link";
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+            section: string | null;
+            url: string | null;
+            openInNewTab: boolean | null;
+            file?: SharedFileReference;
+            email: string | null;
+            phone: string | null;
+            fileName: string | null;
+          }> | null;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }> | null;
+        code?: string;
+        title?: string;
+        height?: "medium" | "short" | "tall";
+        anchor?: string;
+        isHidden?: boolean;
+        style?: SectionStyle;
+      }
+    | {
+        _key: string;
+        _type: "eventsSection";
+        heading?: string;
+        intro: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "normal";
+          listItem?: "bullet" | "number";
+          markDefs: Array<{
+            _key: string;
+            _type: "link";
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+            section: string | null;
+            url: string | null;
+            openInNewTab: boolean | null;
+            file?: SharedFileReference;
+            email: string | null;
+            phone: string | null;
+            fileName: string | null;
+          }> | null;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }> | null;
+        events: Array<{
+          title?: string;
+          startsOn?: string;
+          endsOn?: string;
+          time?: string;
+          venue?: string;
+          description?: string;
+          buttons: Array<{
+            _key: string;
+            _type: "button";
+            label?: string;
+            link: {
+              type:
+                | "blog"
+                | "email"
+                | "file"
+                | "page"
+                | "phone"
+                | "projects"
+                | "url"
+                | null;
+              section: string | null;
+              url: string | null;
+              email: string | null;
+              phone: string | null;
+              openInNewTab: boolean | null;
+              page:
+                | {
+                    _type: "home";
+                    title: string | null;
+                    path: null;
+                  }
+                | {
+                    _type: "page";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | {
+                    _type: "post";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | {
+                    _type: "project";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | null;
+              fileName: string | null;
+            } | null;
+            variant?: "outline" | "solid";
+          }> | null;
+          _type: "event";
+          _key: string;
+        }> | null;
+        isPastHidden?: boolean;
+        anchor?: string;
+        isHidden?: boolean;
+        style?: SectionStyle;
+      }
+    | {
+        _key: string;
+        _type: "faqSection";
+        heading?: string;
+        intro: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "normal";
+          listItem?: "bullet" | "number";
+          markDefs: Array<{
+            _key: string;
+            _type: "link";
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+            section: string | null;
+            url: string | null;
+            openInNewTab: boolean | null;
+            file?: SharedFileReference;
+            email: string | null;
+            phone: string | null;
+            fileName: string | null;
+          }> | null;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }> | null;
+        items: Array<{
+          question?: string;
+          answer: Array<{
+            children?: Array<{
+              marks?: Array<string>;
+              text?: string;
+              _type: "span";
+              _key: string;
+            }>;
+            style?: "normal";
+            listItem?: "bullet" | "number";
+            markDefs: Array<{
+              _key: string;
+              _type: "link";
+              type:
+                | "blog"
+                | "email"
+                | "file"
+                | "page"
+                | "phone"
+                | "projects"
+                | "url"
+                | null;
+              page:
+                | {
+                    _type: "home";
+                    title: string | null;
+                    path: null;
+                  }
+                | {
+                    _type: "page";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | {
+                    _type: "post";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | {
+                    _type: "project";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | null;
+              section: string | null;
+              url: string | null;
+              openInNewTab: boolean | null;
+              file?: SharedFileReference;
+              email: string | null;
+              phone: string | null;
+              fileName: string | null;
+            }> | null;
+            level?: number;
+            _type: "block";
+            _key: string;
+          }> | null;
+          _type: "faqItem";
+          _key: string;
+        }> | null;
+        anchor?: string;
+        isHidden?: boolean;
+        style?: SectionStyle;
+      }
+    | {
+        _key: string;
+        _type: "gallerySection";
+        heading?: string;
+        intro: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "normal";
+          listItem?: "bullet" | "number";
+          markDefs: Array<{
+            _key: string;
+            _type: "link";
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+            section: string | null;
+            url: string | null;
+            openInNewTab: boolean | null;
+            file?: SharedFileReference;
+            email: string | null;
+            phone: string | null;
+            fileName: string | null;
+          }> | null;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }> | null;
+        images?: Array<{
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt?: string;
+          caption?: string;
+          title?: string;
+          medium?: string;
+          dimensions?: string;
+          availability?: "available" | "reserved" | "sold";
+          _type: "galleryImage";
+          _key: string;
+        }>;
+        layout?: "original" | "square";
+        columns?: 2 | 3 | 4;
+        anchor?: string;
+        isHidden?: boolean;
+        style?: SectionStyle;
+      }
+    | {
+        _key: string;
+        _type: "heroSection";
+        heading?: string;
+        subheading?: string;
+        image?: ImageWithAlt;
+        buttons: Array<{
+          _key: string;
+          _type: "button";
+          label?: string;
+          link: {
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
+            section: string | null;
+            url: string | null;
+            email: string | null;
+            phone: string | null;
+            openInNewTab: boolean | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+            fileName: string | null;
+          } | null;
+          variant?: "outline" | "solid";
+        }> | null;
+        layout?: "centered" | "overlay" | "split";
+        isFullHeight?: boolean;
+        video?: {
+          asset?: SanityFileAssetReference;
+          media?: unknown;
+          _type: "file";
+        };
+        moreImages?: Array<
+          {
+            _key: string;
+          } & ImageWithAlt
+        >;
+        anchor?: string;
+        isHidden?: boolean;
+        style?: SectionStyle;
+        videoUrl: string | null;
+      }
+    | {
+        _key: string;
+        _type: "imageTextSection";
+        heading?: string;
+        text: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "normal";
+          listItem?: "bullet" | "number";
+          markDefs: Array<{
+            _key: string;
+            _type: "link";
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+            section: string | null;
+            url: string | null;
+            openInNewTab: boolean | null;
+            file?: SharedFileReference;
+            email: string | null;
+            phone: string | null;
+            fileName: string | null;
+          }> | null;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }> | null;
+        image?: ImageWithAlt;
+        imagePosition?: "left" | "right";
+        buttons: Array<{
+          _key: string;
+          _type: "button";
+          label?: string;
+          link: {
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
+            section: string | null;
+            url: string | null;
+            email: string | null;
+            phone: string | null;
+            openInNewTab: boolean | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+            fileName: string | null;
+          } | null;
+          variant?: "outline" | "solid";
+        }> | null;
+        anchor?: string;
+        isHidden?: boolean;
+        style?: SectionStyle;
+      }
+    | {
+        _key: string;
+        _type: "logosSection";
+        heading?: string;
+        logos?: Array<{
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt?: string;
+          url?: string;
+          _type: "logo";
+          _key: string;
+        }>;
+        anchor?: string;
+        isHidden?: boolean;
+        style?: SectionStyle;
+      }
+    | {
+        _key: string;
+        _type: "peopleSection";
+        heading?: string;
+        intro: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "normal";
+          listItem?: "bullet" | "number";
+          markDefs: Array<{
+            _key: string;
+            _type: "link";
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+            section: string | null;
+            url: string | null;
+            openInNewTab: boolean | null;
+            file?: SharedFileReference;
+            email: string | null;
+            phone: string | null;
+            fileName: string | null;
+          }> | null;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }> | null;
+        people: Array<{
+          name?: string;
+          role?: string;
+          photo?: ImageWithAlt;
+          bio: Array<{
+            children?: Array<{
+              marks?: Array<string>;
+              text?: string;
+              _type: "span";
+              _key: string;
+            }>;
+            style?: "normal";
+            listItem?: "bullet" | "number";
+            markDefs: Array<{
+              _key: string;
+              _type: "link";
+              type:
+                | "blog"
+                | "email"
+                | "file"
+                | "page"
+                | "phone"
+                | "projects"
+                | "url"
+                | null;
+              page:
+                | {
+                    _type: "home";
+                    title: string | null;
+                    path: null;
+                  }
+                | {
+                    _type: "page";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | {
+                    _type: "post";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | {
+                    _type: "project";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | null;
+              section: string | null;
+              url: string | null;
+              openInNewTab: boolean | null;
+              file?: SharedFileReference;
+              email: string | null;
+              phone: string | null;
+              fileName: string | null;
+            }> | null;
+            level?: number;
+            _type: "block";
+            _key: string;
+          }> | null;
+          email?: string;
+          phone?: string;
+          url?: string;
+          _type: "person";
+          _key: string;
+        }> | null;
+        columns?: 2 | 3 | 4;
+        anchor?: string;
+        isHidden?: boolean;
+        style?: SectionStyle;
+      }
+    | {
+        _key: string;
+        _type: "pressSection";
+        heading?: string;
+        items?: Array<{
+          name?: string;
+          detail?: string;
+          quote?: string;
+          image?: ImageWithAlt;
+          url?: string;
+          _type: "pressItem";
+          _key: string;
+        }>;
+        anchor?: string;
+        isHidden?: boolean;
+        style?: SectionStyle;
+      }
+    | {
+        _key: string;
+        _type: "priceListSection";
+        heading?: string;
+        intro: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "normal";
+          listItem?: "bullet" | "number";
+          markDefs: Array<{
+            _key: string;
+            _type: "link";
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+            section: string | null;
+            url: string | null;
+            openInNewTab: boolean | null;
+            file?: SharedFileReference;
+            email: string | null;
+            phone: string | null;
+            fileName: string | null;
+          }> | null;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }> | null;
+        items?: Array<{
+          name?: string;
+          price?: string;
+          description?: string;
+          _type: "priceListItem";
+          _key: string;
+        }>;
+        anchor?: string;
+        isHidden?: boolean;
+        style?: SectionStyle;
+      }
+    | {
+        _key: string;
+        _type: "pricingSection";
+        heading?: string;
+        intro: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "normal";
+          listItem?: "bullet" | "number";
+          markDefs: Array<{
+            _key: string;
+            _type: "link";
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+            section: string | null;
+            url: string | null;
+            openInNewTab: boolean | null;
+            file?: SharedFileReference;
+            email: string | null;
+            phone: string | null;
+            fileName: string | null;
+          }> | null;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }> | null;
+        plans: Array<{
+          name?: string;
+          badge?: string;
+          price?: string;
+          period?: string;
+          description?: string;
+          features?: Array<string>;
+          buttons: Array<{
+            _key: string;
+            _type: "button";
+            label?: string;
+            link: {
+              type:
+                | "blog"
+                | "email"
+                | "file"
+                | "page"
+                | "phone"
+                | "projects"
+                | "url"
+                | null;
+              section: string | null;
+              url: string | null;
+              email: string | null;
+              phone: string | null;
+              openInNewTab: boolean | null;
+              page:
+                | {
+                    _type: "home";
+                    title: string | null;
+                    path: null;
+                  }
+                | {
+                    _type: "page";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | {
+                    _type: "post";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | {
+                    _type: "project";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | null;
+              fileName: string | null;
+            } | null;
+            variant?: "outline" | "solid";
+          }> | null;
+          _type: "plan";
+          _key: string;
+        }> | null;
+        anchor?: string;
+        isHidden?: boolean;
+        style?: SectionStyle;
+      }
+    | {
+        _key: string;
+        _type: "richTextSection";
+        content: Array<
+          | {
+              children?: Array<{
+                marks?: Array<string>;
+                text?: string;
+                _type: "span";
+                _key: string;
+              }>;
+              style?: "blockquote" | "h2" | "h3" | "h4" | "normal";
+              listItem?: "bullet" | "number";
+              markDefs: Array<{
+                _key: string;
+                _type: "link";
+                type:
+                  | "blog"
+                  | "email"
+                  | "file"
+                  | "page"
+                  | "phone"
+                  | "projects"
+                  | "url"
+                  | null;
+                page:
+                  | {
+                      _type: "home";
+                      title: string | null;
+                      path: null;
+                    }
+                  | {
+                      _type: "page";
+                      title: string | null;
+                      path: string | null;
+                    }
+                  | {
+                      _type: "post";
+                      title: string | null;
+                      path: string | null;
+                    }
+                  | {
+                      _type: "project";
+                      title: string | null;
+                      path: string | null;
+                    }
+                  | null;
+                section: string | null;
+                url: string | null;
+                openInNewTab: boolean | null;
+                file?: SharedFileReference;
+                email: string | null;
+                phone: string | null;
+                fileName: string | null;
+              }> | null;
+              level?: number;
+              _type: "block";
+              _key: string;
+            }
+          | {
+              file?: FileBlockFile;
+              title?: string;
+              showPreview?: boolean;
+              _type: "fileBlock";
+              _key: string;
+            }
+          | {
+              images?: Array<{
+                asset?: SanityImageAssetReference;
+                media?: unknown;
+                hotspot?: SanityImageHotspot;
+                crop?: SanityImageCrop;
+                alt?: string;
+                caption?: string;
+                title?: string;
+                medium?: string;
+                dimensions?: string;
+                availability?: "available" | "reserved" | "sold";
+                _type: "galleryImage";
+                _key: string;
+              }>;
+              layout?: "original" | "square";
+              columns?: 2 | 3 | 4;
+              _type: "galleryBlock";
+              _key: string;
+            }
+          | {
+              image?: ImageBlockImage;
+              alt?: string;
+              caption?: string;
+              size?: "full" | "large" | "medium" | "small";
+              alignment?: "center" | "left" | "wrapLeft";
+              _type: "imageBlock";
+              _key: string;
+            }
+          | {
+              url?: string;
+              title?: string;
+              coverImage?: CoverImage;
+              shape?: "cinema" | "square" | "vertical" | "widescreen";
+              caption?: string;
+              _type: "videoBlock";
+              _key: string;
+            }
+        > | null;
+        anchor?: string;
+        isHidden?: boolean;
+        style?: SectionStyle;
+      }
+    | {
+        _key: string;
+        _type: "testimonialsSection";
+        heading?: string;
+        testimonials?: Array<{
+          quote?: string;
+          name?: string;
+          role?: string;
+          photo?: ImageWithAlt;
+          _type: "testimonial";
+          _key: string;
+        }>;
+        anchor?: string;
+        isHidden?: boolean;
+        style?: SectionStyle;
+      }
+    | {
+        _key: string;
+        _type: "timelineSection";
+        heading?: string;
+        intro: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "normal";
+          listItem?: "bullet" | "number";
+          markDefs: Array<{
+            _key: string;
+            _type: "link";
+            type:
+              | "blog"
+              | "email"
+              | "file"
+              | "page"
+              | "phone"
+              | "projects"
+              | "url"
+              | null;
+            page:
+              | {
+                  _type: "home";
+                  title: string | null;
+                  path: null;
+                }
+              | {
+                  _type: "page";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "post";
+                  title: string | null;
+                  path: string | null;
+                }
+              | {
+                  _type: "project";
+                  title: string | null;
+                  path: string | null;
+                }
+              | null;
+            section: string | null;
+            url: string | null;
+            openInNewTab: boolean | null;
+            file?: SharedFileReference;
+            email: string | null;
+            phone: string | null;
+            fileName: string | null;
+          }> | null;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }> | null;
+        entries: Array<{
+          title?: string;
+          organisation?: string;
+          period?: string;
+          description: Array<{
+            children?: Array<{
+              marks?: Array<string>;
+              text?: string;
+              _type: "span";
+              _key: string;
+            }>;
+            style?: "normal";
+            listItem?: "bullet" | "number";
+            markDefs: Array<{
+              _key: string;
+              _type: "link";
+              type:
+                | "blog"
+                | "email"
+                | "file"
+                | "page"
+                | "phone"
+                | "projects"
+                | "url"
+                | null;
+              page:
+                | {
+                    _type: "home";
+                    title: string | null;
+                    path: null;
+                  }
+                | {
+                    _type: "page";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | {
+                    _type: "post";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | {
+                    _type: "project";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | null;
+              section: string | null;
+              url: string | null;
+              openInNewTab: boolean | null;
+              file?: SharedFileReference;
+              email: string | null;
+              phone: string | null;
+              fileName: string | null;
+            }> | null;
+            level?: number;
+            _type: "block";
+            _key: string;
+          }> | null;
+          _type: "timelineEntry";
+          _key: string;
+        }> | null;
+        anchor?: string;
+        isHidden?: boolean;
+        style?: SectionStyle;
+      }
+    | {
+        _key: string;
+        _type: "videoSection";
+        heading?: string;
+        url?: string;
+        title?: string;
+        coverImage?: {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          _type: "image";
+        };
+        shape?: "cinema" | "square" | "vertical" | "widescreen";
+        caption?: string;
+        anchor?: string;
+        isHidden?: boolean;
+        style?: SectionStyle;
       }
   > | null;
 } | null;
@@ -5003,8 +7676,8 @@ declare global {
   interface SanityQueries {
     '\n*[_type == "settings"][0]{\n  title, description, footerText, shareImage, language,\n  \n  email, phone, address{street, city, state, postcode, country},\n  openingHours[]{_key, days, opens, closes},\n  socialLinks[]{_key, platform, label, url}\n,\n  "footerLinks": footerLinks[]{\n  _key, icon, "label": coalesce(label, link.page->title), link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}\n},\n  ownerType, ownerName, googleSiteVerification,\n  isFooterHidden, isFooterSticky\n}\n': SettingsQueryResult;
     '\n*[_type == "branding"][0]{logo, favicon, theme}\n': BrandingQueryResult;
-    '\n*[_type == "page" && path.current == $path][0]{\n  title,\n  sections[isHidden != true]{\n  ...,\n  _type == "heroSection" => {buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}},\n  _type == "richTextSection" => {content[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}},\n  _type == "imageTextSection" => {\n    text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  },\n  _type == "cardGridSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    cards[]{..., text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}, link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    "items": select(\n      source == "posts" => *[_type == "post" && defined(path.current)] | order(publishedAt desc)[0...12]{\n  _id, _type, title, "path": path.current, publishedAt, when,\n  "summary": coalesce(summary, excerpt), coverImage, tags\n},\n      source == "projects" => [\n  ...coalesce((*[_type == "projectOrder"][0].projects[]->)[defined(path.current)], []),\n  ...*[\n    _type == "project" &&\n    defined(path.current) &&\n    !(_id in coalesce(*[_type == "projectOrder"][0].projects[]._ref, []))\n  ] | order(_createdAt desc)\n][0...12]{\n  _id, _type, title, "path": path.current, publishedAt, when,\n  "summary": coalesce(summary, excerpt), coverImage, tags\n},\n      source == "chosen" => coalesce(\n        (chosen[]->)[defined(path.current)]{\n  _id, _type, title, "path": path.current, publishedAt, when,\n  "summary": coalesce(summary, excerpt), coverImage, tags\n},\n        []\n      )\n    )\n  },\n  _type == "callToActionSection" => {\n    text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  },\n  _type == "embedSection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}},\n  _type == "gallerySection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}},\n  _type == "pricingSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    plans[]{..., buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  },\n  _type == "priceListSection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}},\n  _type == "faqSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    items[]{..., answer[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}}\n  },\n  _type == "timelineSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    entries[]{..., description[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}}\n  },\n  _type == "contactSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    "contact": *[_type == "settings"][0]{\n  email, phone, address{street, city, state, postcode, country},\n  openingHours[]{_key, days, opens, closes},\n  socialLinks[]{_key, platform, label, url}\n}\n  },\n  \n}\n}\n': PageQueryResult;
-    '\n*[_type == "home"][0]{\n  title,\n  sections[isHidden != true]{\n  ...,\n  _type == "heroSection" => {buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}},\n  _type == "richTextSection" => {content[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}},\n  _type == "imageTextSection" => {\n    text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  },\n  _type == "cardGridSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    cards[]{..., text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}, link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    "items": select(\n      source == "posts" => *[_type == "post" && defined(path.current)] | order(publishedAt desc)[0...12]{\n  _id, _type, title, "path": path.current, publishedAt, when,\n  "summary": coalesce(summary, excerpt), coverImage, tags\n},\n      source == "projects" => [\n  ...coalesce((*[_type == "projectOrder"][0].projects[]->)[defined(path.current)], []),\n  ...*[\n    _type == "project" &&\n    defined(path.current) &&\n    !(_id in coalesce(*[_type == "projectOrder"][0].projects[]._ref, []))\n  ] | order(_createdAt desc)\n][0...12]{\n  _id, _type, title, "path": path.current, publishedAt, when,\n  "summary": coalesce(summary, excerpt), coverImage, tags\n},\n      source == "chosen" => coalesce(\n        (chosen[]->)[defined(path.current)]{\n  _id, _type, title, "path": path.current, publishedAt, when,\n  "summary": coalesce(summary, excerpt), coverImage, tags\n},\n        []\n      )\n    )\n  },\n  _type == "callToActionSection" => {\n    text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  },\n  _type == "embedSection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}},\n  _type == "gallerySection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}},\n  _type == "pricingSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    plans[]{..., buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  },\n  _type == "priceListSection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}},\n  _type == "faqSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    items[]{..., answer[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}}\n  },\n  _type == "timelineSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    entries[]{..., description[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}}\n  },\n  _type == "contactSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    "contact": *[_type == "settings"][0]{\n  email, phone, address{street, city, state, postcode, country},\n  openingHours[]{_key, days, opens, closes},\n  socialLinks[]{_key, platform, label, url}\n}\n  },\n  \n}\n}\n': HomeQueryResult;
+    '\n*[_type == "page" && path.current == $path][0]{\n  title,\n  sections[isHidden != true]{\n  ...,\n  _type == "heroSection" => {\n    buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    "videoUrl": video.asset->url\n  },\n  _type == "richTextSection" => {content[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}},\n  _type == "imageTextSection" => {\n    text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  },\n  _type == "cardGridSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    cards[]{..., text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}, link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    "items": select(\n      source == "posts" => *[_type == "post" && defined(path.current)] | order(publishedAt desc)[0...12]{\n  _id, _type, title, "path": path.current, publishedAt, when,\n  "summary": coalesce(summary, excerpt), coverImage, tags\n},\n      source == "projects" => [\n  ...coalesce((*[_type == "projectOrder"][0].projects[]->)[defined(path.current)], []),\n  ...*[\n    _type == "project" &&\n    defined(path.current) &&\n    !(_id in coalesce(*[_type == "projectOrder"][0].projects[]._ref, []))\n  ] | order(_createdAt desc)\n][0...12]{\n  _id, _type, title, "path": path.current, publishedAt, when,\n  "summary": coalesce(summary, excerpt), coverImage, tags\n},\n      source == "chosen" => coalesce(\n        (chosen[]->)[defined(path.current)]{\n  _id, _type, title, "path": path.current, publishedAt, when,\n  "summary": coalesce(summary, excerpt), coverImage, tags\n},\n        []\n      )\n    )\n  },\n  _type == "callToActionSection" => {\n    text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  },\n  _type == "embedSection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}},\n  _type == "gallerySection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}},\n  _type == "pricingSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    plans[]{..., buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  },\n  _type == "priceListSection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}},\n  _type == "faqSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    items[]{..., answer[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}}\n  },\n  _type == "timelineSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    entries[]{..., description[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}}\n  },\n  _type == "creditsSection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}},\n  _type == "eventsSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    events[]{..., buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  },\n  _type == "peopleSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    people[]{..., bio[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}}\n  },\n  _type == "contactSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    "contact": *[_type == "settings"][0]{\n  email, phone, address{street, city, state, postcode, country},\n  openingHours[]{_key, days, opens, closes},\n  socialLinks[]{_key, platform, label, url}\n}\n  },\n  \n}\n}\n': PageQueryResult;
+    '\n*[_type == "home"][0]{\n  title,\n  sections[isHidden != true]{\n  ...,\n  _type == "heroSection" => {\n    buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    "videoUrl": video.asset->url\n  },\n  _type == "richTextSection" => {content[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}},\n  _type == "imageTextSection" => {\n    text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  },\n  _type == "cardGridSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    cards[]{..., text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}, link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    "items": select(\n      source == "posts" => *[_type == "post" && defined(path.current)] | order(publishedAt desc)[0...12]{\n  _id, _type, title, "path": path.current, publishedAt, when,\n  "summary": coalesce(summary, excerpt), coverImage, tags\n},\n      source == "projects" => [\n  ...coalesce((*[_type == "projectOrder"][0].projects[]->)[defined(path.current)], []),\n  ...*[\n    _type == "project" &&\n    defined(path.current) &&\n    !(_id in coalesce(*[_type == "projectOrder"][0].projects[]._ref, []))\n  ] | order(_createdAt desc)\n][0...12]{\n  _id, _type, title, "path": path.current, publishedAt, when,\n  "summary": coalesce(summary, excerpt), coverImage, tags\n},\n      source == "chosen" => coalesce(\n        (chosen[]->)[defined(path.current)]{\n  _id, _type, title, "path": path.current, publishedAt, when,\n  "summary": coalesce(summary, excerpt), coverImage, tags\n},\n        []\n      )\n    )\n  },\n  _type == "callToActionSection" => {\n    text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  },\n  _type == "embedSection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}},\n  _type == "gallerySection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}},\n  _type == "pricingSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    plans[]{..., buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  },\n  _type == "priceListSection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}},\n  _type == "faqSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    items[]{..., answer[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}}\n  },\n  _type == "timelineSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    entries[]{..., description[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}}\n  },\n  _type == "creditsSection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}},\n  _type == "eventsSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    events[]{..., buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  },\n  _type == "peopleSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    people[]{..., bio[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}}\n  },\n  _type == "contactSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    "contact": *[_type == "settings"][0]{\n  email, phone, address{street, city, state, postcode, country},\n  openingHours[]{_key, days, opens, closes},\n  socialLinks[]{_key, platform, label, url}\n}\n  },\n  \n}\n}\n': HomeQueryResult;
     '\n*[_type == "page" && path.current == $path][0]{title, seo{title, description, image, noIndex}}\n': PageMetaQueryResult;
     '*[_type == "home"][0]{seo{title, description, image, noIndex}}': HomeMetaQueryResult;
     '\n*[_type == "navigation"][0]{\n  layout, smallScreenLayout, isSticky, isHidden, hasContactLinks,\n  "topLinks": topLinks[]{\n  _key, icon, "label": coalesce(label, link.page->title), link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}\n},\n  "items": items[]{\n    _key,\n    _type,\n    _type == "navLink" => {\n  _key, icon, "label": coalesce(label, link.page->title), link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}\n, isButton},\n    _type == "navGroup" => {\n      label,\n      icon,\n      "links": links[]{\n  _key, icon, "label": coalesce(label, link.page->title), link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}\n}\n    }\n  }\n}\n': NavigationQueryResult;
@@ -5015,7 +7688,8 @@ declare global {
     '\n*[_type == "post" && path.current == $path][0]{\n  title, excerpt, publishedAt, _updatedAt, coverImage, seo{title, description, image, noIndex}\n}\n': PostMetaQueryResult;
     '\n*[_type == "post" && defined(path.current)].path.current\n': PostPathsQueryResult;
     '[\n  ...coalesce((*[_type == "projectOrder"][0].projects[]->)[defined(path.current)], []),\n  ...*[\n    _type == "project" &&\n    defined(path.current) &&\n    !(_id in coalesce(*[_type == "projectOrder"][0].projects[]._ref, []))\n  ] | order(_createdAt desc)\n]{\n  _id, _type, title, "path": path.current, publishedAt, when,\n  "summary": coalesce(summary, excerpt), coverImage, tags\n}': ProjectsQueryResult;
-    '\n*[_type == "project" && path.current == $path][0]{\n  title, summary, coverImage, when, client, tags,\n  link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n},\n  content[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}\n}\n': ProjectQueryResult;
+    '\n*[_type == "projectOrder"][0]{imageShape}\n': PortfolioOptionsQueryResult;
+    '\n*[_type == "project" && path.current == $path][0]{\n  title, summary, coverImage, when, client, tags,\n  link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n},\n  content[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n  details[]{_key, label, value},\n  sections[isHidden != true]{\n  ...,\n  _type == "heroSection" => {\n    buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    "videoUrl": video.asset->url\n  },\n  _type == "richTextSection" => {content[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}},\n  _type == "imageTextSection" => {\n    text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  },\n  _type == "cardGridSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    cards[]{..., text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}, link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    "items": select(\n      source == "posts" => *[_type == "post" && defined(path.current)] | order(publishedAt desc)[0...12]{\n  _id, _type, title, "path": path.current, publishedAt, when,\n  "summary": coalesce(summary, excerpt), coverImage, tags\n},\n      source == "projects" => [\n  ...coalesce((*[_type == "projectOrder"][0].projects[]->)[defined(path.current)], []),\n  ...*[\n    _type == "project" &&\n    defined(path.current) &&\n    !(_id in coalesce(*[_type == "projectOrder"][0].projects[]._ref, []))\n  ] | order(_createdAt desc)\n][0...12]{\n  _id, _type, title, "path": path.current, publishedAt, when,\n  "summary": coalesce(summary, excerpt), coverImage, tags\n},\n      source == "chosen" => coalesce(\n        (chosen[]->)[defined(path.current)]{\n  _id, _type, title, "path": path.current, publishedAt, when,\n  "summary": coalesce(summary, excerpt), coverImage, tags\n},\n        []\n      )\n    )\n  },\n  _type == "callToActionSection" => {\n    text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  },\n  _type == "embedSection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}},\n  _type == "gallerySection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}},\n  _type == "pricingSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    plans[]{..., buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  },\n  _type == "priceListSection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}},\n  _type == "faqSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    items[]{..., answer[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}}\n  },\n  _type == "timelineSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    entries[]{..., description[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}}\n  },\n  _type == "creditsSection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}},\n  _type == "eventsSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    events[]{..., buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  },\n  _type == "peopleSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    people[]{..., bio[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}}\n  },\n  _type == "contactSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    "contact": *[_type == "settings"][0]{\n  email, phone, address{street, city, state, postcode, country},\n  openingHours[]{_key, days, opens, closes},\n  socialLinks[]{_key, platform, label, url}\n}\n  },\n  \n}\n}\n': ProjectQueryResult;
     '\n*[_type == "project" && path.current == $path][0]{\n  title, summary, coverImage, seo{title, description, image, noIndex}\n}\n': ProjectMetaQueryResult;
     '\n*[_type == "project" && defined(path.current)].path.current\n': ProjectPathsQueryResult;
     '\n*[_type == "redirect" && from == $path][0]{isPermanent, to{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n': RedirectQueryResult;

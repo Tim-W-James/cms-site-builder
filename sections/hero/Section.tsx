@@ -1,6 +1,7 @@
 import { stegaClean } from "next-sanity";
 import ButtonGroup from "@/components/ButtonGroup";
 import SanityImage from "@/components/SanityImage";
+import HeroBackground from "@/sections/hero/HeroBackground";
 import SectionShell from "@/sections/SectionShell";
 import type { SectionProps } from "@/sections/types";
 
@@ -20,12 +21,11 @@ const HeroSection = ({ section, isFirst }: SectionProps<"heroSection">) => {
         // Lets the menu sit over the image; see `over-hero` in globals.css
         data-page-hero={isFirst || undefined}
       >
-        <SanityImage
-          className="-z-20 object-cover"
-          fill
+        <HeroBackground
           image={image}
-          preload={isFirst}
-          sizes="100vw"
+          isFirst={isFirst}
+          moreImages={section.moreImages}
+          videoUrl={section.videoUrl}
         />
         <div
           aria-hidden="true"

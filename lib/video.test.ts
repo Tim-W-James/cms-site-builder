@@ -21,6 +21,25 @@ describe("parseVideoUrl", () => {
   });
 
   it.each([
+    "https://vimeo.com/76979871/a1b2c3d4e5",
+    "https://vimeo.com/76979871/a1b2c3d4e5?share=copy",
+    "https://vimeo.com/manage/videos/76979871/a1b2c3d4e5",
+    "https://player.vimeo.com/video/76979871?h=a1b2c3d4e5",
+  ])("keeps the code of unlisted Vimeo address %j", (url) => {
+    expect(parseVideoUrl(url)).toStrictEqual({
+      provider: "vimeo",
+      id: "76979871",
+      hash: "a1b2c3d4e5",
+    });
+  });
+
+  it("keeps an unlisted Vimeo code that is all digits", () => {
+    expect(
+      parseVideoUrl("https://vimeo.com/76979871/1234567890"),
+    ).toStrictEqual({ provider: "vimeo", id: "76979871", hash: "1234567890" });
+  });
+
+  it.each([
     null,
     "",
     "not a url",
@@ -41,6 +60,10 @@ describe("videoEmbedUrl", () => {
     [
       { provider: "vimeo", id: "76979871" } as const,
       "https://player.vimeo.com/video/76979871?autoplay=1&dnt=1",
+    ],
+    [
+      { provider: "vimeo", id: "76979871", hash: "a1b2c3d4e5" } as const,
+      "https://player.vimeo.com/video/76979871?autoplay=1&dnt=1&h=a1b2c3d4e5",
     ],
   ])("builds the embed address for %j", (video, expected) => {
     expect(videoEmbedUrl(video)).toBe(expected);

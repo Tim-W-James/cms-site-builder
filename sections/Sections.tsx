@@ -5,12 +5,16 @@ import type { Section } from "@/lib/sanity/queries";
 import CallToActionSection from "@/sections/callToAction/Section";
 import CardGridSection from "@/sections/cardGrid/Section";
 import ContactSection from "@/sections/contact/Section";
+import CreditsSection from "@/sections/credits/Section";
 import EmbedSection from "@/sections/embed/Section";
+import EventsSection from "@/sections/events/Section";
 import FaqSection from "@/sections/faq/Section";
 import GallerySection from "@/sections/gallery/Section";
 import HeroSection from "@/sections/hero/Section";
 import ImageTextSection from "@/sections/imageText/Section";
 import LogosSection from "@/sections/logos/Section";
+import PeopleSection from "@/sections/people/Section";
+import PressSection from "@/sections/press/Section";
 import PriceListSection from "@/sections/priceList/Section";
 import PricingSection from "@/sections/pricing/Section";
 import RichTextSection from "@/sections/richText/Section";
@@ -33,12 +37,16 @@ const sectionComponents: {
   callToActionSection: CallToActionSection,
   gallerySection: GallerySection,
   testimonialsSection: TestimonialsSection,
+  pressSection: PressSection,
   logosSection: LogosSection,
   pricingSection: PricingSection,
   priceListSection: PriceListSection,
   faqSection: FaqSection,
   videoSection: VideoSection,
   timelineSection: TimelineSection,
+  creditsSection: CreditsSection,
+  eventsSection: EventsSection,
+  peopleSection: PeopleSection,
   contactSection: ContactSection,
   embedSection: EmbedSection,
   ...clientSectionComponents,
@@ -57,8 +65,19 @@ const SectionView = <T extends SectionType>({
 };
 
 /** Renders a page's sections in order. */
-const Sections = ({ sections }: { sections: Section[] | null | undefined }) =>
+const Sections = ({
+  sections,
+  isBelowContent = false,
+}: {
+  sections: Section[] | null | undefined;
+  /** Whether other content, with the page's `<h1>`, comes before the sections. */
+  isBelowContent?: boolean;
+}) =>
   sections?.map((section, index) => (
-    <SectionView isFirst={index === 0} key={section._key} section={section} />
+    <SectionView
+      isFirst={index === 0 && !isBelowContent}
+      key={section._key}
+      section={section}
+    />
   ));
 export default Sections;

@@ -25,8 +25,8 @@ export const contentShortcuts: ContentShortcut[] = [
         },
         {
           typeName: "projectOrder",
-          title: `${projects.title} order`,
-          action: "Choose what comes first",
+          title: `${projects.title} page`,
+          action: "Choose order and layout",
         },
       ]
     : []),

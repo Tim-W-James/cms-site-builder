@@ -20,7 +20,7 @@ export default defineType({
     defineField({
       name: "code",
       title: "Address or embed code",
-      description: `Paste a link or embed code from ${providers}. For Google Maps, find the place, choose Share, then "Embed a map", and copy the HTML. The service may set its own cookies.`,
+      description: `Paste a link or embed code from ${providers}. For Google Maps, find the place, choose Share, then "Embed a map", and copy the HTML. For Bandcamp, choose Share/Embed, then Embed, and copy the code. The service may set its own cookies.`,
       type: "text",
       rows: 3,
       validation: (rule) =>
@@ -29,7 +29,7 @@ export default defineType({
           .custom((value) =>
             !value || parseEmbed(value)
               ? true
-              : `This can't be shown on your website. Paste a full link or embed code from ${providers}. Ordinary Google Maps links don't work; use Share, then "Embed a map".`,
+              : `This can't be shown on your website. Paste a full link or embed code from ${providers}. Ordinary Google Maps and Bandcamp links don't work; use Share, then the option to embed.`,
           ),
     }),
     defineField({
@@ -44,7 +44,7 @@ export default defineType({
       name: "height",
       title: "Height",
       description:
-        "Choose Tall for longer forms and booking calendars, so visitors don't need to scroll inside them. Spotify players have a fixed height.",
+        "Choose Tall for longer forms and booking calendars, so visitors don't need to scroll inside them. Music players have a fixed height.",
       type: "string",
       options: {
         list: [

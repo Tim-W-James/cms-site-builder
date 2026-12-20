@@ -2,19 +2,24 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Article from "@/components/Article";
 import ButtonGroup from "@/components/ButtonGroup";
+import DetailList from "@/components/DetailList";
 import DraftAware from "@/components/DraftAware";
 import JsonLd from "@/components/JsonLd";
+import ProjectNeighbours from "@/components/ProjectNeighbours";
 import Prose from "@/components/portableText/Prose";
 import { getServerEnv } from "@/lib/env/server";
 import { breadcrumbJsonLd } from "@/lib/jsonLd";
 import { buildPageMetadata } from "@/lib/metadata";
 import { fetchProjectParams } from "@/lib/pageParams";
+import { projectTagHref } from "@/lib/routes";
 import type { FetchOptions } from "@/lib/sanity/live";
 import {
   fetchProject,
   fetchProjectMeta,
   fetchSettings,
 } from "@/lib/sanity/queries";
+import { toTags } from "@/lib/tags";
+import Sections from "@/sections/Sections";
 import { siteConfig } from "@/site.config";
 
 const { projects } = siteConfig.modules;
@@ -53,12 +58,23 @@ const ProjectContent = async ({
   const details = [project.client, project.when].filter(Boolean).join(" · ");
   return (
     <Article
+      after={
+        <>
+          <Sections isBelowContent sections={project.sections} />
+          <ProjectNeighbours path={slug} {...options} />
+        </>
+      }
       image={project.coverImage}
       meta={details || undefined}
-      tags={project.tags?.map((tag) => ({ key: tag, label: tag }))}
+      tags={toTags(project).map((tag) => ({
+        key: tag.name,
+        label: tag.name,
+        href: tag.slug ? projectTagHref(tag.slug) : undefined,
+      }))}
       title={project.title}
     >
       <Prose value={project.content} />
+      <DetailList details={project.details} />
       <ButtonGroup
         buttons={
           project.link

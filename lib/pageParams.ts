@@ -1,11 +1,13 @@
-import { countPages, listTags } from "@/lib/blog";
+import { countPages } from "@/lib/blog";
 import { publishedFetchOptions } from "@/lib/sanity/live";
 import {
   fetchPagePaths,
   fetchPostPaths,
   fetchPosts,
   fetchProjectPaths,
+  fetchProjects,
 } from "@/lib/sanity/queries";
+import { listTags } from "@/lib/tags";
 import { siteConfig } from "@/site.config";
 
 /**
@@ -48,3 +50,13 @@ export const fetchProjectParams = async () =>
   withPlaceholder(
     siteConfig.modules.projects.enabled ? await fetchProjectPaths() : [],
   ).map((slug) => ({ slug }));
+
+/** Static params for `/projects/tags/[tag]` routes. */
+export const fetchProjectTagParams = async () =>
+  withPlaceholder(
+    siteConfig.modules.projects.enabled
+      ? listTags(await fetchProjects(publishedFetchOptions)).map(
+          ({ slug }) => slug,
+        )
+      : [],
+  ).map((tag) => ({ tag }));

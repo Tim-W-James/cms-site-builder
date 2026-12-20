@@ -14,10 +14,13 @@ The Studio connects to Sanity Content Lake, which provides hosted content APIs w
 - Links straight to a section of a page, for one-page sites, and footer links for pages such as a privacy policy
 - Contact details in one place: email, phone, address (linked to a map), opening hours and social media
 - An announcement bar for promotions and notices, with optional start and end times
-- A page builder with 15 sections (banner, text, image with text, cards, call to action, gallery, testimonials, logos, packages, price list, questions and answers, video, timeline, contact, and a map, form or booking calendar from another service)
+- A page builder with 19 sections (banner, text, image with text, cards, call to action, gallery, testimonials, press and awards, logos, packages, price list, questions and answers, video, timeline, credits, events, people, contact, and a map, form, booking calendar or music player from another service)
+- Banners with a slideshow or silent background video, which visitors can pause
+- Events that move to a past list by themselves
 - Visitor numbers and page speed through Vercel Web Analytics and Speed Insights, without cookies; editors' previews aren't counted
-- Galleries that enlarge when clicked, and videos, also within text, blog posts and projects
+- Galleries that enlarge when clicked, with optional artwork details (title, medium, size and availability), and YouTube and Vimeo videos (including unlisted ones) in several shapes with custom cover images, also within text, blog posts and projects
 - Optional blog (with topics, pages and RSS) and portfolio modules, with control over which projects come first and cards for featured posts and projects
+- Projects with credits, categories to filter by, links to the next and previous project, and any of the page sections for full-width galleries and videos
 - Theming from the Studio: 8 accessible presets, light/dark/system colour modes with an optional switch for visitors, custom colours for each mode, and custom fonts, weights, sizes and spacing for each kind of text
 - An embedded authoring environment at `yoursite.com/studio`, simplified for non-technical editors with an "Advanced" switch for everything else
 - Live previews of draft content with click-to-edit overlays in the Presentation tool

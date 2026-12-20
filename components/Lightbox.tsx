@@ -7,7 +7,7 @@ import { type ReactNode, useRef, useState } from "react";
 
 type LightboxItem = {
   key: string;
-  caption?: string | null;
+  caption?: ReactNode;
   thumbnail: ReactNode;
   /** Only rendered, and so only downloaded, while it's open. */
   enlarged: ReactNode;

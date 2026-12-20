@@ -13,12 +13,15 @@ const Article = ({
   tags,
   image,
   children,
+  after,
 }: {
   title: ReactNode;
   meta?: ReactNode;
   tags?: TagLink[];
   image?: ArticleImage | null;
   children: ReactNode;
+  /** Shown below the body, at the full width of the page. */
+  after?: ReactNode;
 }) => (
   <article className="pb-8">
     <header className="mx-auto w-full max-w-3xl px-4 pt-8">
@@ -41,7 +44,10 @@ const Article = ({
         />
       </div>
     ) : null}
-    <div className="mx-auto mt-8 w-full max-w-3xl px-4">{children}</div>
+    <div className="mx-auto mt-8 w-full max-w-3xl px-4 empty:hidden">
+      {children}
+    </div>
+    {after ? <div className="mt-8 empty:hidden">{after}</div> : null}
   </article>
 );
 export default Article;

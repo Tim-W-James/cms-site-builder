@@ -46,6 +46,46 @@ describe("parseEmbed", () => {
   });
 
   it.each([
+    [
+      "https://soundcloud.com/jane-doe/first-track?si=abc",
+      "https://soundcloud.com/jane-doe/first-track",
+      166,
+    ],
+    [
+      "https://soundcloud.com/jane-doe/sets/demos",
+      "https://soundcloud.com/jane-doe/sets/demos",
+      450,
+    ],
+    [
+      '<iframe width="100%" height="166" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/293&amp;auto_play=true"></iframe>',
+      "https://api.soundcloud.com/tracks/293",
+      166,
+    ],
+  ])("shows SoundCloud %j", (pasted, track, height) => {
+    const embed = parseEmbed(pasted);
+
+    expect(embed?.height).toBe(height);
+    expect([...new URL(embed?.src ?? "").searchParams.entries()]).toStrictEqual(
+      [["url", track]],
+    );
+  });
+
+  it.each([
+    [
+      '<iframe style="border: 0" src="https://bandcamp.com/EmbeddedPlayer/album=123/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/" seamless></iframe>',
+      "https://bandcamp.com/EmbeddedPlayer/album=123/size=large/tracklist=true/artwork=small/transparent=true/",
+      340,
+    ],
+    [
+      '<iframe src="https://bandcamp.com/EmbeddedPlayer/v=2/track=456/size=large/"></iframe>',
+      "https://bandcamp.com/EmbeddedPlayer/track=456/size=large/tracklist=false/artwork=small/transparent=true/",
+      120,
+    ],
+  ])("shows Bandcamp %j", (pasted, src, height) => {
+    expect(parseEmbed(pasted)).toStrictEqual({ src, height });
+  });
+
+  it.each([
     null,
     "",
     "not an address",
@@ -58,6 +98,10 @@ describe("parseEmbed", () => {
     // Ordinary map links refuse to load inside another page
     "https://www.google.com/maps/place/Sydney",
     "https://maps.app.goo.gl/abc",
+    "https://soundcloud.com/discover",
+    "https://w.soundcloud.com/player/?url=https%3A//example.com/a/b",
+    // Bandcamp pages don't say which player to show
+    "https://jane.bandcamp.com/album/demos",
   ])("rejects %j", (pasted) => {
     expect(parseEmbed(pasted)).toBeNull();
   });

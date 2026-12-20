@@ -4,7 +4,6 @@ import Article from "@/components/Article";
 import DraftAware from "@/components/DraftAware";
 import JsonLd from "@/components/JsonLd";
 import Prose from "@/components/portableText/Prose";
-import { toTags } from "@/lib/blog";
 import { formatDate } from "@/lib/date";
 import { getServerEnv } from "@/lib/env/server";
 import { blogPostingJsonLd, breadcrumbJsonLd } from "@/lib/jsonLd";
@@ -14,6 +13,7 @@ import { blogTagHref } from "@/lib/routes";
 import { shareImageUrl } from "@/lib/sanity/image";
 import type { FetchOptions } from "@/lib/sanity/live";
 import { fetchPost, fetchPostMeta, fetchSettings } from "@/lib/sanity/queries";
+import { toTags } from "@/lib/tags";
 import { siteConfig } from "@/site.config";
 
 const { blog } = siteConfig.modules;

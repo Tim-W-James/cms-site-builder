@@ -7,6 +7,9 @@ type CardImage = Parameters<typeof SanityImage>[0]["image"] & {
   asset?: unknown;
 };
 
+const imageWidth = 800;
+const imageSizes = "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw";
+
 /**
  * A card with an optional image, title, small print and body. With a link,
  * the whole card is clickable.
@@ -16,24 +19,35 @@ const ContentCard = ({
   image,
   to,
   meta,
+  isImageCropped = true,
   children,
 }: {
   title: ReactNode;
   image?: CardImage | null;
   to?: LinkTarget | null;
   meta?: ReactNode;
+  /** Whether the image is cropped to the same shape as other cards'. */
+  isImageCropped?: boolean;
   children?: ReactNode;
 }) => (
   <article className="relative flex flex-col overflow-hidden rounded-lg bg-muted">
-    {image?.asset ? (
+    {image?.asset && isImageCropped ? (
       <div className="relative aspect-[3/2]">
         <SanityImage
           className="object-cover"
           fill
           image={image}
-          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          sizes={imageSizes}
         />
       </div>
+    ) : null}
+    {image?.asset && !isImageCropped ? (
+      <SanityImage
+        className="h-auto w-full"
+        image={image}
+        sizes={imageSizes}
+        width={imageWidth}
+      />
     ) : null}
     <div className="flex flex-col gap-2 p-5">
       <h3 className="type-subheading">

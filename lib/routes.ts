@@ -10,6 +10,7 @@ export const blogPageHref = (page: number) =>
   page === 1 ? blogIndexHref : `/blog/page/${page}`;
 export const blogTagHref = (slug: string) => `/blog/tags/${slug}`;
 export const projectsIndexHref = "/projects";
+export const projectTagHref = (slug: string) => `/projects/tags/${slug}`;
 
 /** The address of a file managed under Files, which survives replacing it. */
 export const fileHref = (name: string) => `/files/${name}`;

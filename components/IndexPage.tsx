@@ -7,6 +7,7 @@ const IndexPage = ({
   emptyMessage,
   filters,
   pagination,
+  isEvenHeight = true,
   children,
 }: {
   title: string;
@@ -14,16 +15,22 @@ const IndexPage = ({
   emptyMessage: string;
   filters?: ReactNode;
   pagination?: ReactNode;
+  /** Whether cards in a row stretch to match the tallest. */
+  isEvenHeight?: boolean;
   children: ReactNode[];
 }) => (
   <div className="site-container py-8">
     <header className="mb-8">
       <h1 className="type-title">{title}</h1>
       <p className="mt-3 text-lg text-muted-foreground">{description}</p>
-      {filters ? <div className="mt-6">{filters}</div> : null}
+      {filters ? <div className="mt-6 empty:hidden">{filters}</div> : null}
     </header>
     {children.length > 0 ? (
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{children}</div>
+      <div
+        className={`grid gap-6 sm:grid-cols-2 lg:grid-cols-3 ${isEvenHeight ? "" : "items-start"}`}
+      >
+        {children}
+      </div>
     ) : (
       <p className="text-muted-foreground">{emptyMessage}</p>
     )}
