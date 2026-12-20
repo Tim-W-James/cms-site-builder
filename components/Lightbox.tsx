@@ -3,10 +3,12 @@
 import { ChevronLeftIcon } from "@sanity/icons/ChevronLeft";
 import { ChevronRightIcon } from "@sanity/icons/ChevronRight";
 import { CloseIcon } from "@sanity/icons/Close";
-import { type ReactNode, useRef, useState } from "react";
+import { type ReactNode, useLayoutEffect, useRef, useState } from "react";
 
 type LightboxItem = {
   key: string;
+  /** Read out when the image is shown enlarged. */
+  alt?: string;
   caption?: ReactNode;
   thumbnail: ReactNode;
   /** Only rendered, and so only downloaded, while it's open. */
@@ -17,7 +19,8 @@ const controlClassName = "rounded-full bg-black/60 p-2 hover:bg-white/20";
 
 /**
  * Thumbnails that open in a full-screen viewer. A modal `<dialog>` keeps focus
- * inside, closes on Escape and returns focus to the thumbnail.
+ * inside, closes on Escape and returns focus to the thumbnail. Moving between
+ * images keeps focus on the controls, so each is announced.
  */
 const Lightbox = ({
   items,
@@ -31,6 +34,13 @@ const Lightbox = ({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const openItem = openIndex === null ? undefined : items[openIndex];
+
+  // Pages stay mounted but hidden after navigating away, where an open dialog
+  // would still block the rest of the website
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current;
+    return () => dialog?.close();
+  }, []);
 
   /** Moves through the images, wrapping around at either end. */
   const move = (step: number) =>
@@ -66,7 +76,7 @@ const Lightbox = ({
       </ul>
       <dialog
         aria-label="Enlarged image"
-        className="m-0 size-full max-h-none max-w-none bg-black/90 text-white backdrop:bg-transparent"
+        className="m-0 size-full max-h-none max-w-none bg-black/90 surface-overlay backdrop:bg-transparent"
         onClick={(event) => {
           // Anywhere but the image and controls
           if (
@@ -94,6 +104,11 @@ const Lightbox = ({
           <span className="sr-only">Close</span>
           <CloseIcon aria-hidden="true" className="size-8" />
         </button>
+        <p aria-live="polite" className="sr-only">
+          {openItem && openIndex !== null
+            ? `Image ${openIndex + 1} of ${items.length}${openItem.alt ? `: ${openItem.alt}` : ""}`
+            : null}
+        </p>
         {openItem ? (
           <figure
             className="flex size-full flex-col items-center justify-center gap-3 p-4"

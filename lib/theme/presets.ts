@@ -23,8 +23,8 @@ export type ThemePreset = {
 };
 
 /**
- * Ready-made themes. Every palette is tested to meet WCAG AA for body text
- * and for links in the primary colour.
+ * Ready-made themes. Every palette is tested to meet WCAG AA for all the
+ * combinations in `contrastChecks.ts`.
  */
 export const themePresets = [
   {
@@ -44,14 +44,14 @@ export const themePresets = [
   {
     title: "Forest",
     value: "forest",
-    light: { background: "#fbfcf8", foreground: "#1a2e1f", primary: "#15803d" },
+    light: { background: "#fbfcf8", foreground: "#1a2e1f", primary: "#147a3a" },
     dark: { background: "#0c1410", foreground: "#e3ede6", primary: "#4ade80" },
     fonts: { heading: "dmSans", body: "dmSans" },
   },
   {
     title: "Sunset",
     value: "sunset",
-    light: { background: "#fffaf5", foreground: "#2b1a12", primary: "#c2410c" },
+    light: { background: "#fffaf5", foreground: "#2b1a12", primary: "#ba3e0b" },
     dark: { background: "#1a110c", foreground: "#f5e9e1", primary: "#fb923c" },
     fonts: { heading: "montserrat", body: "nunito" },
   },

@@ -1,6 +1,7 @@
 import { CheckmarkIcon } from "@sanity/icons/Checkmark";
 import ButtonGroup from "@/components/ButtonGroup";
 import { gridColumnsClassName } from "@/sections/gridColumns";
+import { itemHeading } from "@/sections/itemHeading";
 import SectionHeading from "@/sections/SectionHeading";
 import SectionShell from "@/sections/SectionShell";
 import type { SectionProps } from "@/sections/types";
@@ -16,6 +17,7 @@ const planGridClassName = (count: number) =>
 
 const PricingSection = ({ section }: SectionProps<"pricingSection">) => {
   const plans = section.plans ?? [];
+  const ItemHeading = itemHeading(section.heading);
   return (
     <SectionShell style={section.style}>
       <SectionHeading heading={section.heading} intro={section.intro} />
@@ -40,7 +42,7 @@ const PricingSection = ({ section }: SectionProps<"pricingSection">) => {
                   {badge}
                 </p>
               ) : null}
-              <h3 className="type-subheading">{name}</h3>
+              <ItemHeading className="type-subheading">{name}</ItemHeading>
               <p className="mt-2">
                 <span className="type-heading">{price}</span>
                 {period ? (

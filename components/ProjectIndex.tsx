@@ -53,6 +53,7 @@ const ProjectIndex = async ({
         const href = documentHref(project._type, project.path);
         return (
           <ContentCard
+            heading="h2"
             image={project.coverImage}
             isImageCropped={isImageCropped}
             key={project._id}

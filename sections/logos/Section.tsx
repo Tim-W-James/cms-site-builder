@@ -22,6 +22,8 @@ const LogosSection = ({ section }: SectionProps<"logosSection">) => (
         });
         const image = (
           <SanityImage
+            // A linked logo with no name falls back to its address
+            alt={logo.alt || to?.href}
             className="h-14 w-auto max-w-40 object-contain"
             height={logoHeight}
             image={logo}

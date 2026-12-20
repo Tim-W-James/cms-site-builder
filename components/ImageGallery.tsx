@@ -49,6 +49,7 @@ const ImageGallery = ({
       ? [
           {
             key: image._key,
+            alt: stegaClean(image.alt) ?? undefined,
             caption: hasCaption(image) ? (
               <GalleryCaption
                 availability={image.availability}

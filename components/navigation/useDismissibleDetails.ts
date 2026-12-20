@@ -1,14 +1,14 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Closes a `<details>` on outside clicks, Escape and following one of its
- * links, like a native menu.
+ * Closes a `<details>` on outside clicks, Escape, tabbing past it and
+ * following one of its links, like a native menu.
  */
 export const useDismissibleDetails = () => {
   const detailsRef = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
-    const closeOnOutsideClick = (event: PointerEvent) => {
+    const closeOnLeaving = (event: Event) => {
       const details = detailsRef.current;
       if (
         details?.open &&
@@ -35,11 +35,13 @@ export const useDismissibleDetails = () => {
         details.querySelector("summary")?.focus();
       }
     };
-    document.addEventListener("pointerdown", closeOnOutsideClick);
+    document.addEventListener("pointerdown", closeOnLeaving);
+    document.addEventListener("focusin", closeOnLeaving);
     document.addEventListener("click", closeOnLinkClick);
     document.addEventListener("keydown", closeOnEscape);
     return () => {
-      document.removeEventListener("pointerdown", closeOnOutsideClick);
+      document.removeEventListener("pointerdown", closeOnLeaving);
+      document.removeEventListener("focusin", closeOnLeaving);
       document.removeEventListener("click", closeOnLinkClick);
       document.removeEventListener("keydown", closeOnEscape);
     };

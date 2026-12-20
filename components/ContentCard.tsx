@@ -20,6 +20,7 @@ const ContentCard = ({
   to,
   meta,
   isImageCropped = true,
+  heading: Heading = "h3",
   children,
 }: {
   title: ReactNode;
@@ -28,6 +29,8 @@ const ContentCard = ({
   meta?: ReactNode;
   /** Whether the image is cropped to the same shape as other cards'. */
   isImageCropped?: boolean;
+  /** The level that follows the heading above the cards. */
+  heading?: "h2" | "h3";
   children?: ReactNode;
 }) => (
   <article className="relative flex flex-col overflow-hidden rounded-lg bg-muted">
@@ -50,7 +53,7 @@ const ContentCard = ({
       />
     ) : null}
     <div className="flex flex-col gap-2 p-5">
-      <h3 className="type-subheading">
+      <Heading className="type-subheading">
         {to ? (
           // Stretches the link over the whole card
           <SmartLink className="after:absolute after:inset-0" to={to}>
@@ -59,7 +62,7 @@ const ContentCard = ({
         ) : (
           title
         )}
-      </h3>
+      </Heading>
       {meta ? <p className="text-muted-foreground text-sm">{meta}</p> : null}
       {children}
     </div>

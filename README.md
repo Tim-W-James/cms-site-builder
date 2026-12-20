@@ -121,6 +121,8 @@ that non-technical clients manage themselves in Sanity Studio:
 - A Studio simplified for clients: click-to-edit previews, plain-English help
   text, a built-in Help guide, and an "Advanced" switch that reveals developer
   tools and extra options
+- Accessible by default: keyboard and screen reader support, including moving
+  focus between pages, and a readability check for custom colours in the Studio
 - SEO built in: sitemap, robots.txt that blocks preview deployments, canonical
   URLs, Open Graph images, structured data, automatic redirects when a page's
   address changes, and a search result preview while editing

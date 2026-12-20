@@ -62,6 +62,7 @@ const NavGroup = ({
     <li>
       <details className="group relative" name="nav-group" ref={detailsRef}>
         <summary
+          aria-current={isActive ? "true" : undefined}
           className={`${linkClassName(isActive)} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}
         >
           {group.icon ? (

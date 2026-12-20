@@ -112,7 +112,7 @@ const Navigation = ({
           onClick={() => setMenuOpenedAt(isMenuOpen ? null : pathname)}
           type="button"
         >
-          <span className="sr-only">Toggle navigation</span>
+          <span className="sr-only">Menu</span>
           <svg
             aria-hidden="true"
             className="size-5"

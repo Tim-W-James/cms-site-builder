@@ -556,6 +556,17 @@ configuration in the CMS.
 - [x] **9.26 Artwork details** on gallery images: title, medium, size and
   availability.
   - Not yet checked visually (9.13–9.26): no dev server has been run.
+- [x] **9.27 Accessibility audit** of the template components.
+  - [RouteFocus](components/navigation/RouteFocus.tsx) moves focus to `<main>`,
+    or the linked section, after navigating. Next.js announces the page title
+    but leaves focus alone. Sections with a link name can take focus.
+  - Item headings follow the heading above them
+    ([itemHeading.ts](sections/itemHeading.ts)), so no level is skipped.
+  - [contrastChecks.ts](lib/theme/contrastChecks.ts) (unit tested) also checks
+    colours derived from the theme, shown as "Readability" in Branding. Forest
+    and Sunset use slightly darker brand colours in light mode to pass.
+  - Buttons on "Text over image" banners are white, as the "outline" style in
+    the brand colour could vanish against the photo.
 
 ## Follow-ups
 
@@ -567,6 +578,11 @@ Not yet done or not yet verified. Pick these up next.
   portfolio pages). Then check the Studio: Advanced switch, Help tool, theme
   swatches, colour picker, path auto-fill and lock, search preview, redirect
   on publish, delete warning, insert-menu previews, and the Studio icon.
+- [ ] **Screen reader check.** Try NVDA with Firefox and VoiceOver with Safari:
+  following menu links, links to a section, the gallery viewer, playing a video
+  and closing the announcement. Safari may not announce lists styled without
+  bullets as lists; `role="list"` restores that, but Biome's
+  `noRedundantRoles` would need loosening.
 - [ ] **Seed content.** The dataset has no content in the new schema (old
   `index`, `pages` and `navigation` documents aren't read). Consider a seed
   script or a `sanity dataset import` file of example content for demos and

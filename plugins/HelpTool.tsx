@@ -198,6 +198,12 @@ const HelpTool = () => (
             <strong>Reset theme to defaults</strong> to start again.
           </Paragraph>
           <Paragraph>
+            <strong>Readability</strong>, above the themes, shows whether your
+            colours are easy to read everywhere they're used. If something is
+            hard to read, make the text darker or its background lighter, or the
+            other way around in dark mode.
+          </Paragraph>
+          <Paragraph>
             You can also let visitors switch between light and dark colours with
             a button in the menu.
           </Paragraph>

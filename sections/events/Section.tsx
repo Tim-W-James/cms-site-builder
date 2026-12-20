@@ -3,6 +3,7 @@ import ButtonGroup from "@/components/ButtonGroup";
 import EventList from "@/components/EventList";
 import { formatDateRange } from "@/lib/date";
 import { fetchToday } from "@/lib/today";
+import { itemHeading } from "@/sections/itemHeading";
 import SectionHeading from "@/sections/SectionHeading";
 import SectionShell from "@/sections/SectionShell";
 import type { SectionProps } from "@/sections/types";
@@ -18,13 +19,15 @@ const EventsSection = async ({ section }: SectionProps<"eventsSection">) => {
             key: event._key,
             startsOn,
             endsOn,
+            when: (
+              <>
+                {formatDateRange(startsOn, endsOn)}
+                {event.time ? <> · {event.time}</> : null}
+              </>
+            ),
+            title: event.title,
             details: (
               <>
-                <p className="text-muted-foreground text-sm">
-                  {formatDateRange(startsOn, endsOn)}
-                  {event.time ? <> · {event.time}</> : null}
-                </p>
-                <h3 className="type-subheading mt-1">{event.title}</h3>
                 {event.venue ? <p>{event.venue}</p> : null}
                 {event.description ? (
                   <p className="mt-2 whitespace-pre-line text-muted-foreground">
@@ -43,6 +46,7 @@ const EventsSection = async ({ section }: SectionProps<"eventsSection">) => {
       <SectionHeading heading={section.heading} intro={section.intro} />
       <EventList
         events={events}
+        heading={itemHeading(section.heading)}
         isPastHidden={section.isPastHidden ?? false}
         renderedOn={today}
       />

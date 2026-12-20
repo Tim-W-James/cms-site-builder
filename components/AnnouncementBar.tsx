@@ -10,6 +10,7 @@ import {
   dismissedAnnouncementKey,
   isWithinSchedule,
 } from "@/lib/announcement";
+import { focusMainContent } from "@/lib/mainContent";
 
 const scheduleCheckInterval = 60_000;
 
@@ -93,6 +94,8 @@ const AnnouncementBar = ({
                   storeDismissedId(dismissalId);
                 }
                 setClosedId(dismissalId);
+                // The focused button is about to be removed
+                focusMainContent();
               }}
               type="button"
             >

@@ -61,7 +61,14 @@ const SectionView = <T extends SectionType>({
   const content = <Component isFirst={isFirst} section={section} />;
   // Client sections may not have a link name
   const anchor = "anchor" in section ? stegaClean(section.anchor) : null;
-  return anchor ? <div id={anchor}>{content}</div> : content;
+  return anchor ? (
+    // Focusable by script, so links to it move keyboard users here too
+    <div className="outline-none" id={anchor} tabIndex={-1}>
+      {content}
+    </div>
+  ) : (
+    content
+  );
 };
 
 /** Renders a page's sections in order. */

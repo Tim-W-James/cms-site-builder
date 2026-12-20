@@ -9,7 +9,7 @@ import SmartLink from "@/components/SmartLink";
 import { isCurrentLink, type NavEntry, toTabs } from "@/lib/navigation";
 
 const tabClassName = (isActive: boolean) =>
-  `flex h-16 flex-col items-center justify-center gap-1 px-1 text-xs ${isActive ? "type-menu-current text-primary" : "text-muted-foreground"}`;
+  `flex h-16 flex-col items-center justify-center gap-1 px-1 text-xs -outline-offset-2 ${isActive ? "type-menu-current text-primary" : "text-muted-foreground"}`;
 
 const MoreTab = ({
   entries,

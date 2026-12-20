@@ -13,8 +13,10 @@ import Footer from "@/components/Footer";
 import InlineScript from "@/components/InlineScript";
 import Header from "@/components/navigation/Header";
 import type { MenuLayout } from "@/components/navigation/Nav";
+import RouteFocus from "@/components/navigation/RouteFocus";
 import TopLinks from "@/components/navigation/TopLinks";
 import { getServerEnv } from "@/lib/env/server";
+import { mainContentId } from "@/lib/mainContent";
 import { toTopLinks } from "@/lib/navigation";
 import { squareImageUrl } from "@/lib/sanity/image";
 import { liveWaitFor, SanityLive } from "@/lib/sanity/live";
@@ -72,6 +74,18 @@ const frameClassNames: Partial<Record<MenuLayout, string>> = {
   hero: `${columnClassName} over-hero:grid over-hero:grid-cols-[minmax(0,1fr)] over-hero:*:col-start-1 over-hero:*:row-start-1`,
 };
 
+/** Keeps content scrolled to by keyboard or anchor clear of a sticky menu, footer or tab bar. */
+const scrollPaddingClassName = ({
+  isMenuSticky,
+  isFooterSticky,
+  hasTabBar,
+}: Record<"isMenuSticky" | "isFooterSticky" | "hasTabBar", boolean | null>) =>
+  [
+    isMenuSticky ? "scroll-pt-32" : "",
+    isFooterSticky ? "scroll-pb-32" : "",
+    hasTabBar && !isFooterSticky ? "max-lg:scroll-pb-20" : "",
+  ].join(" ");
+
 const SiteLayout = async ({ children }: { children: ReactNode }) => {
   const { isEnabled: isDraftMode } = await draftMode();
   const perspective = isDraftMode ? "drafts" : "published";
@@ -92,8 +106,7 @@ const SiteLayout = async ({ children }: { children: ReactNode }) => {
 
   return (
     <html
-      // Keeps content scrolled to by keyboard or anchor clear of a sticky menu or footer
-      className={`${fontVariablesClassName} ${isMenuSticky ? "scroll-pt-32" : ""} ${isFooterSticky ? "scroll-pb-32" : ""}`}
+      className={`${fontVariablesClassName} ${scrollPaddingClassName({ isMenuSticky, isFooterSticky, hasTabBar })}`}
       data-color-mode={theme.colorMode}
       lang={settings.language ?? "en"}
       // The inline script may change the colour mode before React loads
@@ -111,6 +124,13 @@ const SiteLayout = async ({ children }: { children: ReactNode }) => {
         // Leaves room for the fixed tab bar
         className={`flex min-h-screen flex-col ${hasTabBar ? "max-lg:pb-16" : ""}`}
       >
+        <a
+          className="surface-default sr-only z-50 rounded-md font-semibold shadow-lg focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:px-4 focus:py-2"
+          href={`#${mainContentId}`}
+        >
+          Skip to content
+        </a>
+        <RouteFocus />
         {isDraftMode ? <AlertBanner /> : null}
         <Announcement announcement={announcement} isDraftMode={isDraftMode} />
         <TopLinks links={toTopLinks(navigation, settings)} />
@@ -126,7 +146,14 @@ const SiteLayout = async ({ children }: { children: ReactNode }) => {
           ) : null}
           {/* One column, as a sticky footer can't leave a grid cell of its own */}
           <div className={columnClassName}>
-            <main className="grow">{children}</main>
+            {/* Focusable by script and the skip link, but not by tabbing */}
+            <main
+              className="grow outline-none"
+              id={mainContentId}
+              tabIndex={-1}
+            >
+              {children}
+            </main>
             {isFooterShown ? (
               <Footer
                 hasTabBar={hasTabBar}

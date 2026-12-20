@@ -2,6 +2,7 @@ import { stegaClean } from "next-sanity";
 import SmartLink from "@/components/SmartLink";
 import { toContactLinks } from "@/lib/contactLinks";
 import { formatOpeningHours } from "@/lib/openingHours";
+import { itemHeading } from "@/sections/itemHeading";
 import SectionHeading from "@/sections/SectionHeading";
 import SectionShell from "@/sections/SectionShell";
 import type { SectionProps } from "@/sections/types";
@@ -11,6 +12,7 @@ const ContactSection = ({ section }: SectionProps<"contactSection">) => {
   const openingHours = formatOpeningHours(
     stegaClean(section.contact?.openingHours),
   );
+  const ItemHeading = itemHeading(section.heading);
   return (
     <SectionShell className="text-center" style={section.style}>
       <SectionHeading heading={section.heading} intro={section.intro} />
@@ -27,7 +29,7 @@ const ContactSection = ({ section }: SectionProps<"contactSection">) => {
       ) : null}
       {openingHours.length > 0 ? (
         <div className="mt-8">
-          <h3 className="type-subheading">Opening hours</h3>
+          <ItemHeading className="type-subheading">Opening hours</ItemHeading>
           <dl className="mt-3 inline-grid grid-cols-[auto_auto] gap-x-6 gap-y-1 text-left">
             {openingHours.map(({ key, days, hours }) => (
               <div className="contents" key={key}>

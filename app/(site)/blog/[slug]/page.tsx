@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Article from "@/components/Article";
+import DateText from "@/components/DateText";
 import DraftAware from "@/components/DraftAware";
 import JsonLd from "@/components/JsonLd";
 import Prose from "@/components/portableText/Prose";
-import { formatDate } from "@/lib/date";
 import { getServerEnv } from "@/lib/env/server";
 import { blogPostingJsonLd, breadcrumbJsonLd } from "@/lib/jsonLd";
 import { buildPageMetadata } from "@/lib/metadata";
@@ -50,7 +50,7 @@ const PostContent = async ({
   return (
     <Article
       image={post.coverImage}
-      meta={formatDate(post.publishedAt)}
+      meta={post.publishedAt ? <DateText isoDate={post.publishedAt} /> : null}
       tags={toTags(post).map(({ name, slug }) => ({
         key: name,
         label: name,

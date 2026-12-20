@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ContentCard from "@/components/ContentCard";
+import DateText from "@/components/DateText";
 import IndexPage from "@/components/IndexPage";
 import TagFilter from "@/components/TagFilter";
 import { countPages, postsOnPage } from "@/lib/blog";
-import { formatDate } from "@/lib/date";
 import {
   blogIndexHref,
   blogPageHref,
@@ -102,9 +102,12 @@ const BlogIndex = async ({
         const href = documentHref(post._type, post.path);
         return (
           <ContentCard
+            heading="h2"
             image={post.coverImage}
             key={post._id}
-            meta={formatDate(post.publishedAt)}
+            meta={
+              post.publishedAt ? <DateText isoDate={post.publishedAt} /> : null
+            }
             title={post.title}
             to={href ? { kind: "internal", href } : null}
           >

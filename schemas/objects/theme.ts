@@ -2,6 +2,7 @@ import { ColorWheelIcon } from "@sanity/icons/ColorWheel";
 import { defineField, defineType } from "sanity";
 import { colourOptions } from "@/lib/theme/colourOptions";
 import { isHexColour } from "@/lib/theme/contrast";
+import { themeContrastWarnings } from "@/lib/theme/contrastChecks";
 import { fontOptions } from "@/lib/theme/fontOptions";
 import { themePresets } from "@/lib/theme/presets";
 import {
@@ -11,7 +12,6 @@ import {
   resolveTheme,
 } from "@/lib/theme/resolveTheme";
 import { textRoles } from "@/lib/theme/textStyles";
-import { themeContrastWarnings } from "@/lib/theme/themeToCss";
 import ColorInput from "@/schemas/fields/ColorInput";
 import ThemeInput from "@/schemas/fields/ThemeInput";
 import ThemePresetInput from "@/schemas/fields/ThemePresetInput";

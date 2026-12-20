@@ -2,11 +2,15 @@ import { ResetIcon } from "@sanity/icons/Reset";
 import { Box, Button, Dialog, Flex, Stack, Text } from "@sanity/ui";
 import { useId, useState } from "react";
 import { type ObjectInputProps, set } from "sanity";
-import { defaultTheme } from "@/lib/theme/resolveTheme";
+import { defaultTheme, resolveTheme } from "@/lib/theme/resolveTheme";
+import ThemeContrast from "@/schemas/fields/ThemeContrast";
 
-/** The theme's fields, with a button to put them all back to their defaults. */
+/**
+ * The theme's fields, with a check of how readable its colours are and a
+ * button to put everything back to the defaults.
+ */
 const ThemeInput = (props: ObjectInputProps) => {
-  const { onChange, readOnly, renderDefault, schemaType } = props;
+  const { onChange, readOnly, renderDefault, schemaType, value } = props;
   const dialogId = useId();
   const [isConfirming, setIsConfirming] = useState(false);
   const closeDialog = () => setIsConfirming(false);
@@ -28,6 +32,7 @@ const ThemeInput = (props: ObjectInputProps) => {
           type="button"
         />
       </Box>
+      <ThemeContrast theme={resolveTheme(value)} />
       {renderDefault(props)}
       {isConfirming ? (
         <Dialog

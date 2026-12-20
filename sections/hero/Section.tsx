@@ -17,7 +17,7 @@ const HeroSection = ({ section, isFirst }: SectionProps<"heroSection">) => {
   if (layout === "overlay" && image) {
     return (
       <section
-        className={`relative isolate overflow-hidden text-white ${section.isFullHeight ? "flex min-h-svh items-center" : ""}`}
+        className={`surface-overlay relative isolate overflow-hidden ${section.isFullHeight ? "flex min-h-svh items-center" : ""}`}
         // Lets the menu sit over the image; see `over-hero` in globals.css
         data-page-hero={isFirst || undefined}
       >
@@ -32,13 +32,9 @@ const HeroSection = ({ section, isFirst }: SectionProps<"heroSection">) => {
           className="absolute inset-0 -z-10 bg-black/55"
         />
         <div className="site-container py-24 text-center sm:py-32">
-          <Heading className={`${headingClassName} text-white`}>
-            {heading}
-          </Heading>
+          <Heading className={headingClassName}>{heading}</Heading>
           {subheading ? (
-            <p className="mx-auto mt-4 max-w-2xl text-lg text-white/85">
-              {subheading}
-            </p>
+            <p className="mx-auto mt-4 max-w-2xl text-lg">{subheading}</p>
           ) : null}
           <ButtonGroup buttons={buttons} className="mt-8 justify-center" />
         </div>

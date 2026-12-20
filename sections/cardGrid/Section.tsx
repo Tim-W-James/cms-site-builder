@@ -1,10 +1,11 @@
 import { stegaClean } from "next-sanity";
 import ContentCard from "@/components/ContentCard";
+import DateText from "@/components/DateText";
 import Prose from "@/components/portableText/Prose";
-import { formatDate } from "@/lib/date";
 import { type LinkTarget, resolveLink } from "@/lib/link";
 import { documentHref } from "@/lib/routes";
 import { gridColumnsClassName } from "@/sections/gridColumns";
+import { itemHeading } from "@/sections/itemHeading";
 import SectionHeading from "@/sections/SectionHeading";
 import SectionShell from "@/sections/SectionShell";
 import type { SectionProps } from "@/sections/types";
@@ -18,6 +19,13 @@ const itemTarget = ({ _type, path }: Item): LinkTarget | null => {
   return href ? { kind: "internal", href } : null;
 };
 
+const itemMeta = (item: Item) => {
+  if (item._type !== "post") {
+    return item.when;
+  }
+  return item.publishedAt ? <DateText isoDate={item.publishedAt} /> : null;
+};
+
 /** Cards written by the editor, or blog posts or projects. */
 const CardGridSection = ({ section }: SectionProps<"cardGridSection">) => {
   // Only set when showing posts or projects, even if there are none yet
@@ -25,6 +33,7 @@ const CardGridSection = ({ section }: SectionProps<"cardGridSection">) => {
     stegaClean(section.source) === "chosen"
       ? section.items
       : section.items?.slice(0, section.count ?? 3);
+  const cardHeading = itemHeading(section.heading);
   return (
     <SectionShell style={section.style}>
       <SectionHeading heading={section.heading} intro={section.intro} />
@@ -35,13 +44,10 @@ const CardGridSection = ({ section }: SectionProps<"cardGridSection">) => {
         {items
           ? items.map((item) => (
               <ContentCard
+                heading={cardHeading}
                 image={item.coverImage}
                 key={item._id}
-                meta={
-                  item._type === "post"
-                    ? formatDate(item.publishedAt)
-                    : item.when
-                }
+                meta={itemMeta(item)}
                 title={item.title}
                 to={itemTarget(item)}
               >
@@ -50,6 +56,7 @@ const CardGridSection = ({ section }: SectionProps<"cardGridSection">) => {
             ))
           : section.cards?.map((card) => (
               <ContentCard
+                heading={cardHeading}
                 image={card.image}
                 key={card._key}
                 title={card.title}

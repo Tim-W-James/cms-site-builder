@@ -1,16 +1,19 @@
-import {
-  contrastRatio,
-  minimumTextContrast,
-  readableForeground,
-} from "@/lib/theme/contrast";
+import { readableForeground } from "@/lib/theme/contrast";
 import { fontFamily } from "@/lib/theme/fontOptions";
 import type { Palette } from "@/lib/theme/presets";
-import {
-  isModeUsed,
-  mainPalette,
-  type ResolvedTheme,
-} from "@/lib/theme/resolveTheme";
+import { mainPalette, type ResolvedTheme } from "@/lib/theme/resolveTheme";
 import { type TextStyle, textRoles } from "@/lib/theme/textStyles";
+
+/**
+ * How much of the text colour goes into each shade derived from a palette.
+ * `primaryCard` is repeated in the `surface-primary` utility in `globals.css`.
+ */
+export const shadePercents = {
+  muted: 6,
+  mutedForeground: 72,
+  border: 14,
+  primaryCard: 8,
+} as const;
 
 const mix = (colour: string, percent: number, base: string) =>
   `color-mix(in oklab, ${colour} ${percent}%, ${base})`;
@@ -32,12 +35,19 @@ const paletteDeclarations = (palette: Palette) => {
     ["--brand-heading", palette.heading ?? "initial"],
     ["--brand-primary", primary],
     ["--brand-primary-foreground", primaryForeground(palette)],
-    ["--brand-muted", palette.muted ?? mix(foreground, 6, background)],
+    [
+      "--brand-muted",
+      palette.muted ?? mix(foreground, shadePercents.muted, background),
+    ],
     [
       "--brand-muted-foreground",
-      palette.mutedForeground ?? mix(foreground, 72, background),
+      palette.mutedForeground ??
+        mix(foreground, shadePercents.mutedForeground, background),
     ],
-    ["--brand-border", palette.border ?? mix(foreground, 14, background)],
+    [
+      "--brand-border",
+      palette.border ?? mix(foreground, shadePercents.border, background),
+    ],
   ]);
 };
 
@@ -128,52 +138,3 @@ export const themeColors = (theme: ResolvedTheme) => {
       ]
     : [{ color: mainPalette(theme).background }];
 };
-
-const ratio = (value: number) => `${value.toFixed(1)}:1`;
-
-/**
- * Text and background colours shown together. Derived colours are left out,
- * as they follow the colours they're derived from.
- */
-const colourPairs = (palette: Palette) => {
-  const texts = [
-    { subject: "text is", colour: palette.foreground },
-    { subject: "headings are", colour: palette.heading },
-    { subject: "secondary text is", colour: palette.mutedForeground },
-    { subject: "links in the brand colour are", colour: palette.primary },
-  ];
-  const backgrounds = [
-    { surface: "the background", background: palette.background },
-    { surface: "the soft background", background: palette.muted },
-  ];
-  return [
-    ...backgrounds.flatMap((background) =>
-      texts.map((text) => ({ ...text, ...background })),
-    ),
-    {
-      subject: "text is",
-      colour: palette.primaryForeground,
-      surface: "the brand colour",
-      background: palette.primary,
-    },
-  ];
-};
-
-const paletteWarnings = (mode: string, palette: Palette) =>
-  colourPairs(palette).flatMap(({ subject, colour, surface, background }) => {
-    if (!(colour && background)) {
-      return [];
-    }
-    const contrast = contrastRatio(colour, background);
-    return contrast < minimumTextContrast
-      ? [
-          `In ${mode} mode, ${subject} hard to read on ${surface} (contrast ${ratio(contrast)}; aim for at least 4.5:1).`,
-        ]
-      : [];
-  });
-
-/** Plain-English warnings for colour combinations below WCAG AA. */
-export const themeContrastWarnings = (theme: ResolvedTheme) => [
-  ...(isModeUsed(theme, "light") ? paletteWarnings("light", theme.light) : []),
-  ...(isModeUsed(theme, "dark") ? paletteWarnings("dark", theme.dark) : []),
-];

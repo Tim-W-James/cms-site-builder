@@ -83,6 +83,12 @@
     @apply bg-background font-sans text-base text-foreground antialiased;
   }
 
+  /* Follows the surface, so it's as visible as the text is on any background */
+  :focus-visible {
+    outline: 2px solid var(--theme-foreground);
+    outline-offset: 2px;
+  }
+
   h1,
   h2,
   h3,
@@ -238,14 +244,10 @@
   --theme-heading: initial;
   --theme-muted: color-mix(
     in oklab,
-    var(--brand-primary-foreground) 12%,
+    var(--brand-primary-foreground) 8%,
     var(--brand-primary)
   );
-  --theme-muted-foreground: color-mix(
-    in oklab,
-    var(--brand-primary-foreground) 90%,
-    var(--brand-primary)
-  );
+  --theme-muted-foreground: var(--brand-primary-foreground);
   --theme-border: color-mix(
     in oklab,
     var(--brand-primary-foreground) 30%,

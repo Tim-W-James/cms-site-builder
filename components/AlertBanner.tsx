@@ -3,7 +3,10 @@ const AlertBanner = () => (
     <div className="site-container">
       This page is a preview.{" "}
       {/* A plain anchor: the route handler sets cookies, so it must not be prefetched */}
-      <a className="underline" href="/api/draft-mode/disable">
+      <a
+        className="underline outline-background"
+        href="/api/draft-mode/disable"
+      >
         Exit preview mode
       </a>
     </div>

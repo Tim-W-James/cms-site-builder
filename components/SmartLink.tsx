@@ -34,6 +34,9 @@ const SmartLink = ({
       target={to.openInNewTab ? "_blank" : undefined}
     >
       {children}
+      {to.openInNewTab ? (
+        <span className="sr-only"> (opens in a new tab)</span>
+      ) : null}
     </a>
   );
 export default SmartLink;

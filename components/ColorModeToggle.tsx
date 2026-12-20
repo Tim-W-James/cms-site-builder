@@ -31,7 +31,8 @@ const ColorModeToggle = ({ className }: { className: string }) => (
     onClick={switchColorMode}
     type="button"
   >
-    <span className="sr-only">Switch between light and dark mode</span>
+    <span className="sr-only dark:hidden">Switch to dark mode</span>
+    <span className="sr-only hidden dark:block">Switch to light mode</span>
     <MoonIcon aria-hidden="true" className="size-6 dark:hidden" />
     <SunIcon aria-hidden="true" className="hidden size-6 dark:block" />
   </button>

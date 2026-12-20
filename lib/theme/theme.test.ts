@@ -2,15 +2,17 @@ import { describe, expect, it } from "vitest";
 import {
   contrastRatio,
   minimumTextContrast,
+  mixColours,
   readableForeground,
 } from "@/lib/theme/contrast";
+import {
+  formatContrast,
+  themeContrastChecks,
+  themeContrastWarnings,
+} from "@/lib/theme/contrastChecks";
 import { themePresets } from "@/lib/theme/presets";
 import { defaultTheme, resolveTheme } from "@/lib/theme/resolveTheme";
-import {
-  themeColors,
-  themeContrastWarnings,
-  themeToCss,
-} from "@/lib/theme/themeToCss";
+import { themeColors, themeToCss } from "@/lib/theme/themeToCss";
 
 describe("contrastRatio", () => {
   it.each([
@@ -29,28 +31,43 @@ describe("contrastRatio", () => {
 describe("readableForeground", () => {
   it.each([
     ["#1d4ed8", "#ffffff"],
-    ["#fbbf24", "#111111"],
-    ["#ffffff", "#111111"],
+    ["#fbbf24", "#000000"],
+    ["#ffffff", "#000000"],
   ])("on %s is %s", (background, expected) => {
     expect(readableForeground(background)).toBe(expected);
+  });
+
+  it("meets WCAG AA on the mid-grey that suits neither", () => {
+    expect(
+      contrastRatio("#757575", readableForeground("#757575")),
+    ).toBeGreaterThanOrEqual(minimumTextContrast);
+  });
+});
+
+describe("mixColours", () => {
+  it.each([
+    ["#1d4ed8", 100, "#ffffff", "#1d4ed8"],
+    ["#1d4ed8", 0, "#ffffff", "#ffffff"],
+    // Half of OKLab's lightness, as in the CSS Color specification
+    ["#ffffff", 50, "#000000", "#636363"],
+  ])("mixes %s at %d%% into %s as %s", (colour, percent, base, expected) => {
+    expect(mixColours(colour, percent, base)).toBe(expected);
   });
 });
 
 describe("theme presets", () => {
   it.each(
-    themePresets.flatMap((preset) =>
-      (["light", "dark"] as const).map((mode) => ({
-        name: `${preset.title} (${mode})`,
-        palette: preset[mode],
-      })),
-    ),
-  )("$name meets WCAG AA for text and links", ({ palette }) => {
-    expect(
-      contrastRatio(palette.foreground, palette.background),
-    ).toBeGreaterThanOrEqual(minimumTextContrast);
-    expect(
-      contrastRatio(palette.primary, palette.background),
-    ).toBeGreaterThanOrEqual(minimumTextContrast);
+    themePresets.map(({ value }) => value),
+  )("%s is readable in every combination and mode", (preset) => {
+    const unreadable = themeContrastChecks(
+      resolveTheme({ preset, colorMode: "system" }),
+    ).flatMap(({ mode, checks }) =>
+      checks
+        .filter(({ isReadable }) => !isReadable)
+        .map(({ title, surface }) => `${mode}: ${title} on ${surface}`),
+    );
+
+    expect(unreadable).toStrictEqual([]);
   });
 });
 
@@ -287,7 +304,7 @@ describe("themeContrastWarnings", () => {
 
     expect(themeContrastWarnings(theme)).toStrictEqual([
       "In light mode, text is hard to read on the background (contrast 1.9:1; aim for at least 4.5:1).",
-      "In light mode, links in the brand colour are hard to read on the background (contrast 1.1:1; aim for at least 4.5:1).",
+      "In light mode, links in the brand colour are hard to read on the background (contrast 1.0:1; aim for at least 4.5:1).",
     ]);
   });
 
@@ -335,5 +352,25 @@ describe("themeContrastWarnings", () => {
       expect.stringContaining("In light mode, text is hard to read"),
       expect.stringContaining("In dark mode, text is hard to read"),
     ]);
+  });
+
+  it("warns when a derived shade fails although the main colour passes", () => {
+    const theme = resolveTheme({ textColor: "#6b6b6b" });
+
+    expect(themeContrastWarnings(theme)).toStrictEqual([
+      expect.stringContaining(
+        "secondary text is hard to read on the background",
+      ),
+    ]);
+  });
+});
+
+describe("formatContrast", () => {
+  it.each([
+    [4.47, "4.4:1"],
+    [4.5, "4.5:1"],
+    [21, "21.0:1"],
+  ])("formats %d as %s", (contrast, expected) => {
+    expect(formatContrast(contrast)).toBe(expected);
   });
 });

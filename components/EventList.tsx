@@ -8,6 +8,8 @@ type EventItem = {
   key: string;
   startsOn: string;
   endsOn?: string | null;
+  when: ReactNode;
+  title: ReactNode;
   details: ReactNode;
   /** Only shown until the event has finished, e.g. a button to buy tickets. */
   actions: ReactNode;
@@ -23,16 +25,33 @@ const subscribe = (onChange: () => void) => {
 
 const listClassName = "divide-y border-y";
 
+const EventSummary = ({
+  event: { when, title, details },
+  heading: Heading,
+}: {
+  event: EventItem;
+  heading: "h2" | "h3" | "h4";
+}) => (
+  <>
+    <p className="text-muted-foreground text-sm">{when}</p>
+    <Heading className="type-subheading mt-1">{title}</Heading>
+    {details}
+  </>
+);
+
 /** Upcoming events, then past ones, by the visitor's own date. */
 const EventList = ({
   events,
   renderedOn,
   isPastHidden,
+  heading: Heading,
 }: {
   events: EventItem[];
   /** The date used until the browser takes over. */
   renderedOn: string;
   isPastHidden: boolean;
+  /** The level that follows the heading above the list. */
+  heading: "h2" | "h3";
 }) => {
   const today = useSyncExternalStore(
     subscribe,
@@ -44,10 +63,10 @@ const EventList = ({
     <>
       {upcoming.length > 0 ? (
         <ul className={listClassName}>
-          {upcoming.map(({ key, details, actions }) => (
-            <li className="py-6" key={key}>
-              {details}
-              {actions}
+          {upcoming.map((event) => (
+            <li className="py-6" key={event.key}>
+              <EventSummary event={event} heading={Heading} />
+              {event.actions}
             </li>
           ))}
         </ul>
@@ -56,11 +75,14 @@ const EventList = ({
       )}
       {past.length > 0 && !isPastHidden ? (
         <>
-          <h3 className="type-subheading mt-10 mb-4">Past events</h3>
+          <Heading className="type-subheading mt-10 mb-4">Past events</Heading>
           <ul className={listClassName}>
-            {past.map(({ key, details }) => (
-              <li className="py-6" key={key}>
-                {details}
+            {past.map((event) => (
+              <li className="py-6" key={event.key}>
+                <EventSummary
+                  event={event}
+                  heading={Heading === "h2" ? "h3" : "h4"}
+                />
               </li>
             ))}
           </ul>
