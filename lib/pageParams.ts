@@ -1,6 +1,9 @@
+import { countPages, listTags } from "@/lib/blog";
+import { publishedFetchOptions } from "@/lib/sanity/live";
 import {
   fetchPagePaths,
   fetchPostPaths,
+  fetchPosts,
   fetchProjectPaths,
 } from "@/lib/sanity/queries";
 import { siteConfig } from "@/site.config";
@@ -21,6 +24,24 @@ export const fetchPostParams = async () =>
   withPlaceholder(
     siteConfig.modules.blog.enabled ? await fetchPostPaths() : [],
   ).map((slug) => ({ slug }));
+
+const fetchPublishedPosts = async () =>
+  siteConfig.modules.blog.enabled ? fetchPosts(publishedFetchOptions) : [];
+
+/** Static params for `/blog/page/[page]`, from the second page. */
+export const fetchBlogPageParams = async () => {
+  const pageCount = countPages(await fetchPublishedPosts());
+  const laterPages = Array.from({ length: pageCount - 1 }, (_, index) =>
+    String(index + 2),
+  );
+  return withPlaceholder(laterPages).map((page) => ({ page }));
+};
+
+/** Static params for `/blog/tags/[tag]` routes. */
+export const fetchBlogTagParams = async () =>
+  withPlaceholder(
+    listTags(await fetchPublishedPosts()).map(({ slug }) => slug),
+  ).map((tag) => ({ tag }));
 
 /** Static params for `/projects/[slug]` routes. */
 export const fetchProjectParams = async () =>

@@ -53,7 +53,7 @@ export default defineType({
       name: "tags",
       title: "Tags",
       description:
-        "Optional topics, e.g. Weddings. Press Enter after each one.",
+        "Optional topics, e.g. Weddings. Press Enter after each one. Visitors can click one to see every post with it, so reuse the same tags.",
       type: "array",
       group: "content",
       of: [defineArrayMember({ type: "string" })],

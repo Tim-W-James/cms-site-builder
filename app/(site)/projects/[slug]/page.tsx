@@ -55,7 +55,7 @@ const ProjectContent = async ({
     <Article
       image={project.coverImage}
       meta={details || undefined}
-      tags={project.tags}
+      tags={project.tags?.map((tag) => ({ key: tag, label: tag }))}
       title={project.title}
     >
       <Prose value={project.content} />

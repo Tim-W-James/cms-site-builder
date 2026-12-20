@@ -49,3 +49,22 @@ export const buildPageMetadata = ({
     twitter: { card: "summary_large_image", title, description },
   };
 };
+
+/** Metadata for a page that lists posts or projects rather than one document. */
+export const buildIndexMetadata = ({
+  settings,
+  title,
+  description,
+  path,
+}: {
+  settings: Settings;
+  title: string;
+  description: string;
+  path: string;
+}): Metadata =>
+  buildPageMetadata({
+    settings,
+    pageTitle: title,
+    seo: { title: null, description, image: null, noIndex: null },
+    path,
+  });

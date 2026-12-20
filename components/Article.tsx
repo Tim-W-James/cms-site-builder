@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import SanityImage from "@/components/SanityImage";
+import TagList, { type TagLink } from "@/components/TagList";
 
 type ArticleImage = Parameters<typeof SanityImage>[0]["image"] & {
   asset?: unknown;
@@ -15,7 +16,7 @@ const Article = ({
 }: {
   title: ReactNode;
   meta?: ReactNode;
-  tags?: string[] | null;
+  tags?: TagLink[];
   image?: ArticleImage | null;
   children: ReactNode;
 }) => (
@@ -24,13 +25,9 @@ const Article = ({
       <h1 className="type-title text-balance">{title}</h1>
       {meta ? <p className="mt-3 text-muted-foreground">{meta}</p> : null}
       {tags && tags.length > 0 ? (
-        <ul className="mt-4 flex flex-wrap gap-2">
-          {tags.map((tag) => (
-            <li className="rounded-full bg-muted px-3 py-1 text-sm" key={tag}>
-              {tag}
-            </li>
-          ))}
-        </ul>
+        <div className="mt-4">
+          <TagList tags={tags} />
+        </div>
       ) : null}
     </header>
     {image?.asset ? (

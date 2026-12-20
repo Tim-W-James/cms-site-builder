@@ -4,11 +4,13 @@ import Article from "@/components/Article";
 import DraftAware from "@/components/DraftAware";
 import JsonLd from "@/components/JsonLd";
 import Prose from "@/components/portableText/Prose";
+import { toTags } from "@/lib/blog";
 import { formatDate } from "@/lib/date";
 import { getServerEnv } from "@/lib/env/server";
 import { blogPostingJsonLd, breadcrumbJsonLd } from "@/lib/jsonLd";
 import { buildPageMetadata } from "@/lib/metadata";
 import { fetchPostParams } from "@/lib/pageParams";
+import { blogTagHref } from "@/lib/routes";
 import { shareImageUrl } from "@/lib/sanity/image";
 import type { FetchOptions } from "@/lib/sanity/live";
 import { fetchPost, fetchPostMeta, fetchSettings } from "@/lib/sanity/queries";
@@ -49,7 +51,11 @@ const PostContent = async ({
     <Article
       image={post.coverImage}
       meta={formatDate(post.publishedAt)}
-      tags={post.tags}
+      tags={toTags(post).map(({ name, slug }) => ({
+        key: name,
+        label: name,
+        href: slug ? blogTagHref(slug) : undefined,
+      }))}
       title={post.title}
     >
       <Prose value={post.content} />

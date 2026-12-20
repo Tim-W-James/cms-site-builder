@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import ContentCard from "@/components/ContentCard";
 import DraftAware from "@/components/DraftAware";
 import IndexPage from "@/components/IndexPage";
-import { buildPageMetadata } from "@/lib/metadata";
+import { buildIndexMetadata } from "@/lib/metadata";
 import { documentHref } from "@/lib/routes";
 import type { FetchOptions } from "@/lib/sanity/live";
 import { fetchProjects, fetchSettings } from "@/lib/sanity/queries";
@@ -12,15 +12,10 @@ import { siteConfig } from "@/site.config";
 const { projects } = siteConfig.modules;
 
 export const generateMetadata = async (): Promise<Metadata> =>
-  buildPageMetadata({
+  buildIndexMetadata({
     settings: await fetchSettings(),
-    pageTitle: projects.title,
-    seo: {
-      title: null,
-      description: projects.description,
-      image: null,
-      noIndex: null,
-    },
+    title: projects.title,
+    description: projects.description,
     path: "projects",
   });
 
