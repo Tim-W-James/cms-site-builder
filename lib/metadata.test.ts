@@ -17,6 +17,7 @@ const settings: Settings = {
   ownerType: null,
   ownerName: null,
   googleSiteVerification: null,
+  isFooterHidden: null,
 };
 
 const seo = { title: null, description: null, image: null, noIndex: null };

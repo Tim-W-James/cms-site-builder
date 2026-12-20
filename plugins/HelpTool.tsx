@@ -81,6 +81,15 @@ const HelpTool = () => (
           </Stack>
         </Section>
 
+        <Section title="Announcements">
+          <Paragraph>
+            Use <strong>Announcement</strong> for a strip across the top of
+            every page, such as a sale, an event or holiday opening hours. Set
+            when it should start and stop, and it will appear and disappear by
+            itself.
+          </Paragraph>
+        </Section>
+
         <Section title="Search engines and sharing">
           <Paragraph>{searchUpdateNote}</Paragraph>
           <Paragraph>

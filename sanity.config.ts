@@ -12,6 +12,7 @@ import { unsplashImageAsset } from "sanity-plugin-asset-source-unsplash";
 import { publicEnv } from "@/lib/env/public";
 import AdvancedModeNavbar from "@/plugins/AdvancedModeNavbar";
 import { isAdvancedMode } from "@/plugins/advancedMode";
+import ContentToolLayout from "@/plugins/ContentToolLayout";
 import HelpTool from "@/plugins/HelpTool";
 import {
   withDeleteWarning,
@@ -75,7 +76,12 @@ export default defineConfig({
   scheduledPublishing: { enabled: isAdvanced },
   mediaLibrary: { enabled: isAdvanced },
   announcements: { enabled: false },
-  studio: { components: { navbar: AdvancedModeNavbar } },
+  studio: {
+    components: {
+      navbar: AdvancedModeNavbar,
+      activeToolLayout: ContentToolLayout,
+    },
+  },
   tools: (prev) => [
     ...prev,
     { name: "help", title: "Help", icon: HelpCircleIcon, component: HelpTool },

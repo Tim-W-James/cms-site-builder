@@ -1,4 +1,5 @@
 import { clientSchemaTypes } from "@/client/schemaTypes";
+import announcement from "@/schemas/documents/announcement";
 import home from "@/schemas/documents/home";
 import navigation from "@/schemas/documents/navigation";
 import page from "@/schemas/documents/page";
@@ -18,7 +19,12 @@ import theme from "@/schemas/objects/theme";
 import { sectionSchemaTypes } from "@/sections/schemaTypes";
 
 /** Document types with exactly one document, whose id is the type name. */
-export const singletonTypeNames = ["home", "navigation", "settings"] as const;
+export const singletonTypeNames = [
+  "home",
+  "navigation",
+  "announcement",
+  "settings",
+] as const;
 
 export const schemaTypes = [
   home,
@@ -26,6 +32,7 @@ export const schemaTypes = [
   post,
   project,
   navigation,
+  announcement,
   settings,
   redirect,
   sharedFile,

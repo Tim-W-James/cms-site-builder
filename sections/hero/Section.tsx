@@ -16,7 +16,11 @@ const HeroSection = ({ section, isFirst }: SectionProps<"heroSection">) => {
 
   if (layout === "overlay" && image) {
     return (
-      <section className="relative isolate overflow-hidden text-white">
+      <section
+        className={`relative isolate overflow-hidden text-white ${section.isFullHeight ? "flex min-h-svh items-center" : ""}`}
+        // Lets the menu sit over the image; see `over-hero` in globals.css
+        data-page-hero={isFirst || undefined}
+      >
         <SanityImage
           className="-z-20 object-cover"
           fill

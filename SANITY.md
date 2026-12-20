@@ -9,6 +9,8 @@ The Studio connects to Sanity Content Lake, which provides hosted content APIs w
 ## Features
 
 - A performant, static site with editable pages, a menu, and site settings
+- A choice of menu layouts, including a side menu and one over the opening banner, with an optional sticky menu, app-style tab bar on phones, icons and quick links above the menu. The menu and footer can also be hidden
+- An announcement bar for promotions and notices, with optional start and end times
 - A page builder with 11 sections (banner, text, image with text, cards, call to action, gallery, testimonials, questions and answers, video, timeline, contact)
 - Optional blog (with RSS) and portfolio modules
 - Theming from the Studio: 8 accessible presets, light/dark/system colour modes, custom colours and fonts

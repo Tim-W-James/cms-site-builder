@@ -6,6 +6,7 @@ const listedTypeNames = new Set([
   "home",
   "page",
   "navigation",
+  "announcement",
   "settings",
   "redirect",
   "sharedFile",
@@ -34,6 +35,7 @@ export const structure: StructureResolver = (S) =>
       S.documentTypeListItem("sharedFile").title("Files"),
       S.divider(),
       S.listItem().singleton("navigation"),
+      S.listItem().singleton("announcement"),
       S.listItem().singleton("settings"),
       ...(isAdvancedMode()
         ? [S.documentTypeListItem("redirect").title("Redirects")]

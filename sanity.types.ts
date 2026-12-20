@@ -180,6 +180,7 @@ export type HeroSection = {
     } & Button
   >;
   layout?: "split" | "overlay" | "centered";
+  isFullHeight?: boolean;
   style?: SectionStyle;
 };
 
@@ -398,6 +399,7 @@ export type Settings = {
   title?: string;
   language?: "en" | "en-AU" | "en-GB" | "en-US" | "en-NZ";
   footerText?: string;
+  isFooterHidden?: boolean;
   theme?: Theme;
   logo?: {
     asset?: SanityImageAssetReference;
@@ -460,6 +462,57 @@ export type SanityImageHotspot = {
   width?: number;
 };
 
+export type Announcement = {
+  _id: string;
+  _type: "announcement";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  isEnabled?: boolean;
+  message?: string;
+  links?: Array<{
+    label?: string;
+    link?: Link;
+    icon?:
+      | "home"
+      | "user"
+      | "users"
+      | "info"
+      | "envelope"
+      | "phone"
+      | "comment"
+      | "calendar"
+      | "clock"
+      | "marker"
+      | "globe"
+      | "document"
+      | "book"
+      | "image"
+      | "images"
+      | "video"
+      | "briefcase"
+      | "grid"
+      | "tag"
+      | "basket"
+      | "creditCard"
+      | "star"
+      | "heart"
+      | "sparkles"
+      | "bell"
+      | "help"
+      | "download"
+      | "link"
+      | "github"
+      | "linkedin";
+    _type: "navLink";
+    _key: string;
+  }>;
+  startsAt?: string;
+  endsAt?: string;
+  isDismissible?: boolean;
+  background?: "primary" | "muted";
+};
+
 export type Navigation = {
   _id: string;
   _type: "navigation";
@@ -470,6 +523,37 @@ export type Navigation = {
     | {
         label?: string;
         link?: Link;
+        icon?:
+          | "home"
+          | "user"
+          | "users"
+          | "info"
+          | "envelope"
+          | "phone"
+          | "comment"
+          | "calendar"
+          | "clock"
+          | "marker"
+          | "globe"
+          | "document"
+          | "book"
+          | "image"
+          | "images"
+          | "video"
+          | "briefcase"
+          | "grid"
+          | "tag"
+          | "basket"
+          | "creditCard"
+          | "star"
+          | "heart"
+          | "sparkles"
+          | "bell"
+          | "help"
+          | "download"
+          | "link"
+          | "github"
+          | "linkedin";
         _type: "navLink";
         _key: string;
       }
@@ -478,13 +562,117 @@ export type Navigation = {
         links?: Array<{
           label?: string;
           link?: Link;
+          icon?:
+            | "home"
+            | "user"
+            | "users"
+            | "info"
+            | "envelope"
+            | "phone"
+            | "comment"
+            | "calendar"
+            | "clock"
+            | "marker"
+            | "globe"
+            | "document"
+            | "book"
+            | "image"
+            | "images"
+            | "video"
+            | "briefcase"
+            | "grid"
+            | "tag"
+            | "basket"
+            | "creditCard"
+            | "star"
+            | "heart"
+            | "sparkles"
+            | "bell"
+            | "help"
+            | "download"
+            | "link"
+            | "github"
+            | "linkedin";
           _type: "navLink";
           _key: string;
         }>;
+        icon?:
+          | "home"
+          | "user"
+          | "users"
+          | "info"
+          | "envelope"
+          | "phone"
+          | "comment"
+          | "calendar"
+          | "clock"
+          | "marker"
+          | "globe"
+          | "document"
+          | "book"
+          | "image"
+          | "images"
+          | "video"
+          | "briefcase"
+          | "grid"
+          | "tag"
+          | "basket"
+          | "creditCard"
+          | "star"
+          | "heart"
+          | "sparkles"
+          | "bell"
+          | "help"
+          | "download"
+          | "link"
+          | "github"
+          | "linkedin";
         _type: "navGroup";
         _key: string;
       }
   >;
+  layout?: "standard" | "left" | "centered" | "button" | "side" | "hero";
+  smallScreenLayout?: "button" | "tabs";
+  isSticky?: boolean;
+  isHidden?: boolean;
+  topLinks?: Array<{
+    label?: string;
+    link?: Link;
+    icon?:
+      | "home"
+      | "user"
+      | "users"
+      | "info"
+      | "envelope"
+      | "phone"
+      | "comment"
+      | "calendar"
+      | "clock"
+      | "marker"
+      | "globe"
+      | "document"
+      | "book"
+      | "image"
+      | "images"
+      | "video"
+      | "briefcase"
+      | "grid"
+      | "tag"
+      | "basket"
+      | "creditCard"
+      | "star"
+      | "heart"
+      | "sparkles"
+      | "bell"
+      | "help"
+      | "download"
+      | "link"
+      | "github"
+      | "linkedin";
+    _type: "navLink";
+    _key: string;
+  }>;
+  hasContactLinks?: boolean;
 };
 
 export type Project = {
@@ -743,6 +931,7 @@ export type AllSanitySchemaTypes =
   | Settings
   | SanityImageCrop
   | SanityImageHotspot
+  | Announcement
   | Navigation
   | Project
   | Post
@@ -759,7 +948,7 @@ export type AllSanitySchemaTypes =
 
 // Source: lib/sanity/queries.ts
 // Variable: settingsQuery
-// Query: *[_type == "settings"][0]{  title, description, logo, favicon, footerText, email, phone, shareImage,  language, theme, socialLinks[]{_key, platform, url},  ownerType, ownerName, googleSiteVerification}
+// Query: *[_type == "settings"][0]{  title, description, logo, favicon, footerText, email, phone, shareImage,  language, theme, socialLinks[]{_key, platform, url},  ownerType, ownerName, googleSiteVerification,  isFooterHidden}
 export type SettingsQueryResult = {
   title: string | null;
   description: string | null;
@@ -808,6 +997,7 @@ export type SettingsQueryResult = {
   ownerType: "organization" | "person" | null;
   ownerName: string | null;
   googleSiteVerification: string | null;
+  isFooterHidden: boolean | null;
 } | null;
 
 // Source: lib/sanity/queries.ts
@@ -1457,6 +1647,7 @@ export type PageQueryResult = {
           variant?: "outline" | "solid";
         }> | null;
         layout?: "centered" | "overlay" | "split";
+        isFullHeight?: boolean;
         style?: SectionStyle;
       }
     | {
@@ -2452,6 +2643,7 @@ export type HomeQueryResult = {
           variant?: "outline" | "solid";
         }> | null;
         layout?: "centered" | "overlay" | "split";
+        isFullHeight?: boolean;
         style?: SectionStyle;
       }
     | {
@@ -2839,15 +3031,162 @@ export type HomeMetaQueryResult = {
 
 // Source: lib/sanity/queries.ts
 // Variable: navigationQuery
-// Query: *[_type == "navigation"][0]{  "items": items[]{    _key,    _type,    _type == "navLink" => {      "label": coalesce(label, link.page->title),      link{  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}}    },    _type == "navGroup" => {      label,      "links": links[]{        _key,        "label": coalesce(label, link.page->title),        link{  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}}      }    }  }}
+// Query: *[_type == "navigation"][0]{  layout, smallScreenLayout, isSticky, isHidden, hasContactLinks,  "topLinks": topLinks[]{  _key, icon, "label": coalesce(label, link.page->title), link{  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}}},  "items": items[]{    _key,    _type,    _type == "navLink" => {  _key, icon, "label": coalesce(label, link.page->title), link{  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}}},    _type == "navGroup" => {      label,      icon,      "links": links[]{  _key, icon, "label": coalesce(label, link.page->title), link{  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}}}    }  }}
 export type NavigationQueryResult = {
+  layout: "button" | "centered" | "hero" | "left" | "side" | "standard" | null;
+  smallScreenLayout: "button" | "tabs" | null;
+  isSticky: boolean | null;
+  isHidden: boolean | null;
+  hasContactLinks: boolean | null;
+  topLinks: Array<{
+    _key: string;
+    icon:
+      | "basket"
+      | "bell"
+      | "book"
+      | "briefcase"
+      | "calendar"
+      | "clock"
+      | "comment"
+      | "creditCard"
+      | "document"
+      | "download"
+      | "envelope"
+      | "github"
+      | "globe"
+      | "grid"
+      | "heart"
+      | "help"
+      | "home"
+      | "image"
+      | "images"
+      | "info"
+      | "link"
+      | "linkedin"
+      | "marker"
+      | "phone"
+      | "sparkles"
+      | "star"
+      | "tag"
+      | "user"
+      | "users"
+      | "video"
+      | null;
+    label: string | null;
+    link: {
+      type:
+        | "blog"
+        | "email"
+        | "file"
+        | "page"
+        | "phone"
+        | "projects"
+        | "url"
+        | null;
+      url: string | null;
+      email: string | null;
+      phone: string | null;
+      file: {
+        asset?: SanityFileAssetReference;
+        media?: unknown;
+        _type: "file";
+      } | null;
+      openInNewTab: boolean | null;
+      page:
+        | {
+            _type: "home";
+            title: string | null;
+            path: null;
+          }
+        | {
+            _type: "page";
+            title: string | null;
+            path: string | null;
+          }
+        | {
+            _type: "post";
+            title: string | null;
+            path: string | null;
+          }
+        | {
+            _type: "project";
+            title: string | null;
+            path: string | null;
+          }
+        | null;
+    } | null;
+  }> | null;
   items: Array<
     | {
         _key: string;
         _type: "navGroup";
         label: string | null;
+        icon:
+          | "basket"
+          | "bell"
+          | "book"
+          | "briefcase"
+          | "calendar"
+          | "clock"
+          | "comment"
+          | "creditCard"
+          | "document"
+          | "download"
+          | "envelope"
+          | "github"
+          | "globe"
+          | "grid"
+          | "heart"
+          | "help"
+          | "home"
+          | "image"
+          | "images"
+          | "info"
+          | "link"
+          | "linkedin"
+          | "marker"
+          | "phone"
+          | "sparkles"
+          | "star"
+          | "tag"
+          | "user"
+          | "users"
+          | "video"
+          | null;
         links: Array<{
           _key: string;
+          icon:
+            | "basket"
+            | "bell"
+            | "book"
+            | "briefcase"
+            | "calendar"
+            | "clock"
+            | "comment"
+            | "creditCard"
+            | "document"
+            | "download"
+            | "envelope"
+            | "github"
+            | "globe"
+            | "grid"
+            | "heart"
+            | "help"
+            | "home"
+            | "image"
+            | "images"
+            | "info"
+            | "link"
+            | "linkedin"
+            | "marker"
+            | "phone"
+            | "sparkles"
+            | "star"
+            | "tag"
+            | "user"
+            | "users"
+            | "video"
+            | null;
           label: string | null;
           link: {
             type:
@@ -2896,6 +3235,38 @@ export type NavigationQueryResult = {
     | {
         _key: string;
         _type: "navLink";
+        icon:
+          | "basket"
+          | "bell"
+          | "book"
+          | "briefcase"
+          | "calendar"
+          | "clock"
+          | "comment"
+          | "creditCard"
+          | "document"
+          | "download"
+          | "envelope"
+          | "github"
+          | "globe"
+          | "grid"
+          | "heart"
+          | "help"
+          | "home"
+          | "image"
+          | "images"
+          | "info"
+          | "link"
+          | "linkedin"
+          | "marker"
+          | "phone"
+          | "sparkles"
+          | "star"
+          | "tag"
+          | "user"
+          | "users"
+          | "video"
+          | null;
         label: string | null;
         link: {
           type:
@@ -2941,6 +3312,97 @@ export type NavigationQueryResult = {
         } | null;
       }
   > | null;
+} | null;
+
+// Source: lib/sanity/queries.ts
+// Variable: announcementQuery
+// Query: *[_type == "announcement"][0]{  _updatedAt, isEnabled, message, startsAt, endsAt, isDismissible, background,  "links": links[]{  _key, icon, "label": coalesce(label, link.page->title), link{  type, url, email, phone, file, openInNewTab,  "page": page->{_type, title, "path": path.current}}}}
+export type AnnouncementQueryResult = {
+  _updatedAt: string;
+  isEnabled: boolean | null;
+  message: string | null;
+  startsAt: string | null;
+  endsAt: string | null;
+  isDismissible: boolean | null;
+  background: "muted" | "primary" | null;
+  links: Array<{
+    _key: string;
+    icon:
+      | "basket"
+      | "bell"
+      | "book"
+      | "briefcase"
+      | "calendar"
+      | "clock"
+      | "comment"
+      | "creditCard"
+      | "document"
+      | "download"
+      | "envelope"
+      | "github"
+      | "globe"
+      | "grid"
+      | "heart"
+      | "help"
+      | "home"
+      | "image"
+      | "images"
+      | "info"
+      | "link"
+      | "linkedin"
+      | "marker"
+      | "phone"
+      | "sparkles"
+      | "star"
+      | "tag"
+      | "user"
+      | "users"
+      | "video"
+      | null;
+    label: string | null;
+    link: {
+      type:
+        | "blog"
+        | "email"
+        | "file"
+        | "page"
+        | "phone"
+        | "projects"
+        | "url"
+        | null;
+      url: string | null;
+      email: string | null;
+      phone: string | null;
+      file: {
+        asset?: SanityFileAssetReference;
+        media?: unknown;
+        _type: "file";
+      } | null;
+      openInNewTab: boolean | null;
+      page:
+        | {
+            _type: "home";
+            title: string | null;
+            path: null;
+          }
+        | {
+            _type: "page";
+            title: string | null;
+            path: string | null;
+          }
+        | {
+            _type: "post";
+            title: string | null;
+            path: string | null;
+          }
+        | {
+            _type: "project";
+            title: string | null;
+            path: string | null;
+          }
+        | null;
+    } | null;
+  }> | null;
 } | null;
 
 // Source: lib/sanity/queries.ts
@@ -3318,12 +3780,13 @@ export type PagePathsQueryResult = Array<string>;
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '\n*[_type == "settings"][0]{\n  title, description, logo, favicon, footerText, email, phone, shareImage,\n  language, theme, socialLinks[]{_key, platform, url},\n  ownerType, ownerName, googleSiteVerification\n}\n': SettingsQueryResult;
+    '\n*[_type == "settings"][0]{\n  title, description, logo, favicon, footerText, email, phone, shareImage,\n  language, theme, socialLinks[]{_key, platform, url},\n  ownerType, ownerName, googleSiteVerification,\n  isFooterHidden\n}\n': SettingsQueryResult;
     '\n*[_type == "page" && path.current == $path][0]{\n  title,\n  sections[]{\n  ...,\n  _type == "heroSection" => {buttons[]{..., link{\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}},\n  _type == "richTextSection" => {content[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n}},\n  _type == "imageTextSection" => {\n    text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n},\n    buttons[]{..., link{\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  },\n  _type == "cardGridSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n},\n    cards[]{..., text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n}, link{\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}},\n    "items": select(\n      source == "posts" => *[_type == "post" && defined(path.current)] | order(publishedAt desc)[0...12]{\n  _id, _type, title, "path": path.current, publishedAt,\n  "summary": excerpt, coverImage, tags\n},\n      source == "projects" => *[_type == "project" && defined(path.current)] | order(_createdAt desc)[0...12]{\n  _id, _type, title, "path": path.current, when,\n  summary, coverImage, tags\n}\n    )\n  },\n  _type == "callToActionSection" => {\n    text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n},\n    buttons[]{..., link{\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  },\n  _type == "gallerySection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n}},\n  _type == "faqSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n},\n    items[]{..., answer[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n}}\n  },\n  _type == "timelineSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n},\n    entries[]{..., description[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n}}\n  },\n  _type == "contactSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n},\n    "contact": *[_type == "settings"][0]{email, phone, socialLinks[]{_key, platform, url}}\n  },\n  \n}\n}\n': PageQueryResult;
     '\n*[_type == "home"][0]{\n  title,\n  sections[]{\n  ...,\n  _type == "heroSection" => {buttons[]{..., link{\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}},\n  _type == "richTextSection" => {content[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n}},\n  _type == "imageTextSection" => {\n    text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n},\n    buttons[]{..., link{\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  },\n  _type == "cardGridSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n},\n    cards[]{..., text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n}, link{\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}},\n    "items": select(\n      source == "posts" => *[_type == "post" && defined(path.current)] | order(publishedAt desc)[0...12]{\n  _id, _type, title, "path": path.current, publishedAt,\n  "summary": excerpt, coverImage, tags\n},\n      source == "projects" => *[_type == "project" && defined(path.current)] | order(_createdAt desc)[0...12]{\n  _id, _type, title, "path": path.current, when,\n  summary, coverImage, tags\n}\n    )\n  },\n  _type == "callToActionSection" => {\n    text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n},\n    buttons[]{..., link{\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  },\n  _type == "gallerySection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n}},\n  _type == "faqSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n},\n    items[]{..., answer[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n}}\n  },\n  _type == "timelineSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n},\n    entries[]{..., description[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n}}\n  },\n  _type == "contactSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n},\n    "contact": *[_type == "settings"][0]{email, phone, socialLinks[]{_key, platform, url}}\n  },\n  \n}\n}\n': HomeQueryResult;
     '\n*[_type == "page" && path.current == $path][0]{title, seo{title, description, image, noIndex}}\n': PageMetaQueryResult;
     '*[_type == "home"][0]{seo{title, description, image, noIndex}}': HomeMetaQueryResult;
-    '\n*[_type == "navigation"][0]{\n  "items": items[]{\n    _key,\n    _type,\n    _type == "navLink" => {\n      "label": coalesce(label, link.page->title),\n      link{\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}\n    },\n    _type == "navGroup" => {\n      label,\n      "links": links[]{\n        _key,\n        "label": coalesce(label, link.page->title),\n        link{\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}\n      }\n    }\n  }\n}\n': NavigationQueryResult;
+    '\n*[_type == "navigation"][0]{\n  layout, smallScreenLayout, isSticky, isHidden, hasContactLinks,\n  "topLinks": topLinks[]{\n  _key, icon, "label": coalesce(label, link.page->title), link{\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}\n},\n  "items": items[]{\n    _key,\n    _type,\n    _type == "navLink" => {\n  _key, icon, "label": coalesce(label, link.page->title), link{\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}\n},\n    _type == "navGroup" => {\n      label,\n      icon,\n      "links": links[]{\n  _key, icon, "label": coalesce(label, link.page->title), link{\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}\n}\n    }\n  }\n}\n': NavigationQueryResult;
+    '\n*[_type == "announcement"][0]{\n  _updatedAt, isEnabled, message, startsAt, endsAt, isDismissible, background,\n  "links": links[]{\n  _key, icon, "label": coalesce(label, link.page->title), link{\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}\n}\n}\n': AnnouncementQueryResult;
     '\n{\n  "home": *[_type == "home"][0]{_updatedAt},\n  "documents": *[\n    _type in ["page", "post", "project"] &&\n    defined(path.current) &&\n    seo.noIndex != true\n  ]{_type, "path": path.current, _updatedAt}\n}\n': SitemapQueryResult;
     '*[_type == "post" && defined(path.current)] | order(publishedAt desc){\n  _id, _type, title, "path": path.current, publishedAt,\n  "summary": excerpt, coverImage, tags\n}': PostsQueryResult;
     '\n*[_type == "post" && path.current == $path][0]{\n  title, publishedAt, excerpt, coverImage, tags,\n  content[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n}\n}\n': PostQueryResult;

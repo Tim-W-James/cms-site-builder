@@ -12,6 +12,10 @@ const linkFields = `
   "page": page->{_type, title, "path": path.current}
 `;
 
+const navLinkFields = `
+  _key, icon, "label": coalesce(label, link.page->title), link{${linkFields}}
+`;
+
 const richTextFields = `
   ...,
   _type == "block" => {
@@ -80,7 +84,8 @@ const settingsQuery = defineQuery(`
 *[_type == "settings"][0]{
   title, description, logo, favicon, footerText, email, phone, shareImage,
   language, theme, socialLinks[]{_key, platform, url},
-  ownerType, ownerName, googleSiteVerification
+  ownerType, ownerName, googleSiteVerification,
+  isFooterHidden
 }
 `);
 
@@ -106,22 +111,25 @@ const homeMetaQuery = defineQuery(`*[_type == "home"][0]{${seoFields}}`);
 
 const navigationQuery = defineQuery(`
 *[_type == "navigation"][0]{
+  layout, smallScreenLayout, isSticky, isHidden, hasContactLinks,
+  "topLinks": topLinks[]{${navLinkFields}},
   "items": items[]{
     _key,
     _type,
-    _type == "navLink" => {
-      "label": coalesce(label, link.page->title),
-      link{${linkFields}}
-    },
+    _type == "navLink" => {${navLinkFields}},
     _type == "navGroup" => {
       label,
-      "links": links[]{
-        _key,
-        "label": coalesce(label, link.page->title),
-        link{${linkFields}}
-      }
+      icon,
+      "links": links[]{${navLinkFields}}
     }
   }
+}
+`);
+
+const announcementQuery = defineQuery(`
+*[_type == "announcement"][0]{
+  _updatedAt, isEnabled, message, startsAt, endsAt, isDismissible, background,
+  "links": links[]{${navLinkFields}}
 }
 `);
 
@@ -205,6 +213,7 @@ export const fetchSettings = async (
     ownerType: null,
     ownerName: null,
     googleSiteVerification: null,
+    isFooterHidden: null,
   };
 
 /** Fetches a page by path, or the home page when `path` is omitted. */
@@ -226,7 +235,16 @@ export const fetchNavigation = async (
 ) =>
   (await sanityFetchClean({ query: navigationQuery, perspective })) ?? {
     items: null,
+    layout: null,
+    isSticky: null,
+    smallScreenLayout: null,
+    isHidden: null,
+    hasContactLinks: null,
+    topLinks: null,
   };
+
+export const fetchAnnouncement = (perspective: FetchOptions["perspective"]) =>
+  sanityFetchClean({ query: announcementQuery, perspective });
 
 export const fetchSitemapEntries = () =>
   sanityFetchClean({ query: sitemapQuery });
@@ -267,6 +285,9 @@ export type PageMeta = NonNullable<Awaited<ReturnType<typeof fetchPageMeta>>>;
 export type Seo = PageMeta["seo"];
 export type PageData = NonNullable<Awaited<ReturnType<typeof fetchPage>>>;
 export type Navigation = Awaited<ReturnType<typeof fetchNavigation>>;
+export type AnnouncementData = NonNullable<
+  Awaited<ReturnType<typeof fetchAnnouncement>>
+>;
 
 /** A section of a page, as fetched (stega-encoded in Draft Mode). */
 export type Section = NonNullable<PageData["sections"]>[number];

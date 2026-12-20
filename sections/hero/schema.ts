@@ -48,6 +48,15 @@ export default defineType({
       options: { list: [...heroLayouts], layout: "radio" },
       initialValue: "split",
     }),
+    defineField({
+      name: "isFullHeight",
+      title: "Fill the screen",
+      description:
+        "Makes the image as tall as the visitor's screen. Best as the first section.",
+      type: "boolean",
+      initialValue: false,
+      hidden: ({ parent }) => parent?.layout !== "overlay",
+    }),
     styleField(),
   ],
   preview: {

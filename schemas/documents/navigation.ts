@@ -1,56 +1,12 @@
-import { LinkIcon } from "@sanity/icons/Link";
 import { MasterDetailIcon } from "@sanity/icons/MasterDetail";
 import { MenuIcon } from "@sanity/icons/Menu";
 import {
   defineArrayMember,
   defineField,
   defineType,
-  type ValidationContext,
+  type SanityDocument,
 } from "sanity";
-
-const isPageLink = (parent: unknown) =>
-  typeof parent === "object" &&
-  parent !== null &&
-  "link" in parent &&
-  typeof parent.link === "object" &&
-  parent.link !== null &&
-  "type" in parent.link &&
-  parent.link.type === "page";
-
-const navLink = defineArrayMember({
-  name: "navLink",
-  title: "Link",
-  type: "object",
-  icon: LinkIcon,
-  fields: [
-    defineField({
-      name: "label",
-      title: "Label",
-      description:
-        "The text shown in the menu. Leave blank to use the page's title.",
-      type: "string",
-      validation: (rule) =>
-        rule.custom((value, { parent }: ValidationContext) =>
-          value || isPageLink(parent)
-            ? true
-            : "Add the text to show in the menu.",
-        ),
-    }),
-    defineField({
-      name: "link",
-      title: "Link",
-      type: "link",
-      validation: (rule) => rule.required(),
-    }),
-  ],
-  preview: {
-    select: { label: "label", pageTitle: "link.page.title", url: "link.url" },
-    prepare: ({ label, pageTitle, url }) => ({
-      title: label ?? pageTitle ?? "Untitled link",
-      subtitle: url,
-    }),
-  },
-});
+import { iconField, navLink } from "@/schemas/objects/navLink";
 
 const navGroup = defineArrayMember({
   name: "navGroup",
@@ -73,6 +29,7 @@ const navGroup = defineArrayMember({
       of: [navLink],
       validation: (rule) => rule.required().min(1),
     }),
+    iconField(),
   ],
   preview: {
     select: { title: "label", links: "links" },
@@ -83,20 +40,103 @@ const navGroup = defineArrayMember({
   },
 });
 
+const menuLayouts = [
+  {
+    title: "Standard: logo on the left, links on the right",
+    value: "standard",
+  },
+  { title: "Left: links next to the logo", value: "left" },
+  { title: "Centred: links underneath the logo", value: "centered" },
+  { title: "Menu button: links hidden until it's opened", value: "button" },
+  { title: "Side: links down the left of the page", value: "side" },
+  {
+    title: "Over the banner: on top of the page's opening photo",
+    value: "hero",
+  },
+] as const;
+
+const smallScreenLayouts = [
+  { title: "Menu button at the top", value: "button" },
+  { title: "Tab bar at the bottom, like a mobile app", value: "tabs" },
+] as const;
+
+const isMenuHidden = ({ document }: { document?: SanityDocument }) =>
+  document?.isHidden === true;
+
 export default defineType({
   name: "navigation",
   title: "Menu",
-  description: "The links at the top of every page.",
+  description: "The links at the top of every page, and how they're arranged.",
   type: "document",
   icon: MenuIcon,
+  fieldsets: [
+    {
+      name: "topLinks",
+      title: "Links above the menu",
+      description:
+        "A slim row above the menu for things visitors look for often, such as a phone number, social media or a login page.",
+    },
+  ],
   fields: [
     defineField({
       name: "items",
       title: "Menu items",
       description:
-        "Shown left to right; drag to reorder. Add a Link for a single page, or a Dropdown to group several. Tip: start with a link to your Home Page.",
+        "Shown in this order; drag to reorder. Add a Link for a single page, or a Dropdown to group several. Tip: start with a link to your Home Page.",
       type: "array",
       of: [navLink, navGroup],
+    }),
+    defineField({
+      name: "layout",
+      title: "Layout",
+      description:
+        "How the logo and links are arranged on wide screens. Over the banner applies to pages that start with a Banner using the Text over image layout, and suits a light-coloured logo; other pages use the standard layout.",
+      type: "string",
+      options: { list: [...menuLayouts], layout: "radio" },
+      initialValue: "standard",
+      hidden: isMenuHidden,
+    }),
+    defineField({
+      name: "smallScreenLayout",
+      title: "Layout on phones and tablets",
+      description:
+        "A tab bar shows up to five items, with the rest under More. Add an icon to each menu item to go with it.",
+      type: "string",
+      options: { list: [...smallScreenLayouts], layout: "radio" },
+      initialValue: "button",
+      hidden: isMenuHidden,
+    }),
+    defineField({
+      name: "isSticky",
+      title: "Keep the menu visible while scrolling",
+      description:
+        "The menu stays at the top of the screen on long pages. Side menus and tab bars always stay visible.",
+      type: "boolean",
+      initialValue: false,
+      hidden: isMenuHidden,
+    }),
+    defineField({
+      name: "isHidden",
+      title: "Hide the menu",
+      description:
+        "Removes the logo and menu from the top of every page. Visitors can then only move around through links on your pages, so this best suits one-page websites.",
+      type: "boolean",
+      initialValue: false,
+    }),
+    defineField({
+      name: "topLinks",
+      title: "Links",
+      type: "array",
+      fieldset: "topLinks",
+      of: [navLink],
+    }),
+    defineField({
+      name: "hasContactLinks",
+      title: "Include contact details and social media",
+      description: "Adds the email, phone and profiles from Settings.",
+      type: "boolean",
+      fieldset: "topLinks",
+      initialValue: false,
     }),
   ],
   preview: {

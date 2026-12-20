@@ -55,6 +55,15 @@ export default defineType({
       group: "general",
     }),
     defineField({
+      name: "isFooterHidden",
+      title: "Hide the footer",
+      description:
+        "Removes the copyright notice, footer text, contact details and social media links from the bottom of every page.",
+      type: "boolean",
+      group: "general",
+      initialValue: false,
+    }),
+    defineField({
       name: "theme",
       title: "Theme",
       description:

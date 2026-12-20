@@ -1061,6 +1061,13 @@
           },
           "optional": true
         },
+        "isFullHeight": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "boolean"
+          },
+          "optional": true
+        },
         "style": {
           "type": "objectAttribute",
           "value": {
@@ -2449,6 +2456,13 @@
         },
         "optional": true
       },
+      "isFooterHidden": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "boolean"
+        },
+        "optional": true
+      },
       "theme": {
         "type": "objectAttribute",
         "value": {
@@ -2827,6 +2841,269 @@
     }
   },
   {
+    "name": "announcement",
+    "type": "document",
+    "attributes": {
+      "_id": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        }
+      },
+      "_type": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string",
+          "value": "announcement"
+        }
+      },
+      "_createdAt": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        }
+      },
+      "_updatedAt": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        }
+      },
+      "_rev": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        }
+      },
+      "isEnabled": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "boolean"
+        },
+        "optional": true
+      },
+      "message": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": true
+      },
+      "links": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "array",
+          "of": {
+            "type": "object",
+            "attributes": {
+              "label": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "string"
+                },
+                "optional": true
+              },
+              "link": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "inline",
+                  "name": "link"
+                },
+                "optional": true
+              },
+              "icon": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "union",
+                  "of": [
+                    {
+                      "type": "string",
+                      "value": "home"
+                    },
+                    {
+                      "type": "string",
+                      "value": "user"
+                    },
+                    {
+                      "type": "string",
+                      "value": "users"
+                    },
+                    {
+                      "type": "string",
+                      "value": "info"
+                    },
+                    {
+                      "type": "string",
+                      "value": "envelope"
+                    },
+                    {
+                      "type": "string",
+                      "value": "phone"
+                    },
+                    {
+                      "type": "string",
+                      "value": "comment"
+                    },
+                    {
+                      "type": "string",
+                      "value": "calendar"
+                    },
+                    {
+                      "type": "string",
+                      "value": "clock"
+                    },
+                    {
+                      "type": "string",
+                      "value": "marker"
+                    },
+                    {
+                      "type": "string",
+                      "value": "globe"
+                    },
+                    {
+                      "type": "string",
+                      "value": "document"
+                    },
+                    {
+                      "type": "string",
+                      "value": "book"
+                    },
+                    {
+                      "type": "string",
+                      "value": "image"
+                    },
+                    {
+                      "type": "string",
+                      "value": "images"
+                    },
+                    {
+                      "type": "string",
+                      "value": "video"
+                    },
+                    {
+                      "type": "string",
+                      "value": "briefcase"
+                    },
+                    {
+                      "type": "string",
+                      "value": "grid"
+                    },
+                    {
+                      "type": "string",
+                      "value": "tag"
+                    },
+                    {
+                      "type": "string",
+                      "value": "basket"
+                    },
+                    {
+                      "type": "string",
+                      "value": "creditCard"
+                    },
+                    {
+                      "type": "string",
+                      "value": "star"
+                    },
+                    {
+                      "type": "string",
+                      "value": "heart"
+                    },
+                    {
+                      "type": "string",
+                      "value": "sparkles"
+                    },
+                    {
+                      "type": "string",
+                      "value": "bell"
+                    },
+                    {
+                      "type": "string",
+                      "value": "help"
+                    },
+                    {
+                      "type": "string",
+                      "value": "download"
+                    },
+                    {
+                      "type": "string",
+                      "value": "link"
+                    },
+                    {
+                      "type": "string",
+                      "value": "github"
+                    },
+                    {
+                      "type": "string",
+                      "value": "linkedin"
+                    }
+                  ]
+                },
+                "optional": true
+              },
+              "_type": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "string",
+                  "value": "navLink"
+                }
+              }
+            },
+            "rest": {
+              "type": "object",
+              "attributes": {
+                "_key": {
+                  "type": "objectAttribute",
+                  "value": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "optional": true
+      },
+      "startsAt": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": true
+      },
+      "endsAt": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": true
+      },
+      "isDismissible": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "boolean"
+        },
+        "optional": true
+      },
+      "background": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "union",
+          "of": [
+            {
+              "type": "string",
+              "value": "primary"
+            },
+            {
+              "type": "string",
+              "value": "muted"
+            }
+          ]
+        },
+        "optional": true
+      }
+    }
+  },
+  {
     "name": "navigation",
     "type": "document",
     "attributes": {
@@ -2886,6 +3163,135 @@
                     },
                     "optional": true
                   },
+                  "icon": {
+                    "type": "objectAttribute",
+                    "value": {
+                      "type": "union",
+                      "of": [
+                        {
+                          "type": "string",
+                          "value": "home"
+                        },
+                        {
+                          "type": "string",
+                          "value": "user"
+                        },
+                        {
+                          "type": "string",
+                          "value": "users"
+                        },
+                        {
+                          "type": "string",
+                          "value": "info"
+                        },
+                        {
+                          "type": "string",
+                          "value": "envelope"
+                        },
+                        {
+                          "type": "string",
+                          "value": "phone"
+                        },
+                        {
+                          "type": "string",
+                          "value": "comment"
+                        },
+                        {
+                          "type": "string",
+                          "value": "calendar"
+                        },
+                        {
+                          "type": "string",
+                          "value": "clock"
+                        },
+                        {
+                          "type": "string",
+                          "value": "marker"
+                        },
+                        {
+                          "type": "string",
+                          "value": "globe"
+                        },
+                        {
+                          "type": "string",
+                          "value": "document"
+                        },
+                        {
+                          "type": "string",
+                          "value": "book"
+                        },
+                        {
+                          "type": "string",
+                          "value": "image"
+                        },
+                        {
+                          "type": "string",
+                          "value": "images"
+                        },
+                        {
+                          "type": "string",
+                          "value": "video"
+                        },
+                        {
+                          "type": "string",
+                          "value": "briefcase"
+                        },
+                        {
+                          "type": "string",
+                          "value": "grid"
+                        },
+                        {
+                          "type": "string",
+                          "value": "tag"
+                        },
+                        {
+                          "type": "string",
+                          "value": "basket"
+                        },
+                        {
+                          "type": "string",
+                          "value": "creditCard"
+                        },
+                        {
+                          "type": "string",
+                          "value": "star"
+                        },
+                        {
+                          "type": "string",
+                          "value": "heart"
+                        },
+                        {
+                          "type": "string",
+                          "value": "sparkles"
+                        },
+                        {
+                          "type": "string",
+                          "value": "bell"
+                        },
+                        {
+                          "type": "string",
+                          "value": "help"
+                        },
+                        {
+                          "type": "string",
+                          "value": "download"
+                        },
+                        {
+                          "type": "string",
+                          "value": "link"
+                        },
+                        {
+                          "type": "string",
+                          "value": "github"
+                        },
+                        {
+                          "type": "string",
+                          "value": "linkedin"
+                        }
+                      ]
+                    },
+                    "optional": true
+                  },
                   "_type": {
                     "type": "objectAttribute",
                     "value": {
@@ -2938,6 +3344,135 @@
                             },
                             "optional": true
                           },
+                          "icon": {
+                            "type": "objectAttribute",
+                            "value": {
+                              "type": "union",
+                              "of": [
+                                {
+                                  "type": "string",
+                                  "value": "home"
+                                },
+                                {
+                                  "type": "string",
+                                  "value": "user"
+                                },
+                                {
+                                  "type": "string",
+                                  "value": "users"
+                                },
+                                {
+                                  "type": "string",
+                                  "value": "info"
+                                },
+                                {
+                                  "type": "string",
+                                  "value": "envelope"
+                                },
+                                {
+                                  "type": "string",
+                                  "value": "phone"
+                                },
+                                {
+                                  "type": "string",
+                                  "value": "comment"
+                                },
+                                {
+                                  "type": "string",
+                                  "value": "calendar"
+                                },
+                                {
+                                  "type": "string",
+                                  "value": "clock"
+                                },
+                                {
+                                  "type": "string",
+                                  "value": "marker"
+                                },
+                                {
+                                  "type": "string",
+                                  "value": "globe"
+                                },
+                                {
+                                  "type": "string",
+                                  "value": "document"
+                                },
+                                {
+                                  "type": "string",
+                                  "value": "book"
+                                },
+                                {
+                                  "type": "string",
+                                  "value": "image"
+                                },
+                                {
+                                  "type": "string",
+                                  "value": "images"
+                                },
+                                {
+                                  "type": "string",
+                                  "value": "video"
+                                },
+                                {
+                                  "type": "string",
+                                  "value": "briefcase"
+                                },
+                                {
+                                  "type": "string",
+                                  "value": "grid"
+                                },
+                                {
+                                  "type": "string",
+                                  "value": "tag"
+                                },
+                                {
+                                  "type": "string",
+                                  "value": "basket"
+                                },
+                                {
+                                  "type": "string",
+                                  "value": "creditCard"
+                                },
+                                {
+                                  "type": "string",
+                                  "value": "star"
+                                },
+                                {
+                                  "type": "string",
+                                  "value": "heart"
+                                },
+                                {
+                                  "type": "string",
+                                  "value": "sparkles"
+                                },
+                                {
+                                  "type": "string",
+                                  "value": "bell"
+                                },
+                                {
+                                  "type": "string",
+                                  "value": "help"
+                                },
+                                {
+                                  "type": "string",
+                                  "value": "download"
+                                },
+                                {
+                                  "type": "string",
+                                  "value": "link"
+                                },
+                                {
+                                  "type": "string",
+                                  "value": "github"
+                                },
+                                {
+                                  "type": "string",
+                                  "value": "linkedin"
+                                }
+                              ]
+                            },
+                            "optional": true
+                          },
                           "_type": {
                             "type": "objectAttribute",
                             "value": {
@@ -2958,6 +3493,135 @@
                           }
                         }
                       }
+                    },
+                    "optional": true
+                  },
+                  "icon": {
+                    "type": "objectAttribute",
+                    "value": {
+                      "type": "union",
+                      "of": [
+                        {
+                          "type": "string",
+                          "value": "home"
+                        },
+                        {
+                          "type": "string",
+                          "value": "user"
+                        },
+                        {
+                          "type": "string",
+                          "value": "users"
+                        },
+                        {
+                          "type": "string",
+                          "value": "info"
+                        },
+                        {
+                          "type": "string",
+                          "value": "envelope"
+                        },
+                        {
+                          "type": "string",
+                          "value": "phone"
+                        },
+                        {
+                          "type": "string",
+                          "value": "comment"
+                        },
+                        {
+                          "type": "string",
+                          "value": "calendar"
+                        },
+                        {
+                          "type": "string",
+                          "value": "clock"
+                        },
+                        {
+                          "type": "string",
+                          "value": "marker"
+                        },
+                        {
+                          "type": "string",
+                          "value": "globe"
+                        },
+                        {
+                          "type": "string",
+                          "value": "document"
+                        },
+                        {
+                          "type": "string",
+                          "value": "book"
+                        },
+                        {
+                          "type": "string",
+                          "value": "image"
+                        },
+                        {
+                          "type": "string",
+                          "value": "images"
+                        },
+                        {
+                          "type": "string",
+                          "value": "video"
+                        },
+                        {
+                          "type": "string",
+                          "value": "briefcase"
+                        },
+                        {
+                          "type": "string",
+                          "value": "grid"
+                        },
+                        {
+                          "type": "string",
+                          "value": "tag"
+                        },
+                        {
+                          "type": "string",
+                          "value": "basket"
+                        },
+                        {
+                          "type": "string",
+                          "value": "creditCard"
+                        },
+                        {
+                          "type": "string",
+                          "value": "star"
+                        },
+                        {
+                          "type": "string",
+                          "value": "heart"
+                        },
+                        {
+                          "type": "string",
+                          "value": "sparkles"
+                        },
+                        {
+                          "type": "string",
+                          "value": "bell"
+                        },
+                        {
+                          "type": "string",
+                          "value": "help"
+                        },
+                        {
+                          "type": "string",
+                          "value": "download"
+                        },
+                        {
+                          "type": "string",
+                          "value": "link"
+                        },
+                        {
+                          "type": "string",
+                          "value": "github"
+                        },
+                        {
+                          "type": "string",
+                          "value": "linkedin"
+                        }
+                      ]
                     },
                     "optional": true
                   },
@@ -2983,6 +3647,251 @@
               }
             ]
           }
+        },
+        "optional": true
+      },
+      "layout": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "union",
+          "of": [
+            {
+              "type": "string",
+              "value": "standard"
+            },
+            {
+              "type": "string",
+              "value": "left"
+            },
+            {
+              "type": "string",
+              "value": "centered"
+            },
+            {
+              "type": "string",
+              "value": "button"
+            },
+            {
+              "type": "string",
+              "value": "side"
+            },
+            {
+              "type": "string",
+              "value": "hero"
+            }
+          ]
+        },
+        "optional": true
+      },
+      "smallScreenLayout": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "union",
+          "of": [
+            {
+              "type": "string",
+              "value": "button"
+            },
+            {
+              "type": "string",
+              "value": "tabs"
+            }
+          ]
+        },
+        "optional": true
+      },
+      "isSticky": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "boolean"
+        },
+        "optional": true
+      },
+      "isHidden": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "boolean"
+        },
+        "optional": true
+      },
+      "topLinks": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "array",
+          "of": {
+            "type": "object",
+            "attributes": {
+              "label": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "string"
+                },
+                "optional": true
+              },
+              "link": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "inline",
+                  "name": "link"
+                },
+                "optional": true
+              },
+              "icon": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "union",
+                  "of": [
+                    {
+                      "type": "string",
+                      "value": "home"
+                    },
+                    {
+                      "type": "string",
+                      "value": "user"
+                    },
+                    {
+                      "type": "string",
+                      "value": "users"
+                    },
+                    {
+                      "type": "string",
+                      "value": "info"
+                    },
+                    {
+                      "type": "string",
+                      "value": "envelope"
+                    },
+                    {
+                      "type": "string",
+                      "value": "phone"
+                    },
+                    {
+                      "type": "string",
+                      "value": "comment"
+                    },
+                    {
+                      "type": "string",
+                      "value": "calendar"
+                    },
+                    {
+                      "type": "string",
+                      "value": "clock"
+                    },
+                    {
+                      "type": "string",
+                      "value": "marker"
+                    },
+                    {
+                      "type": "string",
+                      "value": "globe"
+                    },
+                    {
+                      "type": "string",
+                      "value": "document"
+                    },
+                    {
+                      "type": "string",
+                      "value": "book"
+                    },
+                    {
+                      "type": "string",
+                      "value": "image"
+                    },
+                    {
+                      "type": "string",
+                      "value": "images"
+                    },
+                    {
+                      "type": "string",
+                      "value": "video"
+                    },
+                    {
+                      "type": "string",
+                      "value": "briefcase"
+                    },
+                    {
+                      "type": "string",
+                      "value": "grid"
+                    },
+                    {
+                      "type": "string",
+                      "value": "tag"
+                    },
+                    {
+                      "type": "string",
+                      "value": "basket"
+                    },
+                    {
+                      "type": "string",
+                      "value": "creditCard"
+                    },
+                    {
+                      "type": "string",
+                      "value": "star"
+                    },
+                    {
+                      "type": "string",
+                      "value": "heart"
+                    },
+                    {
+                      "type": "string",
+                      "value": "sparkles"
+                    },
+                    {
+                      "type": "string",
+                      "value": "bell"
+                    },
+                    {
+                      "type": "string",
+                      "value": "help"
+                    },
+                    {
+                      "type": "string",
+                      "value": "download"
+                    },
+                    {
+                      "type": "string",
+                      "value": "link"
+                    },
+                    {
+                      "type": "string",
+                      "value": "github"
+                    },
+                    {
+                      "type": "string",
+                      "value": "linkedin"
+                    }
+                  ]
+                },
+                "optional": true
+              },
+              "_type": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "string",
+                  "value": "navLink"
+                }
+              }
+            },
+            "rest": {
+              "type": "object",
+              "attributes": {
+                "_key": {
+                  "type": "objectAttribute",
+                  "value": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "optional": true
+      },
+      "hasContactLinks": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "boolean"
         },
         "optional": true
       }
