@@ -1,6 +1,5 @@
 {
   "private": true,
-  "packageManager": "pnpm@12.23.0",
   "scripts": {
     "build": "next build && sanity manifest extract --path public/studio/static",
     "dev": "next dev",
@@ -21,8 +20,8 @@
     "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/typography": "^0.5.20",
     "@vercel/speed-insights": "^2.1.1",
-    "next": "16.4.6",
-    "next-sanity": "^13.5.1",
+    "next": "16.5.3",
+    "next-sanity": "^13.5.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "sanity": "^6.25.0",
@@ -38,14 +37,16 @@
     "@sanity/blueprints": "0.35.0",
     "@sanity/functions": "1.11.1",
     "@tim-w-james/biome-config": "0.2.0",
-    "@types/node": "^24.19.4",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "babel-plugin-react-compiler": "1.0.0",
-    "typescript": "7.1.1-rc",
+    "typescript": "7.1.2",
     "vitest": "^5.1.2"
   },
+  "packageManager": "pnpm@12.23.0",
   "engines": {
-    "node": "24.x"
+    "node": "=26",
+    "pnpm": ">=12"
   }
 }
