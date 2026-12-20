@@ -39,6 +39,7 @@ The Studio connects to Sanity Content Lake, which provides hosted content APIs w
   - [Step 2. Set up the project locally](#step-2-set-up-the-project-locally)
   - [Step 3. Run Next.js locally in development mode](#step-3-run-nextjs-locally-in-development-mode)
   - [Step 4. Deploy to production](#step-4-deploy-to-production)
+- [Adding example content](#adding-example-content)
 - [Setting up a new client](#setting-up-a-new-client)
 - [Updating from the template](#updating-from-the-template)
 - [Questions and Answers](#questions-and-answers)
@@ -67,6 +68,7 @@ The Studio connects to Sanity Content Lake, which provides hosted content APIs w
 | `/schemas`                          | Document and object types, plus custom Studio inputs in `/schemas/fields`   |
 | `/sections`                         | Page builder sections: each has a `schema.ts` and `Section.tsx`             |
 | `/client`                           | Extension points for client-specific code; see `client/README.md`           |
+| `/seed`                             | Example website content; see [Adding example content](#adding-example-content) |
 | `/scripts`, `.gitattributes`        | Template updates; see [Updating from the template](#updating-from-the-template) |
 | `/plugins`                          | Studio customisation: structure, Presentation, advanced mode, actions, help |
 | `/components`                       | Layout, navigation, cards, links and Portable Text renderers                |
@@ -127,6 +129,23 @@ pnpm dlx vercel --prod
 ```
 
 Set `ENABLE_EXPERIMENTAL_COREPACK=1` in the Vercel project's environment variables so builds use the pinned pnpm version. Without it, Vercel infers the version from the lockfile and falls back to pnpm 10.
+
+## Adding example content
+
+`/seed` holds an example website for a fictional illustrator. It uses every section, the blog (with enough posts for a second page), the portfolio and the site-wide options, so it suits demos and checking the design. It expects both modules in `site.config.ts` to be on.
+
+```bash
+pnpm sanity login # once
+pnpm seed
+```
+
+It asks which dataset to use, and can create one. A separate dataset, e.g. `demo`, keeps the example away from a client's content; set `NEXT_PUBLIC_SANITY_DATASET` to it in `.env.local` to see the result. The content is **published straight away**, so don't seed a live client's dataset.
+
+- `pnpm seed` only adds documents that don't exist yet. Existing ones, such as Settings or the Home Page, are left alone.
+- `pnpm seed --replace` **overwrites** documents with the same ids, including your own Home Page, Menu, Branding and Settings. Use it to reset a demo or refresh the event dates, which are set relative to the day you run it.
+- `--dataset <name>` skips the question, and `--out <file>` writes the documents to a file without importing them. To check that file against the schema, run `pnpm sanity documents validate --file <file>`.
+
+The content is typed from `sanity.types.ts`, so `pnpm type-check` points out anything a schema change affects. Add new sections to `seed/pages.ts` so they're part of the example.
 
 ## Setting up a new client
 

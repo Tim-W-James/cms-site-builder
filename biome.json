@@ -55,7 +55,7 @@
       }
     },
     {
-      "includes": ["schemas/**"],
+      "includes": ["schemas/**", "seed/**"],
       "linter": {
         "rules": {
           "style": {
@@ -70,6 +70,7 @@
         "lib/ogImage.tsx",
         "functions/**",
         "scripts/**",
+        "seed/**",
         "sanity.blueprint.ts"
       ],
       "linter": {

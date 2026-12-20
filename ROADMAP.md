@@ -583,10 +583,16 @@ Not yet done or not yet verified. Pick these up next.
   and closing the announcement. Safari may not announce lists styled without
   bullets as lists; `role="list"` restores that, but Biome's
   `noRedundantRoles` would need loosening.
-- [ ] **Seed content.** The dataset has no content in the new schema (old
-  `index`, `pages` and `navigation` documents aren't read). Consider a seed
-  script or a `sanity dataset import` file of example content for demos and
-  visual checks.
+- [x] **Seed content.** `pnpm seed` imports an example website that uses every
+  section, both modules and the site-wide options. See "Adding example content"
+  in [SANITY.md](SANITY.md).
+  - Note: documents are typed TypeScript in [seed/](seed/documents.ts), turned
+    into a file for `sanity datasets import`, which uploads the images and adds
+    array keys. Typing them catches schema changes, and event dates can be
+    relative to the day it's run.
+  - Note: the artwork was drawn for this template, so it has no licence to
+    track.
+  - Not yet imported into a dataset.
 - [ ] **Insert-menu previews.** Replace the SVG wireframes in
   `public/studio/sections/` with screenshots once the sections have been
   checked visually. Update `screenshot.png` in the README too.
