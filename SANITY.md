@@ -24,6 +24,7 @@ The Studio connects to Sanity Content Lake, which provides hosted content APIs w
 - Theming from the Studio: 8 accessible presets, light/dark/system colour modes with an optional switch for visitors, custom colours for each mode, and custom fonts, weights, sizes and spacing for each kind of text
 - Accessibility: a skip link, focus that follows visitors between pages and to sections, announced galleries, and a readability (WCAG AA contrast) check for the theme's colours in the Studio
 - An embedded authoring environment at `yoursite.com/studio`, simplified for non-technical editors with an "Advanced" switch for everything else
+- "Publish all" in the Studio, to review every unpublished change and publish them together
 - Live previews of draft content with click-to-edit overlays in the Presentation tool
 - Targeted revalidation through Sanity Live and a Sanity Function; no need to wait for a rebuild to publish new content
 - SEO: sitemap, robots.txt (blocking preview deployments), canonical URLs, Open Graph images, structured data, automatic redirects when a page's address changes, and a search result preview in the Studio

@@ -14,6 +14,7 @@ import AdvancedModeNavbar from "@/plugins/AdvancedModeNavbar";
 import { isAdvancedMode } from "@/plugins/advancedMode";
 import ContentToolLayout from "@/plugins/ContentToolLayout";
 import HelpTool from "@/plugins/HelpTool";
+import { hiddenTypeNames } from "@/plugins/hiddenTypeNames";
 import {
   withDeleteWarning,
   withRedirectOnPublish,
@@ -22,7 +23,6 @@ import { presentation } from "@/plugins/presentation";
 import StudioIcon from "@/plugins/StudioIcon";
 import { structure } from "@/plugins/structure";
 import { schemaTypes, singletonTypeNames } from "@/schemas/schemaTypes";
-import { siteConfig } from "@/site.config";
 
 const singletonTypes: ReadonlySet<string> = new Set(singletonTypeNames);
 // Removing these from a singleton would break or duplicate site-wide content
@@ -30,13 +30,6 @@ const singletonExcludedActions = new Set(["delete", "duplicate", "unpublish"]);
 
 // Read once per load; toggling advanced mode reloads the Studio
 const isAdvanced = isAdvancedMode();
-
-/** Types editors can't create: advanced-only ones, and switched-off modules. */
-const hiddenTemplateIds: ReadonlySet<string> = new Set([
-  ...(isAdvanced ? [] : ["redirect"]),
-  ...(siteConfig.modules.blog.enabled ? [] : ["post"]),
-  ...(siteConfig.modules.projects.enabled ? [] : ["project", "projectOrder"]),
-]);
 
 export default defineConfig({
   basePath: "/studio",
@@ -66,7 +59,7 @@ export default defineConfig({
       return prev;
     },
     newDocumentOptions: (prev) =>
-      prev.filter(({ templateId }) => !hiddenTemplateIds.has(templateId)),
+      prev.filter(({ templateId }) => !hiddenTypeNames.has(templateId)),
     comments: { enabled: isAdvanced },
   },
   // Collaboration and scheduling features that confuse non-technical editors

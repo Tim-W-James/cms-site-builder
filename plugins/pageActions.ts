@@ -7,7 +7,7 @@ import {
 } from "sanity";
 import { publicEnv } from "@/lib/env/public";
 import { readPath } from "@/lib/pagePath";
-import { redirectId } from "@/schemas/documents/redirect";
+import { findPathChange, redirectMutations } from "@/plugins/pathRedirects";
 
 type ActionWrapper = (
   action: DocumentActionComponent,
@@ -47,9 +47,8 @@ export const withRedirectOnPublish = memoiseWrapper((publishAction) => {
       return description;
     }
 
-    const publishedPath = readPath(props.published);
-    const draftPath = readPath(props.draft);
-    if (!(publishedPath && draftPath) || publishedPath === draftPath) {
+    const pathChange = findPathChange(props.id, props.published, props.draft);
+    if (!pathChange) {
       return description;
     }
 
@@ -58,25 +57,11 @@ export const withRedirectOnPublish = memoiseWrapper((publishAction) => {
       onHandle: async () => {
         // Best effort: a failed redirect shouldn't stop the page publishing
         try {
-          await client
-            .transaction()
-            .createOrReplace({
-              _id: redirectId(publishedPath),
-              _type: "redirect",
-              from: publishedPath,
-              to: {
-                _type: "link",
-                type: "page",
-                page: { _type: "reference", _ref: props.id },
-              },
-              isPermanent: true,
-            })
-            .delete(redirectId(draftPath))
-            .commit();
+          await client.transaction(redirectMutations([pathChange])).commit();
         } catch {
           toast.push({
             status: "warning",
-            title: `Couldn't redirect /${publishedPath} to the new address`,
+            title: `Couldn't redirect /${pathChange.from} to the new address`,
             description:
               "Links to the old address will stop working. Ask your developer to add a redirect.",
           });

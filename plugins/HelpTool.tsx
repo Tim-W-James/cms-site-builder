@@ -70,6 +70,11 @@ const HelpTool = () => (
             updates straight away. Until then you can undo changes from the
             document's menu.
           </Paragraph>
+          <Paragraph>
+            To publish everything at once, press <strong>Publish all</strong> at
+            the top of the Studio. You'll see a list of what's about to go live
+            first. Anything with a problem to fix stays a draft.
+          </Paragraph>
         </Section>
 
         <Section title="Adding a page">

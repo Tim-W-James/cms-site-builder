@@ -347,6 +347,18 @@ configuration in the CMS.
     without a description.
   - Not yet checked by hand in the Studio: the advanced switch, the Help tool,
     the Studio icon, and that the disabled features are hidden.
+- [x] **5.9 Publish all:** a navbar button that lists every draft and publishes
+  them together.
+  - Note: [plugins/publishAll/](plugins/publishAll/draftChanges.ts) validates
+    each draft, treating references to other drafts in the batch as published,
+    so a new page and the menu item linking to it can go live together. Drafts
+    with errors, and those that need them, stay drafts. The rest publish in one
+    Actions API transaction that fails if a draft changed after it was checked.
+  - Note: it bypasses document actions, so it creates redirects for changed
+    page addresses itself, through
+    [plugins/pathRedirects.ts](plugins/pathRedirects.ts), shared with the
+    Publish action.
+  - Not yet tried against a dataset, including drafts that refer to each other.
 
 ## Phase 6: SEO
 
@@ -577,7 +589,8 @@ Not yet done or not yet verified. Pick these up next.
   every section, each section background, dark and system modes, blog and
   portfolio pages). Then check the Studio: Advanced switch, Help tool, theme
   swatches, colour picker, path auto-fill and lock, search preview, redirect
-  on publish, delete warning, insert-menu previews, and the Studio icon.
+  on publish, delete warning, insert-menu previews, Publish all, and the
+  Studio icon.
 - [ ] **Screen reader check.** Try NVDA with Firefox and VoiceOver with Safari:
   following menu links, links to a section, the gallery viewer, playing a video
   and closing the announcement. Safari may not announce lists styled without

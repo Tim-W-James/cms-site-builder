@@ -2,8 +2,9 @@ import { Box, Card, Flex, Switch, Text } from "@sanity/ui";
 import { useId } from "react";
 import type { NavbarProps } from "sanity";
 import { isAdvancedMode, setAdvancedMode } from "@/plugins/advancedMode";
+import PublishAllButton from "@/plugins/publishAll/PublishAllButton";
 
-/** The default Studio navbar with an "Advanced" switch beside it. */
+/** The default Studio navbar with "Publish all" and an "Advanced" switch. */
 const AdvancedModeNavbar = (props: NavbarProps) => {
   const switchId = useId();
   const isEnabled = isAdvancedMode();
@@ -12,6 +13,7 @@ const AdvancedModeNavbar = (props: NavbarProps) => {
       <Box flex={1}>{props.renderDefault(props)}</Box>
       <Card borderBottom paddingX={3} style={{ alignSelf: "stretch" }}>
         <Flex align="center" gap={2} style={{ height: "100%" }}>
+          <PublishAllButton />
           <Switch
             checked={isEnabled}
             id={switchId}
