@@ -13,14 +13,14 @@ const SiteError = ({ error, retry }: { error: unknown; retry: () => void }) => {
 
   return (
     <div className="site-container py-16">
-      <h1 className="font-bold text-3xl">Something went wrong</h1>
+      <h1 className="type-heading">Something went wrong</h1>
       <p className="mt-4 text-muted-foreground">
         This page couldn't be loaded. Please try again, or come back later if
         the problem continues.
       </p>
       <div className="mt-6 flex flex-wrap items-center gap-4">
         <button
-          className="inline-flex items-center justify-center rounded-md bg-primary px-5 py-2.5 font-semibold text-primary-foreground transition-opacity hover:opacity-85"
+          className="type-button inline-flex items-center justify-center rounded-md bg-primary px-5 py-2.5 text-primary-foreground transition-opacity hover:opacity-85"
           onClick={retry}
           type="button"
         >

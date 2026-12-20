@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type ReactNode, useId, useState } from "react";
+import ColorModeToggle from "@/components/ColorModeToggle";
 import NavEntryList from "@/components/navigation/NavEntryList";
 import type { NavEntry } from "@/lib/navigation";
 import type { Navigation as NavigationDocument } from "@/sanity.types";
@@ -10,13 +11,14 @@ import type { Navigation as NavigationDocument } from "@/sanity.types";
 export type MenuLayout = NonNullable<NavigationDocument["layout"]>;
 
 type LayoutClassNames = Record<
-  "nav" | "container" | "toggle" | "panel" | "list" | "dropdown",
+  "nav" | "container" | "modeToggle" | "toggle" | "panel" | "list" | "dropdown",
   string
 >;
 
 /** Links in a row on wide screens, collapsing behind a button on small ones. */
 const rowClassNames = {
   nav: "",
+  modeToggle: "ml-auto lg:order-last",
   toggle: "lg:hidden",
   panel: "lg:block lg:w-auto",
   list: "lg:flex-row lg:flex-wrap lg:pt-0",
@@ -27,6 +29,8 @@ const rowClassNames = {
 const standardClassNames = {
   ...rowClassNames,
   container: "",
+  modeToggle: `${rowClassNames.modeToggle} lg:ml-0`,
+  panel: `${rowClassNames.panel} lg:ml-auto`,
   dropdown: `${rowClassNames.dropdown} lg:right-0`,
 };
 
@@ -40,13 +44,15 @@ const layoutClassNames: Record<MenuLayout, LayoutClassNames> = {
   },
   centered: {
     ...rowClassNames,
-    container: "lg:flex-col",
+    container: "lg:relative lg:flex-col",
+    modeToggle: "ml-auto lg:absolute lg:top-3 lg:right-4",
     list: `${rowClassNames.list} lg:justify-center`,
     dropdown: `${rowClassNames.dropdown} lg:left-1/2 lg:-translate-x-1/2`,
   },
   button: {
     nav: "",
     container: "",
+    modeToggle: "ml-auto",
     toggle: "",
     panel: "",
     list: "",
@@ -56,6 +62,7 @@ const layoutClassNames: Record<MenuLayout, LayoutClassNames> = {
     nav: "lg:border-b-0",
     container:
       "lg:flex-col lg:flex-nowrap lg:items-stretch lg:justify-start lg:gap-6 lg:py-6",
+    modeToggle: "ml-auto lg:order-last lg:ml-0 lg:self-start",
     toggle: "lg:hidden",
     panel: "lg:block",
     list: "lg:pt-0",
@@ -68,6 +75,7 @@ const Navigation = ({
   brand,
   layout,
   hasTabBar,
+  hasModeToggle,
 }: {
   entries: NavEntry[];
   /** Rendered as the home link, e.g. the site logo or title. */
@@ -75,6 +83,8 @@ const Navigation = ({
   layout: MenuLayout;
   /** Whether a tab bar replaces the links on small screens. */
   hasTabBar: boolean;
+  /** Whether visitors can switch between light and dark mode. */
+  hasModeToggle: boolean;
 }) => {
   const classNames = layoutClassNames[layout];
   const smallScreenClassName = hasTabBar ? "max-lg:hidden" : "";
@@ -89,9 +99,12 @@ const Navigation = ({
       <div
         className={`site-container flex flex-wrap items-center justify-between gap-2 py-3 ${classNames.container}`}
       >
-        <Link className="font-semibold text-xl" href="/">
+        <Link className="type-wordmark" href="/">
           {brand}
         </Link>
+        {hasModeToggle ? (
+          <ColorModeToggle className={classNames.modeToggle} />
+        ) : null}
         <button
           aria-controls={menuId}
           aria-expanded={isMenuOpen}
@@ -118,7 +131,7 @@ const Navigation = ({
         >
           {/* Remounting on navigation closes any open dropdown */}
           <ul
-            className={`flex flex-col gap-1 pt-2 ${classNames.list}`}
+            className={`type-menu flex flex-col gap-1 pt-2 ${classNames.list}`}
             key={pathname}
           >
             <NavEntryList

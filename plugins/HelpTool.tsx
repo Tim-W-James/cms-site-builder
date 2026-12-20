@@ -58,7 +58,7 @@ const HelpTool = () => (
           <Paragraph>
             Open <strong>Edit website</strong> to see your site as visitors do.
             Click any text or image to edit it. Use <strong>All content</strong>{" "}
-            for a list of every page, the menu and your settings.
+            for a list of every page, the menu, your branding and settings.
           </Paragraph>
         </Section>
 
@@ -79,6 +79,20 @@ const HelpTool = () => (
               </Text>
             ))}
           </Stack>
+        </Section>
+
+        <Section title="Colours and fonts">
+          <Paragraph>
+            Choose a theme in <strong>Branding</strong>. To change parts of it,
+            open <strong>Custom colours</strong> or{" "}
+            <strong>Custom fonts and text styles</strong> below the themes.
+            Clear a box to go back to the theme's own look, or use{" "}
+            <strong>Reset theme to defaults</strong> to start again.
+          </Paragraph>
+          <Paragraph>
+            You can also let visitors switch between light and dark colours with
+            a button in the menu.
+          </Paragraph>
         </Section>
 
         <Section title="Announcements">
@@ -131,9 +145,8 @@ const HelpTool = () => (
         <Section title="Advanced mode">
           <Paragraph>
             The <strong>Advanced</strong> switch at the top shows developer
-            tools and extra options, such as custom colours, redirects and
-            hiding pages from search engines. It only changes what you see in
-            this browser.
+            tools and extra options, such as redirects and hiding pages from
+            search engines. It only changes what you see in this browser.
           </Paragraph>
         </Section>
       </Stack>

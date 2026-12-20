@@ -21,7 +21,7 @@ const AdvancedModeNavbar = (props: NavbarProps) => {
             as="label"
             htmlFor={switchId}
             size={1}
-            title="Shows developer tools and extra options, such as custom colours and search engine settings."
+            title="Shows developer tools and extra options, such as redirects and search engine settings."
           >
             Advanced
           </Text>

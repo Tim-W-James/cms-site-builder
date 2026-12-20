@@ -1,5 +1,6 @@
 import { clientSchemaTypes } from "@/client/schemaTypes";
 import announcement from "@/schemas/documents/announcement";
+import branding from "@/schemas/documents/branding";
 import home from "@/schemas/documents/home";
 import navigation from "@/schemas/documents/navigation";
 import page from "@/schemas/documents/page";
@@ -23,6 +24,7 @@ export const singletonTypeNames = [
   "home",
   "navigation",
   "announcement",
+  "branding",
   "settings",
 ] as const;
 
@@ -33,6 +35,7 @@ export const schemaTypes = [
   project,
   navigation,
   announcement,
+  branding,
   settings,
   redirect,
   sharedFile,

@@ -13,7 +13,7 @@ const SectionHeading = ({
 }) =>
   heading || intro?.length ? (
     <div className={`mb-8 ${className}`}>
-      {heading ? <h2 className="font-bold text-3xl">{heading}</h2> : null}
+      {heading ? <h2 className="type-heading">{heading}</h2> : null}
       <Prose className="mt-3" value={intro} />
     </div>
   ) : null;

@@ -82,11 +82,15 @@ const seoFields = "seo{title, description, image, noIndex}";
 
 const settingsQuery = defineQuery(`
 *[_type == "settings"][0]{
-  title, description, logo, favicon, footerText, email, phone, shareImage,
-  language, theme, socialLinks[]{_key, platform, url},
+  title, description, footerText, email, phone, shareImage,
+  language, socialLinks[]{_key, platform, url},
   ownerType, ownerName, googleSiteVerification,
-  isFooterHidden
+  isFooterHidden, isFooterSticky
 }
+`);
+
+const brandingQuery = defineQuery(`
+*[_type == "branding"][0]{logo, favicon, theme}
 `);
 
 const pageQuery = defineQuery(`
@@ -201,19 +205,26 @@ export const fetchSettings = async (
   (await sanityFetchClean({ query: settingsQuery, perspective })) ?? {
     title: null,
     description: null,
-    logo: null,
-    favicon: null,
     footerText: null,
     email: null,
     phone: null,
     shareImage: null,
     language: null,
-    theme: null,
     socialLinks: null,
     ownerType: null,
     ownerName: null,
     googleSiteVerification: null,
     isFooterHidden: null,
+    isFooterSticky: null,
+  };
+
+export const fetchBranding = async (
+  perspective: FetchOptions["perspective"] = "published",
+) =>
+  (await sanityFetchClean({ query: brandingQuery, perspective })) ?? {
+    logo: null,
+    favicon: null,
+    theme: null,
   };
 
 /** Fetches a page by path, or the home page when `path` is omitted. */
@@ -281,6 +292,7 @@ export const fetchProjectPaths = () =>
 export const fetchPagePaths = () => sanityFetchClean({ query: pagePathsQuery });
 
 export type Settings = Awaited<ReturnType<typeof fetchSettings>>;
+export type Branding = Awaited<ReturnType<typeof fetchBranding>>;
 export type PageMeta = NonNullable<Awaited<ReturnType<typeof fetchPageMeta>>>;
 export type Seo = PageMeta["seo"];
 export type PageData = NonNullable<Awaited<ReturnType<typeof fetchPage>>>;

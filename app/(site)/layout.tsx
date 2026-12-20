@@ -7,7 +7,9 @@ import { VisualEditing } from "next-sanity/visual-editing";
 import type { ReactNode } from "react";
 import AlertBanner from "@/components/AlertBanner";
 import Announcement from "@/components/Announcement";
+import ColorModeToggle from "@/components/ColorModeToggle";
 import Footer from "@/components/Footer";
+import InlineScript from "@/components/InlineScript";
 import Header from "@/components/navigation/Header";
 import type { MenuLayout } from "@/components/navigation/Nav";
 import TopLinks from "@/components/navigation/TopLinks";
@@ -17,10 +19,12 @@ import { squareImageUrl } from "@/lib/sanity/image";
 import { liveWaitFor, SanityLive } from "@/lib/sanity/live";
 import {
   fetchAnnouncement,
+  fetchBranding,
   fetchNavigation,
   fetchSettings,
 } from "@/lib/sanity/queries";
 import { extractVerificationToken } from "@/lib/seo";
+import { colorModeScript } from "@/lib/theme/colorModeScript";
 import { resolveTheme } from "@/lib/theme/resolveTheme";
 import { themeColors, themeToCss } from "@/lib/theme/themeToCss";
 import { siteConfig } from "@/site.config";
@@ -28,8 +32,11 @@ import { fontVariablesClassName } from "./fonts";
 
 export const generateMetadata = async (): Promise<Metadata> => {
   const { siteUrl, allowIndexing } = getServerEnv();
-  const settings = await fetchSettings();
-  const icon = settings.favicon ?? settings.logo;
+  const [settings, branding] = await Promise.all([
+    fetchSettings(),
+    fetchBranding(),
+  ]);
+  const icon = branding.favicon ?? branding.logo;
   return {
     metadataBase: new URL(siteUrl),
     icons: {
@@ -48,45 +55,56 @@ export const generateMetadata = async (): Promise<Metadata> => {
 };
 
 export const generateViewport = async (): Promise<Viewport> => {
-  const { theme } = await fetchSettings();
+  const { theme } = await fetchBranding();
   return { themeColor: themeColors(resolveTheme(theme)) };
 };
 
 const columnClassName = "flex grow flex-col";
 
 /**
- * Arranges the header, main content and footer. A side menu gets its own
- * column; a menu over the banner shares a grid cell with the main content, so
- * it overlaps without its height needing to be known.
+ * Arranges the header beside, above or over the rest of the page. A side menu
+ * gets its own column; a menu over the banner shares a grid cell with the
+ * page, so it overlaps without its height needing to be known.
  */
 const frameClassNames: Partial<Record<MenuLayout, string>> = {
-  side: `${columnClassName} lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:grid-rows-[1fr_auto]`,
-  hero: `${columnClassName} over-hero:grid over-hero:grid-cols-[minmax(0,1fr)] over-hero:grid-rows-[1fr_auto] over-hero:[&>footer]:row-start-2 over-hero:[&>main]:col-start-1 over-hero:[&>main]:row-start-1`,
+  side: `${columnClassName} lg:grid lg:grid-cols-[16rem_minmax(0,1fr)]`,
+  hero: `${columnClassName} over-hero:grid over-hero:grid-cols-[minmax(0,1fr)] over-hero:*:col-start-1 over-hero:*:row-start-1`,
 };
 
 const SiteLayout = async ({ children }: { children: ReactNode }) => {
   const { isEnabled: isDraftMode } = await draftMode();
   const perspective = isDraftMode ? "drafts" : "published";
-  const [navigation, settings, announcement] = await Promise.all([
+  const [navigation, settings, branding, announcement] = await Promise.all([
     fetchNavigation(perspective),
     fetchSettings(perspective),
+    fetchBranding(perspective),
     fetchAnnouncement(perspective),
   ]);
   const siteTitle = settings.title ?? "Title";
+  const theme = resolveTheme(branding.theme);
   const isMenuShown = !navigation.isHidden;
   const layout = (isMenuShown && navigation.layout) || "standard";
   const isMenuSticky = isMenuShown && navigation.isSticky;
   const hasTabBar = isMenuShown && navigation.smallScreenLayout === "tabs";
+  const isFooterShown = !settings.isFooterHidden;
+  const isFooterSticky = isFooterShown && settings.isFooterSticky;
 
   return (
     <html
-      // Keeps content scrolled to by keyboard or anchor clear of a sticky menu
-      className={`${fontVariablesClassName} ${isMenuSticky ? "scroll-pt-32" : ""}`}
+      // Keeps content scrolled to by keyboard or anchor clear of a sticky menu or footer
+      className={`${fontVariablesClassName} ${isMenuSticky ? "scroll-pt-32" : ""} ${isFooterSticky ? "scroll-pb-32" : ""}`}
+      data-color-mode={theme.colorMode}
       lang={settings.language ?? "en"}
+      // The inline script may change the colour mode before React loads
+      suppressHydrationWarning
     >
       <head>
-        {/* Applies the theme chosen in Settings; values are sanitised by resolveTheme */}
-        <style>{themeToCss(resolveTheme(settings.theme))}</style>
+        {/* Applies the theme chosen in Branding; values are sanitised by resolveTheme */}
+        <style>{themeToCss(theme)}</style>
+        {/* Previews always start in the mode being edited */}
+        {theme.hasModeToggle && !isDraftMode ? (
+          <InlineScript script={colorModeScript} />
+        ) : null}
       </head>
       <body
         // Leaves room for the fixed tab bar
@@ -98,17 +116,30 @@ const SiteLayout = async ({ children }: { children: ReactNode }) => {
         <div className={frameClassNames[layout] ?? columnClassName}>
           {isMenuShown ? (
             <Header
+              hasModeToggle={theme.hasModeToggle}
               layout={layout}
+              logo={branding.logo}
               navigation={navigation}
-              settings={settings}
               siteTitle={siteTitle}
             />
           ) : null}
-          <main className="grow">{children}</main>
-          {settings.isFooterHidden ? null : (
-            <Footer settings={settings} siteTitle={siteTitle} />
-          )}
+          {/* One column, as a sticky footer can't leave a grid cell of its own */}
+          <div className={columnClassName}>
+            <main className="grow">{children}</main>
+            {isFooterShown ? (
+              <Footer
+                hasTabBar={hasTabBar}
+                settings={settings}
+                siteTitle={siteTitle}
+              />
+            ) : null}
+          </div>
         </div>
+        {theme.hasModeToggle && !isMenuShown ? (
+          <ColorModeToggle
+            className={`fixed right-4 z-30 border bg-background shadow-lg ${isFooterSticky ? "top-4" : "bottom-4"}`}
+          />
+        ) : null}
         <SanityLive includeDrafts={isDraftMode} waitFor={liveWaitFor} />
         {isDraftMode ? <VisualEditing /> : <SpeedInsights />}
       </body>

@@ -43,6 +43,169 @@ export type FileBlockFile = {
   _type: "file";
 };
 
+export type DarkColors = {
+  primaryColor?: string;
+  primaryTextColor?: string;
+  backgroundColor?: string;
+  softBackgroundColor?: string;
+  textColor?: string;
+  headingColor?: string;
+  secondaryTextColor?: string;
+  borderColor?: string;
+};
+
+export type TextStyles = {
+  wordmark?: Wordmark;
+  menu?: Menu;
+  banner?: Banner;
+  title?: Title;
+  heading?: Heading;
+  subheading?: Subheading;
+  body?: Body;
+  button?: TextStylesButton;
+};
+
+export type Wordmark = {
+  font?:
+    | "inter"
+    | "dmSans"
+    | "montserrat"
+    | "nunito"
+    | "poppins"
+    | "sourceSans"
+    | "spaceGrotesk"
+    | "lora"
+    | "merriweather"
+    | "playfairDisplay";
+  weight?: 300 | 400 | 500 | 600 | 700 | 800;
+  size?: number;
+  letterSpacing?: number;
+  lineHeight?: number;
+  textCase?: "none" | "uppercase" | "lowercase" | "capitalize";
+};
+
+export type Menu = {
+  font?:
+    | "inter"
+    | "dmSans"
+    | "montserrat"
+    | "nunito"
+    | "poppins"
+    | "sourceSans"
+    | "spaceGrotesk"
+    | "lora"
+    | "merriweather"
+    | "playfairDisplay";
+  weight?: 300 | 400 | 500 | 600 | 700 | 800;
+  size?: number;
+  letterSpacing?: number;
+  lineHeight?: number;
+  textCase?: "none" | "uppercase" | "lowercase" | "capitalize";
+};
+
+export type Banner = {
+  font?:
+    | "inter"
+    | "dmSans"
+    | "montserrat"
+    | "nunito"
+    | "poppins"
+    | "sourceSans"
+    | "spaceGrotesk"
+    | "lora"
+    | "merriweather"
+    | "playfairDisplay";
+  weight?: 300 | 400 | 500 | 600 | 700 | 800;
+  size?: number;
+  letterSpacing?: number;
+  lineHeight?: number;
+  textCase?: "none" | "uppercase" | "lowercase" | "capitalize";
+};
+
+export type Title = {
+  font?:
+    | "inter"
+    | "dmSans"
+    | "montserrat"
+    | "nunito"
+    | "poppins"
+    | "sourceSans"
+    | "spaceGrotesk"
+    | "lora"
+    | "merriweather"
+    | "playfairDisplay";
+  weight?: 300 | 400 | 500 | 600 | 700 | 800;
+  size?: number;
+  letterSpacing?: number;
+  lineHeight?: number;
+  textCase?: "none" | "uppercase" | "lowercase" | "capitalize";
+};
+
+export type Heading = {
+  font?:
+    | "inter"
+    | "dmSans"
+    | "montserrat"
+    | "nunito"
+    | "poppins"
+    | "sourceSans"
+    | "spaceGrotesk"
+    | "lora"
+    | "merriweather"
+    | "playfairDisplay";
+  weight?: 300 | 400 | 500 | 600 | 700 | 800;
+  size?: number;
+  letterSpacing?: number;
+  lineHeight?: number;
+  textCase?: "none" | "uppercase" | "lowercase" | "capitalize";
+};
+
+export type Subheading = {
+  font?:
+    | "inter"
+    | "dmSans"
+    | "montserrat"
+    | "nunito"
+    | "poppins"
+    | "sourceSans"
+    | "spaceGrotesk"
+    | "lora"
+    | "merriweather"
+    | "playfairDisplay";
+  weight?: 300 | 400 | 500 | 600 | 700 | 800;
+  size?: number;
+  letterSpacing?: number;
+  lineHeight?: number;
+  textCase?: "none" | "uppercase" | "lowercase" | "capitalize";
+};
+
+export type Body = {
+  weight?: 300 | 400 | 500 | 600 | 700 | 800;
+  size?: number;
+  letterSpacing?: number;
+  lineHeight?: number;
+  textCase?: "none" | "uppercase" | "lowercase" | "capitalize";
+};
+
+export type TextStylesButton = {
+  font?:
+    | "inter"
+    | "dmSans"
+    | "montserrat"
+    | "nunito"
+    | "poppins"
+    | "sourceSans"
+    | "spaceGrotesk"
+    | "lora"
+    | "merriweather"
+    | "playfairDisplay";
+  weight?: 300 | 400 | 500 | 600 | 700 | 800;
+  size?: number;
+  letterSpacing?: number;
+  lineHeight?: number;
+  textCase?: "none" | "uppercase" | "lowercase" | "capitalize";
+};
+
 export type ContactSection = {
   _type: "contactSection";
   heading?: string;
@@ -196,9 +359,16 @@ export type Theme = {
     | "elegant"
     | "editorial";
   colorMode?: "light" | "dark" | "system";
+  hasModeToggle?: boolean;
   primaryColor?: string;
+  primaryTextColor?: string;
   backgroundColor?: string;
+  softBackgroundColor?: string;
   textColor?: string;
+  headingColor?: string;
+  secondaryTextColor?: string;
+  borderColor?: string;
+  darkColors?: DarkColors;
   headingFont?:
     | "inter"
     | "dmSans"
@@ -221,6 +391,7 @@ export type Theme = {
     | "lora"
     | "merriweather"
     | "playfairDisplay";
+  textStyles?: TextStyles;
 };
 
 export type SectionStyle = {
@@ -400,21 +571,7 @@ export type Settings = {
   language?: "en" | "en-AU" | "en-GB" | "en-US" | "en-NZ";
   footerText?: string;
   isFooterHidden?: boolean;
-  theme?: Theme;
-  logo?: {
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    _type: "image";
-  };
-  favicon?: {
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    _type: "image";
-  };
+  isFooterSticky?: boolean;
   email?: string;
   phone?: string;
   socialLinks?: Array<{
@@ -460,6 +617,29 @@ export type SanityImageHotspot = {
   y?: number;
   height?: number;
   width?: number;
+};
+
+export type Branding = {
+  _id: string;
+  _type: "branding";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  logo?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  };
+  favicon?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  };
+  theme?: Theme;
 };
 
 export type Announcement = {
@@ -902,6 +1082,16 @@ export type AllSanitySchemaTypes =
   | ImageBlockImage
   | SanityFileAssetReference
   | FileBlockFile
+  | DarkColors
+  | TextStyles
+  | Wordmark
+  | Menu
+  | Banner
+  | Title
+  | Heading
+  | Subheading
+  | Body
+  | TextStylesButton
   | ContactSection
   | TimelineSection
   | VideoSection
@@ -931,6 +1121,7 @@ export type AllSanitySchemaTypes =
   | Settings
   | SanityImageCrop
   | SanityImageHotspot
+  | Branding
   | Announcement
   | Navigation
   | Project
@@ -948,24 +1139,10 @@ export type AllSanitySchemaTypes =
 
 // Source: lib/sanity/queries.ts
 // Variable: settingsQuery
-// Query: *[_type == "settings"][0]{  title, description, logo, favicon, footerText, email, phone, shareImage,  language, theme, socialLinks[]{_key, platform, url},  ownerType, ownerName, googleSiteVerification,  isFooterHidden}
+// Query: *[_type == "settings"][0]{  title, description, footerText, email, phone, shareImage,  language, socialLinks[]{_key, platform, url},  ownerType, ownerName, googleSiteVerification,  isFooterHidden, isFooterSticky}
 export type SettingsQueryResult = {
   title: string | null;
   description: string | null;
-  logo: {
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    _type: "image";
-  } | null;
-  favicon: {
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    _type: "image";
-  } | null;
   footerText: string | null;
   email: string | null;
   phone: string | null;
@@ -977,7 +1154,6 @@ export type SettingsQueryResult = {
     _type: "image";
   } | null;
   language: "en-AU" | "en-GB" | "en-NZ" | "en-US" | "en" | null;
-  theme: Theme | null;
   socialLinks: Array<{
     _key: string;
     platform:
@@ -998,6 +1174,28 @@ export type SettingsQueryResult = {
   ownerName: string | null;
   googleSiteVerification: string | null;
   isFooterHidden: boolean | null;
+  isFooterSticky: boolean | null;
+} | null;
+
+// Source: lib/sanity/queries.ts
+// Variable: brandingQuery
+// Query: *[_type == "branding"][0]{logo, favicon, theme}
+export type BrandingQueryResult = {
+  logo: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  } | null;
+  favicon: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  } | null;
+  theme: Theme | null;
 } | null;
 
 // Source: lib/sanity/queries.ts
@@ -3780,7 +3978,8 @@ export type PagePathsQueryResult = Array<string>;
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '\n*[_type == "settings"][0]{\n  title, description, logo, favicon, footerText, email, phone, shareImage,\n  language, theme, socialLinks[]{_key, platform, url},\n  ownerType, ownerName, googleSiteVerification,\n  isFooterHidden\n}\n': SettingsQueryResult;
+    '\n*[_type == "settings"][0]{\n  title, description, footerText, email, phone, shareImage,\n  language, socialLinks[]{_key, platform, url},\n  ownerType, ownerName, googleSiteVerification,\n  isFooterHidden, isFooterSticky\n}\n': SettingsQueryResult;
+    '\n*[_type == "branding"][0]{logo, favicon, theme}\n': BrandingQueryResult;
     '\n*[_type == "page" && path.current == $path][0]{\n  title,\n  sections[]{\n  ...,\n  _type == "heroSection" => {buttons[]{..., link{\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}},\n  _type == "richTextSection" => {content[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n}},\n  _type == "imageTextSection" => {\n    text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n},\n    buttons[]{..., link{\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  },\n  _type == "cardGridSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n},\n    cards[]{..., text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n}, link{\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}},\n    "items": select(\n      source == "posts" => *[_type == "post" && defined(path.current)] | order(publishedAt desc)[0...12]{\n  _id, _type, title, "path": path.current, publishedAt,\n  "summary": excerpt, coverImage, tags\n},\n      source == "projects" => *[_type == "project" && defined(path.current)] | order(_createdAt desc)[0...12]{\n  _id, _type, title, "path": path.current, when,\n  summary, coverImage, tags\n}\n    )\n  },\n  _type == "callToActionSection" => {\n    text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n},\n    buttons[]{..., link{\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  },\n  _type == "gallerySection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n}},\n  _type == "faqSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n},\n    items[]{..., answer[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n}}\n  },\n  _type == "timelineSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n},\n    entries[]{..., description[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n}}\n  },\n  _type == "contactSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n},\n    "contact": *[_type == "settings"][0]{email, phone, socialLinks[]{_key, platform, url}}\n  },\n  \n}\n}\n': PageQueryResult;
     '\n*[_type == "home"][0]{\n  title,\n  sections[]{\n  ...,\n  _type == "heroSection" => {buttons[]{..., link{\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}},\n  _type == "richTextSection" => {content[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n}},\n  _type == "imageTextSection" => {\n    text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n},\n    buttons[]{..., link{\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  },\n  _type == "cardGridSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n},\n    cards[]{..., text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n}, link{\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}},\n    "items": select(\n      source == "posts" => *[_type == "post" && defined(path.current)] | order(publishedAt desc)[0...12]{\n  _id, _type, title, "path": path.current, publishedAt,\n  "summary": excerpt, coverImage, tags\n},\n      source == "projects" => *[_type == "project" && defined(path.current)] | order(_createdAt desc)[0...12]{\n  _id, _type, title, "path": path.current, when,\n  summary, coverImage, tags\n}\n    )\n  },\n  _type == "callToActionSection" => {\n    text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n},\n    buttons[]{..., link{\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  },\n  _type == "gallerySection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n}},\n  _type == "faqSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n},\n    items[]{..., answer[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n}}\n  },\n  _type == "timelineSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n},\n    entries[]{..., description[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n}}\n  },\n  _type == "contactSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, url, email, phone, file, openInNewTab,\n  "page": page->{_type, title, "path": path.current}\n}}\n  }\n},\n    "contact": *[_type == "settings"][0]{email, phone, socialLinks[]{_key, platform, url}}\n  },\n  \n}\n}\n': HomeQueryResult;
     '\n*[_type == "page" && path.current == $path][0]{title, seo{title, description, image, noIndex}}\n': PageMetaQueryResult;

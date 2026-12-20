@@ -113,7 +113,9 @@ that non-technical clients manage themselves in Sanity Studio:
   action, gallery, testimonials, questions and answers, video, timeline,
   contact), with optional blog (and RSS) and portfolio modules
 - Theming from the Studio: accessible colour and font presets, light, dark or
-  device-matched colour modes, and custom brand colours
+  device-matched colour modes with an optional switch for visitors, custom
+  colours for each mode, and custom fonts, weights, sizes and spacing for each
+  kind of text
 - A Studio simplified for clients: click-to-edit previews, plain-English help
   text, a built-in Help guide, and an "Advanced" switch that reveals developer
   tools and extra options

@@ -20,7 +20,7 @@ const ImageTextSection = ({ section }: SectionProps<"imageTextSection">) => {
           />
         ) : null}
         <div>
-          {heading ? <h2 className="font-bold text-3xl">{heading}</h2> : null}
+          {heading ? <h2 className="type-heading">{heading}</h2> : null}
           <Prose className="mt-4" value={text} />
           <ButtonGroup buttons={buttons} className="mt-6" />
         </div>

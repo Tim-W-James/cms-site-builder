@@ -10,17 +10,29 @@ const getCurrentYear = async () => {
   return new Date().getFullYear();
 };
 
+/**
+ * Stays on screen while the page scrolls. The height limit keeps a long footer
+ * from covering the page on small screens.
+ */
+const stickyClassName = (hasTabBar: boolean) =>
+  `sticky bottom-0 max-h-[40dvh] overflow-y-auto py-3 ${hasTabBar ? "max-lg:bottom-16" : ""}`;
+
 const Footer = async ({
   siteTitle,
   settings,
+  hasTabBar,
 }: {
   siteTitle: string;
   settings: Settings;
+  /** Whether a tab bar is fixed to the bottom of small screens. */
+  hasTabBar: boolean;
 }) => {
   const year = await getCurrentYear();
   const contactLinks = toContactLinks(settings);
   return (
-    <footer className="mt-8 border-t bg-muted py-6">
+    <footer
+      className={`mt-8 border-t bg-muted ${settings.isFooterSticky ? stickyClassName(hasTabBar) : "py-6"}`}
+    >
       <div className="site-container flex flex-col gap-3 text-muted-foreground text-sm sm:flex-row sm:items-center sm:justify-between">
         <p>
           © {year} {siteTitle}

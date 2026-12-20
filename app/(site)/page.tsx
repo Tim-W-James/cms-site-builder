@@ -5,7 +5,11 @@ import { getServerEnv } from "@/lib/env/server";
 import { homeJsonLd } from "@/lib/jsonLd";
 import { buildPageMetadata } from "@/lib/metadata";
 import { imageUrl } from "@/lib/sanity/image";
-import { fetchHomeMeta, fetchSettings } from "@/lib/sanity/queries";
+import {
+  fetchBranding,
+  fetchHomeMeta,
+  fetchSettings,
+} from "@/lib/sanity/queries";
 
 const logoWidth = 600;
 
@@ -18,7 +22,10 @@ export const generateMetadata = async (): Promise<Metadata> => {
 };
 
 const HomePage = async () => {
-  const settings = await fetchSettings();
+  const [settings, branding] = await Promise.all([
+    fetchSettings(),
+    fetchBranding(),
+  ]);
   const siteName = settings.title ?? "Title";
   const isOrganization = settings.ownerType === "organization";
   return (
@@ -34,7 +41,7 @@ const HomePage = async () => {
             email: settings.email,
             phone: settings.phone,
             logoUrl: isOrganization
-              ? imageUrl(settings.logo, logoWidth)
+              ? imageUrl(branding.logo, logoWidth)
               : undefined,
             profileUrls: (settings.socialLinks ?? []).flatMap(({ url }) =>
               url ? [url] : [],

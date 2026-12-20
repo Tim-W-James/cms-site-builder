@@ -83,6 +83,10 @@ export const presentation = () =>
           message: "The announcement is displayed on every page",
           tone: "positive",
         }),
+        branding: defineLocations({
+          message: "Branding is used on every page",
+          tone: "positive",
+        }),
         settings: defineLocations({
           message: "Settings are used on every page",
           tone: "positive",

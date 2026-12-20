@@ -38,7 +38,7 @@ const PageContent = async ({
     <article className="pb-8">
       {hasOwnHeading(page?.sections) ? null : (
         <header className="site-container pt-8 pb-2">
-          <h1 className="font-bold text-4xl">{page?.title ?? "Heading"}</h1>
+          <h1 className="type-title">{page?.title ?? "Heading"}</h1>
         </header>
       )}
       <Sections sections={page?.sections} />

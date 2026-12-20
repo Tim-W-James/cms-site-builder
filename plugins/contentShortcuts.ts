@@ -32,5 +32,6 @@ export const contentShortcuts: ContentShortcut[] = [
     title: "Announcement",
     action: "Edit announcement",
   },
+  { typeName: "branding", title: "Branding", action: "Edit branding" },
   { typeName: "settings", title: "Settings", action: "Edit settings" },
 ];

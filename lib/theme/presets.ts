@@ -1,11 +1,18 @@
 import type { FontKey } from "@/lib/theme/fontOptions";
 
-/** The colours a theme defines; the rest are derived in `themeToCss`. */
+/** A colour scheme. Optional colours are derived in `themeToCss` when unset. */
 export type Palette = {
   background: string;
   foreground: string;
   primary: string;
+  primaryForeground?: string;
+  heading?: string;
+  muted?: string;
+  mutedForeground?: string;
+  border?: string;
 };
+
+export type PaletteToken = keyof Palette;
 
 export type ThemePreset = {
   title: string;

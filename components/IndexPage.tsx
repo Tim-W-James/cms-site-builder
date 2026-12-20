@@ -14,7 +14,7 @@ const IndexPage = ({
 }) => (
   <div className="site-container py-8">
     <header className="mb-8">
-      <h1 className="font-bold text-4xl">{title}</h1>
+      <h1 className="type-title">{title}</h1>
       <p className="mt-3 text-lg text-muted-foreground">{description}</p>
     </header>
     {children.length > 0 ? (

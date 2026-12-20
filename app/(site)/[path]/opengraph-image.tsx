@@ -1,7 +1,11 @@
 import { ogImageSize, renderOgImage } from "@/lib/ogImage";
 import { fetchPageParams } from "@/lib/pageParams";
 import { shareImageUrl } from "@/lib/sanity/image";
-import { fetchPageMeta, fetchSettings } from "@/lib/sanity/queries";
+import {
+  fetchBranding,
+  fetchPageMeta,
+  fetchSettings,
+} from "@/lib/sanity/queries";
 
 export const alt = "Page preview";
 export const size = ogImageSize;
@@ -14,8 +18,9 @@ const OpenGraphImage = async ({
   params: Promise<{ path: string }>;
 }) => {
   const { path } = await params;
-  const [settings, pageMeta] = await Promise.all([
+  const [settings, branding, pageMeta] = await Promise.all([
     fetchSettings(),
+    fetchBranding(),
     fetchPageMeta(path),
   ]);
   const siteTitle = settings.title ?? "Title";
@@ -23,7 +28,7 @@ const OpenGraphImage = async ({
     title: pageMeta?.seo?.title ?? pageMeta?.title ?? siteTitle,
     description: pageMeta?.seo?.description ?? settings.description,
     siteTitle,
-    theme: settings.theme,
+    theme: branding.theme,
     imageUrl: shareImageUrl(pageMeta?.seo?.image ?? settings.shareImage),
   });
 };

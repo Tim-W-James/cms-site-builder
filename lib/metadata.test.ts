@@ -5,19 +5,17 @@ import type { Settings } from "@/lib/sanity/queries";
 const settings: Settings = {
   title: "Jane Smith",
   description: "Photographer in Sydney.",
-  logo: null,
-  favicon: null,
   footerText: null,
   email: null,
   phone: null,
   shareImage: null,
   language: null,
-  theme: null,
   socialLinks: null,
   ownerType: null,
   ownerName: null,
   googleSiteVerification: null,
   isFooterHidden: null,
+  isFooterSticky: null,
 };
 
 const seo = { title: null, description: null, image: null, noIndex: null };

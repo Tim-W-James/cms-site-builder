@@ -7,12 +7,11 @@ import { searchUpdateNote } from "@/schemas/objects/seo";
 export default defineType({
   name: "settings",
   title: "Settings",
-  description: "Your website's name, logo, contact details and defaults.",
+  description: "Your website's name, contact details and defaults.",
   type: "document",
   icon: CogIcon,
   groups: [
     { name: "general", title: "General", default: true },
-    { name: "branding", title: "Branding" },
     { name: "contact", title: "Contact & social" },
     { name: "seo", title: "Search & sharing" },
   ],
@@ -64,28 +63,14 @@ export default defineType({
       initialValue: false,
     }),
     defineField({
-      name: "theme",
-      title: "Theme",
+      name: "isFooterSticky",
+      title: "Keep the footer visible while scrolling",
       description:
-        "Colours and fonts for the whole website. Use Presentation to preview a change before publishing.",
-      type: "theme",
-      group: "branding",
-    }),
-    defineField({
-      name: "logo",
-      title: "Logo",
-      description:
-        "Shown in the menu instead of the website name. A wide image with a transparent background works best.",
-      type: "image",
-      group: "branding",
-    }),
-    defineField({
-      name: "favicon",
-      title: "Browser tab icon",
-      description:
-        "The small icon in browser tabs and bookmarks. A simple square image works best; leave blank to use the logo. Browsers keep the old icon for a while after it changes.",
-      type: "image",
-      group: "branding",
+        "The footer stays at the bottom of the screen on long pages. It takes up space on phones, so this works best with a short footer.",
+      type: "boolean",
+      group: "general",
+      initialValue: false,
+      hidden: ({ document }) => document?.isFooterHidden === true,
     }),
     defineField({
       name: "email",

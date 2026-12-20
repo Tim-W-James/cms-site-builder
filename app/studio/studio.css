@@ -1,0 +1,22 @@
+/*
+ * The arrow on collapsible groups of fields is tiny and sits below its title,
+ * and Sanity has no option for either. This centres it on the title and
+ * enlarges it. `translate` and `scale` combine with the `transform` Sanity
+ * sets on the icon to rotate it.
+ */
+legend button:has([data-sanity-icon="toggle-arrow-right"]) {
+  gap: 5px;
+  align-items: center;
+}
+
+legend button > :has([data-sanity-icon="toggle-arrow-right"]) {
+  position: relative;
+}
+
+legend [data-sanity-icon="toggle-arrow-right"] {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  scale: 2;
+  translate: -50% -50%;
+}

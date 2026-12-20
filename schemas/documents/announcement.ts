@@ -77,7 +77,7 @@ export default defineType({
     defineField({
       name: "background",
       title: "Background",
-      description: "Colours come from the theme in Settings.",
+      description: "Colours come from the theme in Branding.",
       type: "string",
       options: {
         list: [...announcementBackgrounds],

@@ -9,7 +9,7 @@ import SmartLink from "@/components/SmartLink";
 import { isCurrentLink, type NavEntry, toTabs } from "@/lib/navigation";
 
 const tabClassName = (isActive: boolean) =>
-  `flex h-16 flex-col items-center justify-center gap-1 px-1 text-xs ${isActive ? "font-semibold text-primary" : "text-muted-foreground"}`;
+  `flex h-16 flex-col items-center justify-center gap-1 px-1 text-xs ${isActive ? "type-menu-current text-primary" : "text-muted-foreground"}`;
 
 const MoreTab = ({
   entries,
@@ -44,7 +44,7 @@ const TabBar = ({ entries }: { entries: NavEntry[] }) => {
       className="fixed inset-x-0 bottom-0 z-30 border-t bg-background lg:hidden"
     >
       {/* Remounting on navigation closes "More" */}
-      <ul className="flex" key={pathname}>
+      <ul className="type-menu flex" key={pathname}>
         {tabs.map((tab) => {
           const isActive = isCurrentLink(tab, pathname);
           return (

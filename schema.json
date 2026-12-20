@@ -140,6 +140,1191 @@
     }
   },
   {
+    "type": "type",
+    "name": "darkColors",
+    "value": {
+      "type": "object",
+      "attributes": {
+        "primaryColor": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string"
+          },
+          "optional": true
+        },
+        "primaryTextColor": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string"
+          },
+          "optional": true
+        },
+        "backgroundColor": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string"
+          },
+          "optional": true
+        },
+        "softBackgroundColor": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string"
+          },
+          "optional": true
+        },
+        "textColor": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string"
+          },
+          "optional": true
+        },
+        "headingColor": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string"
+          },
+          "optional": true
+        },
+        "secondaryTextColor": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string"
+          },
+          "optional": true
+        },
+        "borderColor": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string"
+          },
+          "optional": true
+        }
+      }
+    }
+  },
+  {
+    "type": "type",
+    "name": "textStyles",
+    "value": {
+      "type": "object",
+      "attributes": {
+        "wordmark": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "inline",
+            "name": "wordmark"
+          },
+          "optional": true
+        },
+        "menu": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "inline",
+            "name": "menu"
+          },
+          "optional": true
+        },
+        "banner": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "inline",
+            "name": "banner"
+          },
+          "optional": true
+        },
+        "title": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "inline",
+            "name": "title"
+          },
+          "optional": true
+        },
+        "heading": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "inline",
+            "name": "heading"
+          },
+          "optional": true
+        },
+        "subheading": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "inline",
+            "name": "subheading"
+          },
+          "optional": true
+        },
+        "body": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "inline",
+            "name": "body"
+          },
+          "optional": true
+        },
+        "button": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "inline",
+            "name": "textStyles.button"
+          },
+          "optional": true
+        }
+      }
+    }
+  },
+  {
+    "type": "type",
+    "name": "wordmark",
+    "value": {
+      "type": "object",
+      "attributes": {
+        "font": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "union",
+            "of": [
+              {
+                "type": "string",
+                "value": "inter"
+              },
+              {
+                "type": "string",
+                "value": "dmSans"
+              },
+              {
+                "type": "string",
+                "value": "montserrat"
+              },
+              {
+                "type": "string",
+                "value": "nunito"
+              },
+              {
+                "type": "string",
+                "value": "poppins"
+              },
+              {
+                "type": "string",
+                "value": "sourceSans"
+              },
+              {
+                "type": "string",
+                "value": "spaceGrotesk"
+              },
+              {
+                "type": "string",
+                "value": "lora"
+              },
+              {
+                "type": "string",
+                "value": "merriweather"
+              },
+              {
+                "type": "string",
+                "value": "playfairDisplay"
+              }
+            ]
+          },
+          "optional": true
+        },
+        "weight": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "union",
+            "of": [
+              {
+                "type": "number",
+                "value": 300
+              },
+              {
+                "type": "number",
+                "value": 400
+              },
+              {
+                "type": "number",
+                "value": 500
+              },
+              {
+                "type": "number",
+                "value": 600
+              },
+              {
+                "type": "number",
+                "value": 700
+              },
+              {
+                "type": "number",
+                "value": 800
+              }
+            ]
+          },
+          "optional": true
+        },
+        "size": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "number"
+          },
+          "optional": true
+        },
+        "letterSpacing": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "number"
+          },
+          "optional": true
+        },
+        "lineHeight": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "number"
+          },
+          "optional": true
+        },
+        "textCase": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "union",
+            "of": [
+              {
+                "type": "string",
+                "value": "none"
+              },
+              {
+                "type": "string",
+                "value": "uppercase"
+              },
+              {
+                "type": "string",
+                "value": "lowercase"
+              },
+              {
+                "type": "string",
+                "value": "capitalize"
+              }
+            ]
+          },
+          "optional": true
+        }
+      }
+    }
+  },
+  {
+    "type": "type",
+    "name": "menu",
+    "value": {
+      "type": "object",
+      "attributes": {
+        "font": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "union",
+            "of": [
+              {
+                "type": "string",
+                "value": "inter"
+              },
+              {
+                "type": "string",
+                "value": "dmSans"
+              },
+              {
+                "type": "string",
+                "value": "montserrat"
+              },
+              {
+                "type": "string",
+                "value": "nunito"
+              },
+              {
+                "type": "string",
+                "value": "poppins"
+              },
+              {
+                "type": "string",
+                "value": "sourceSans"
+              },
+              {
+                "type": "string",
+                "value": "spaceGrotesk"
+              },
+              {
+                "type": "string",
+                "value": "lora"
+              },
+              {
+                "type": "string",
+                "value": "merriweather"
+              },
+              {
+                "type": "string",
+                "value": "playfairDisplay"
+              }
+            ]
+          },
+          "optional": true
+        },
+        "weight": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "union",
+            "of": [
+              {
+                "type": "number",
+                "value": 300
+              },
+              {
+                "type": "number",
+                "value": 400
+              },
+              {
+                "type": "number",
+                "value": 500
+              },
+              {
+                "type": "number",
+                "value": 600
+              },
+              {
+                "type": "number",
+                "value": 700
+              },
+              {
+                "type": "number",
+                "value": 800
+              }
+            ]
+          },
+          "optional": true
+        },
+        "size": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "number"
+          },
+          "optional": true
+        },
+        "letterSpacing": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "number"
+          },
+          "optional": true
+        },
+        "lineHeight": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "number"
+          },
+          "optional": true
+        },
+        "textCase": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "union",
+            "of": [
+              {
+                "type": "string",
+                "value": "none"
+              },
+              {
+                "type": "string",
+                "value": "uppercase"
+              },
+              {
+                "type": "string",
+                "value": "lowercase"
+              },
+              {
+                "type": "string",
+                "value": "capitalize"
+              }
+            ]
+          },
+          "optional": true
+        }
+      }
+    }
+  },
+  {
+    "type": "type",
+    "name": "banner",
+    "value": {
+      "type": "object",
+      "attributes": {
+        "font": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "union",
+            "of": [
+              {
+                "type": "string",
+                "value": "inter"
+              },
+              {
+                "type": "string",
+                "value": "dmSans"
+              },
+              {
+                "type": "string",
+                "value": "montserrat"
+              },
+              {
+                "type": "string",
+                "value": "nunito"
+              },
+              {
+                "type": "string",
+                "value": "poppins"
+              },
+              {
+                "type": "string",
+                "value": "sourceSans"
+              },
+              {
+                "type": "string",
+                "value": "spaceGrotesk"
+              },
+              {
+                "type": "string",
+                "value": "lora"
+              },
+              {
+                "type": "string",
+                "value": "merriweather"
+              },
+              {
+                "type": "string",
+                "value": "playfairDisplay"
+              }
+            ]
+          },
+          "optional": true
+        },
+        "weight": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "union",
+            "of": [
+              {
+                "type": "number",
+                "value": 300
+              },
+              {
+                "type": "number",
+                "value": 400
+              },
+              {
+                "type": "number",
+                "value": 500
+              },
+              {
+                "type": "number",
+                "value": 600
+              },
+              {
+                "type": "number",
+                "value": 700
+              },
+              {
+                "type": "number",
+                "value": 800
+              }
+            ]
+          },
+          "optional": true
+        },
+        "size": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "number"
+          },
+          "optional": true
+        },
+        "letterSpacing": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "number"
+          },
+          "optional": true
+        },
+        "lineHeight": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "number"
+          },
+          "optional": true
+        },
+        "textCase": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "union",
+            "of": [
+              {
+                "type": "string",
+                "value": "none"
+              },
+              {
+                "type": "string",
+                "value": "uppercase"
+              },
+              {
+                "type": "string",
+                "value": "lowercase"
+              },
+              {
+                "type": "string",
+                "value": "capitalize"
+              }
+            ]
+          },
+          "optional": true
+        }
+      }
+    }
+  },
+  {
+    "type": "type",
+    "name": "title",
+    "value": {
+      "type": "object",
+      "attributes": {
+        "font": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "union",
+            "of": [
+              {
+                "type": "string",
+                "value": "inter"
+              },
+              {
+                "type": "string",
+                "value": "dmSans"
+              },
+              {
+                "type": "string",
+                "value": "montserrat"
+              },
+              {
+                "type": "string",
+                "value": "nunito"
+              },
+              {
+                "type": "string",
+                "value": "poppins"
+              },
+              {
+                "type": "string",
+                "value": "sourceSans"
+              },
+              {
+                "type": "string",
+                "value": "spaceGrotesk"
+              },
+              {
+                "type": "string",
+                "value": "lora"
+              },
+              {
+                "type": "string",
+                "value": "merriweather"
+              },
+              {
+                "type": "string",
+                "value": "playfairDisplay"
+              }
+            ]
+          },
+          "optional": true
+        },
+        "weight": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "union",
+            "of": [
+              {
+                "type": "number",
+                "value": 300
+              },
+              {
+                "type": "number",
+                "value": 400
+              },
+              {
+                "type": "number",
+                "value": 500
+              },
+              {
+                "type": "number",
+                "value": 600
+              },
+              {
+                "type": "number",
+                "value": 700
+              },
+              {
+                "type": "number",
+                "value": 800
+              }
+            ]
+          },
+          "optional": true
+        },
+        "size": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "number"
+          },
+          "optional": true
+        },
+        "letterSpacing": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "number"
+          },
+          "optional": true
+        },
+        "lineHeight": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "number"
+          },
+          "optional": true
+        },
+        "textCase": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "union",
+            "of": [
+              {
+                "type": "string",
+                "value": "none"
+              },
+              {
+                "type": "string",
+                "value": "uppercase"
+              },
+              {
+                "type": "string",
+                "value": "lowercase"
+              },
+              {
+                "type": "string",
+                "value": "capitalize"
+              }
+            ]
+          },
+          "optional": true
+        }
+      }
+    }
+  },
+  {
+    "type": "type",
+    "name": "heading",
+    "value": {
+      "type": "object",
+      "attributes": {
+        "font": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "union",
+            "of": [
+              {
+                "type": "string",
+                "value": "inter"
+              },
+              {
+                "type": "string",
+                "value": "dmSans"
+              },
+              {
+                "type": "string",
+                "value": "montserrat"
+              },
+              {
+                "type": "string",
+                "value": "nunito"
+              },
+              {
+                "type": "string",
+                "value": "poppins"
+              },
+              {
+                "type": "string",
+                "value": "sourceSans"
+              },
+              {
+                "type": "string",
+                "value": "spaceGrotesk"
+              },
+              {
+                "type": "string",
+                "value": "lora"
+              },
+              {
+                "type": "string",
+                "value": "merriweather"
+              },
+              {
+                "type": "string",
+                "value": "playfairDisplay"
+              }
+            ]
+          },
+          "optional": true
+        },
+        "weight": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "union",
+            "of": [
+              {
+                "type": "number",
+                "value": 300
+              },
+              {
+                "type": "number",
+                "value": 400
+              },
+              {
+                "type": "number",
+                "value": 500
+              },
+              {
+                "type": "number",
+                "value": 600
+              },
+              {
+                "type": "number",
+                "value": 700
+              },
+              {
+                "type": "number",
+                "value": 800
+              }
+            ]
+          },
+          "optional": true
+        },
+        "size": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "number"
+          },
+          "optional": true
+        },
+        "letterSpacing": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "number"
+          },
+          "optional": true
+        },
+        "lineHeight": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "number"
+          },
+          "optional": true
+        },
+        "textCase": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "union",
+            "of": [
+              {
+                "type": "string",
+                "value": "none"
+              },
+              {
+                "type": "string",
+                "value": "uppercase"
+              },
+              {
+                "type": "string",
+                "value": "lowercase"
+              },
+              {
+                "type": "string",
+                "value": "capitalize"
+              }
+            ]
+          },
+          "optional": true
+        }
+      }
+    }
+  },
+  {
+    "type": "type",
+    "name": "subheading",
+    "value": {
+      "type": "object",
+      "attributes": {
+        "font": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "union",
+            "of": [
+              {
+                "type": "string",
+                "value": "inter"
+              },
+              {
+                "type": "string",
+                "value": "dmSans"
+              },
+              {
+                "type": "string",
+                "value": "montserrat"
+              },
+              {
+                "type": "string",
+                "value": "nunito"
+              },
+              {
+                "type": "string",
+                "value": "poppins"
+              },
+              {
+                "type": "string",
+                "value": "sourceSans"
+              },
+              {
+                "type": "string",
+                "value": "spaceGrotesk"
+              },
+              {
+                "type": "string",
+                "value": "lora"
+              },
+              {
+                "type": "string",
+                "value": "merriweather"
+              },
+              {
+                "type": "string",
+                "value": "playfairDisplay"
+              }
+            ]
+          },
+          "optional": true
+        },
+        "weight": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "union",
+            "of": [
+              {
+                "type": "number",
+                "value": 300
+              },
+              {
+                "type": "number",
+                "value": 400
+              },
+              {
+                "type": "number",
+                "value": 500
+              },
+              {
+                "type": "number",
+                "value": 600
+              },
+              {
+                "type": "number",
+                "value": 700
+              },
+              {
+                "type": "number",
+                "value": 800
+              }
+            ]
+          },
+          "optional": true
+        },
+        "size": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "number"
+          },
+          "optional": true
+        },
+        "letterSpacing": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "number"
+          },
+          "optional": true
+        },
+        "lineHeight": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "number"
+          },
+          "optional": true
+        },
+        "textCase": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "union",
+            "of": [
+              {
+                "type": "string",
+                "value": "none"
+              },
+              {
+                "type": "string",
+                "value": "uppercase"
+              },
+              {
+                "type": "string",
+                "value": "lowercase"
+              },
+              {
+                "type": "string",
+                "value": "capitalize"
+              }
+            ]
+          },
+          "optional": true
+        }
+      }
+    }
+  },
+  {
+    "type": "type",
+    "name": "body",
+    "value": {
+      "type": "object",
+      "attributes": {
+        "weight": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "union",
+            "of": [
+              {
+                "type": "number",
+                "value": 300
+              },
+              {
+                "type": "number",
+                "value": 400
+              },
+              {
+                "type": "number",
+                "value": 500
+              },
+              {
+                "type": "number",
+                "value": 600
+              },
+              {
+                "type": "number",
+                "value": 700
+              },
+              {
+                "type": "number",
+                "value": 800
+              }
+            ]
+          },
+          "optional": true
+        },
+        "size": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "number"
+          },
+          "optional": true
+        },
+        "letterSpacing": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "number"
+          },
+          "optional": true
+        },
+        "lineHeight": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "number"
+          },
+          "optional": true
+        },
+        "textCase": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "union",
+            "of": [
+              {
+                "type": "string",
+                "value": "none"
+              },
+              {
+                "type": "string",
+                "value": "uppercase"
+              },
+              {
+                "type": "string",
+                "value": "lowercase"
+              },
+              {
+                "type": "string",
+                "value": "capitalize"
+              }
+            ]
+          },
+          "optional": true
+        }
+      }
+    }
+  },
+  {
+    "type": "type",
+    "name": "textStyles.button",
+    "value": {
+      "type": "object",
+      "attributes": {
+        "font": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "union",
+            "of": [
+              {
+                "type": "string",
+                "value": "inter"
+              },
+              {
+                "type": "string",
+                "value": "dmSans"
+              },
+              {
+                "type": "string",
+                "value": "montserrat"
+              },
+              {
+                "type": "string",
+                "value": "nunito"
+              },
+              {
+                "type": "string",
+                "value": "poppins"
+              },
+              {
+                "type": "string",
+                "value": "sourceSans"
+              },
+              {
+                "type": "string",
+                "value": "spaceGrotesk"
+              },
+              {
+                "type": "string",
+                "value": "lora"
+              },
+              {
+                "type": "string",
+                "value": "merriweather"
+              },
+              {
+                "type": "string",
+                "value": "playfairDisplay"
+              }
+            ]
+          },
+          "optional": true
+        },
+        "weight": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "union",
+            "of": [
+              {
+                "type": "number",
+                "value": 300
+              },
+              {
+                "type": "number",
+                "value": 400
+              },
+              {
+                "type": "number",
+                "value": 500
+              },
+              {
+                "type": "number",
+                "value": 600
+              },
+              {
+                "type": "number",
+                "value": 700
+              },
+              {
+                "type": "number",
+                "value": 800
+              }
+            ]
+          },
+          "optional": true
+        },
+        "size": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "number"
+          },
+          "optional": true
+        },
+        "letterSpacing": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "number"
+          },
+          "optional": true
+        },
+        "lineHeight": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "number"
+          },
+          "optional": true
+        },
+        "textCase": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "union",
+            "of": [
+              {
+                "type": "string",
+                "value": "none"
+              },
+              {
+                "type": "string",
+                "value": "uppercase"
+              },
+              {
+                "type": "string",
+                "value": "lowercase"
+              },
+              {
+                "type": "string",
+                "value": "capitalize"
+              }
+            ]
+          },
+          "optional": true
+        }
+      }
+    }
+  },
+  {
     "name": "contactSection",
     "type": "type",
     "value": {
@@ -1154,7 +2339,21 @@
           },
           "optional": true
         },
+        "hasModeToggle": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "boolean"
+          },
+          "optional": true
+        },
         "primaryColor": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string"
+          },
+          "optional": true
+        },
+        "primaryTextColor": {
           "type": "objectAttribute",
           "value": {
             "type": "string"
@@ -1168,10 +2367,46 @@
           },
           "optional": true
         },
+        "softBackgroundColor": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string"
+          },
+          "optional": true
+        },
         "textColor": {
           "type": "objectAttribute",
           "value": {
             "type": "string"
+          },
+          "optional": true
+        },
+        "headingColor": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string"
+          },
+          "optional": true
+        },
+        "secondaryTextColor": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string"
+          },
+          "optional": true
+        },
+        "borderColor": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string"
+          },
+          "optional": true
+        },
+        "darkColors": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "inline",
+            "name": "darkColors"
           },
           "optional": true
         },
@@ -1270,6 +2505,14 @@
                 "value": "playfairDisplay"
               }
             ]
+          },
+          "optional": true
+        },
+        "textStyles": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "inline",
+            "name": "textStyles"
           },
           "optional": true
         }
@@ -2463,105 +3706,10 @@
         },
         "optional": true
       },
-      "theme": {
+      "isFooterSticky": {
         "type": "objectAttribute",
         "value": {
-          "type": "inline",
-          "name": "theme"
-        },
-        "optional": true
-      },
-      "logo": {
-        "type": "objectAttribute",
-        "value": {
-          "type": "object",
-          "attributes": {
-            "asset": {
-              "type": "objectAttribute",
-              "value": {
-                "type": "inline",
-                "name": "sanity.imageAsset.reference"
-              },
-              "optional": true
-            },
-            "media": {
-              "type": "objectAttribute",
-              "value": {
-                "type": "unknown"
-              },
-              "optional": true
-            },
-            "hotspot": {
-              "type": "objectAttribute",
-              "value": {
-                "type": "inline",
-                "name": "sanity.imageHotspot"
-              },
-              "optional": true
-            },
-            "crop": {
-              "type": "objectAttribute",
-              "value": {
-                "type": "inline",
-                "name": "sanity.imageCrop"
-              },
-              "optional": true
-            },
-            "_type": {
-              "type": "objectAttribute",
-              "value": {
-                "type": "string",
-                "value": "image"
-              }
-            }
-          }
-        },
-        "optional": true
-      },
-      "favicon": {
-        "type": "objectAttribute",
-        "value": {
-          "type": "object",
-          "attributes": {
-            "asset": {
-              "type": "objectAttribute",
-              "value": {
-                "type": "inline",
-                "name": "sanity.imageAsset.reference"
-              },
-              "optional": true
-            },
-            "media": {
-              "type": "objectAttribute",
-              "value": {
-                "type": "unknown"
-              },
-              "optional": true
-            },
-            "hotspot": {
-              "type": "objectAttribute",
-              "value": {
-                "type": "inline",
-                "name": "sanity.imageHotspot"
-              },
-              "optional": true
-            },
-            "crop": {
-              "type": "objectAttribute",
-              "value": {
-                "type": "inline",
-                "name": "sanity.imageCrop"
-              },
-              "optional": true
-            },
-            "_type": {
-              "type": "objectAttribute",
-              "value": {
-                "type": "string",
-                "value": "image"
-              }
-            }
-          }
+          "type": "boolean"
         },
         "optional": true
       },
@@ -2837,6 +3985,145 @@
           },
           "optional": true
         }
+      }
+    }
+  },
+  {
+    "name": "branding",
+    "type": "document",
+    "attributes": {
+      "_id": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        }
+      },
+      "_type": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string",
+          "value": "branding"
+        }
+      },
+      "_createdAt": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        }
+      },
+      "_updatedAt": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        }
+      },
+      "_rev": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        }
+      },
+      "logo": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "object",
+          "attributes": {
+            "asset": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "inline",
+                "name": "sanity.imageAsset.reference"
+              },
+              "optional": true
+            },
+            "media": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "unknown"
+              },
+              "optional": true
+            },
+            "hotspot": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "inline",
+                "name": "sanity.imageHotspot"
+              },
+              "optional": true
+            },
+            "crop": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "inline",
+                "name": "sanity.imageCrop"
+              },
+              "optional": true
+            },
+            "_type": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string",
+                "value": "image"
+              }
+            }
+          }
+        },
+        "optional": true
+      },
+      "favicon": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "object",
+          "attributes": {
+            "asset": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "inline",
+                "name": "sanity.imageAsset.reference"
+              },
+              "optional": true
+            },
+            "media": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "unknown"
+              },
+              "optional": true
+            },
+            "hotspot": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "inline",
+                "name": "sanity.imageHotspot"
+              },
+              "optional": true
+            },
+            "crop": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "inline",
+                "name": "sanity.imageCrop"
+              },
+              "optional": true
+            },
+            "_type": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string",
+                "value": "image"
+              }
+            }
+          }
+        },
+        "optional": true
+      },
+      "theme": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "inline",
+          "name": "theme"
+        },
+        "optional": true
       }
     }
   },

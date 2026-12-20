@@ -38,7 +38,7 @@ const poppins = Poppins({
   subsets: ["latin"],
   variable: "--font-poppins",
   preload: false,
-  weight: ["400", "600", "700"],
+  weight: ["300", "400", "500", "600", "700", "800"],
 });
 const sourceSans = Source_Sans_3({
   subsets: ["latin"],

@@ -5,8 +5,8 @@ import TabBar from "@/components/navigation/TabBar";
 import { publicEnv } from "@/lib/env/public";
 import { toNavEntries } from "@/lib/navigation";
 import type {
+  Branding,
   Navigation as NavigationData,
-  Settings,
 } from "@/lib/sanity/queries";
 
 /** How the header sits in the page frame set up by the site layout. */
@@ -29,14 +29,16 @@ const stickyClassName = (layout: MenuLayout) =>
 /** The logo and menu, plus the tab bar when small screens use one. */
 const Header = ({
   siteTitle,
-  settings,
+  logo,
   navigation,
   layout,
+  hasModeToggle,
 }: {
   siteTitle: string;
-  settings: Settings;
+  logo: Branding["logo"];
   navigation: NavigationData;
   layout: MenuLayout;
+  hasModeToggle: boolean;
 }) => {
   const entries = toNavEntries(navigation);
   const hasTabBar =
@@ -51,7 +53,7 @@ const Header = ({
       >
         <Navigation
           brand={
-            settings.logo?.asset ? (
+            logo?.asset ? (
               <Image
                 alt={siteTitle}
                 className="h-10 w-auto"
@@ -60,13 +62,14 @@ const Header = ({
                 height={40}
                 loading="eager"
                 projectId={publicEnv.projectId}
-                src={settings.logo}
+                src={logo}
               />
             ) : (
               siteTitle
             )
           }
           entries={entries}
+          hasModeToggle={hasModeToggle}
           hasTabBar={hasTabBar}
           layout={layout}
         />

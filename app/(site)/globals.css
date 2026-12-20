@@ -10,6 +10,13 @@
  *   them so content on a coloured section background stays legible.
  * Reference `--theme-*` (not Tailwind's `--color-*`, which resolve once at
  * the root) anywhere a value should follow the surrounding surface.
+ *
+ * `--brand-heading` and `--theme-heading` are unset unless the theme has a
+ * heading colour, in which case headings inherit the surrounding text colour.
+ *
+ * `--type-<role>-*` (font, weight, size, tracking, leading, case) hold the text
+ * styles chosen in Sanity. Each is unset unless customised, so the `type-*`
+ * utilities give the usual value as a fallback.
  */
 :root {
   --brand-background: #ffffff;
@@ -25,11 +32,24 @@
 
   --theme-background: var(--brand-background);
   --theme-foreground: var(--brand-foreground);
+  --theme-heading: var(--brand-heading);
   --theme-muted: var(--brand-muted);
   --theme-muted-foreground: var(--brand-muted-foreground);
   --theme-border: var(--brand-border);
   --theme-primary: var(--brand-primary);
   --theme-primary-foreground: var(--brand-primary-foreground);
+}
+
+/* The sizes used for body text, which follow its text style */
+@theme {
+  --text-xs: calc(0.75rem * var(--type-body-size, 1));
+  --text-xs--line-height: var(--type-body-leading, calc(1 / 0.75));
+  --text-sm: calc(0.875rem * var(--type-body-size, 1));
+  --text-sm--line-height: var(--type-body-leading, calc(1.25 / 0.875));
+  --text-base: calc(1rem * var(--type-body-size, 1));
+  --text-base--line-height: var(--type-body-leading, 1.5);
+  --text-lg: calc(1.125rem * var(--type-body-size, 1));
+  --text-lg--line-height: var(--type-body-leading, calc(1.75 / 1.125));
 }
 
 @theme inline {
@@ -52,7 +72,10 @@
   }
 
   body {
-    @apply bg-background font-sans text-foreground antialiased;
+    font-weight: var(--type-body-weight, 400);
+    text-transform: var(--type-body-case, none);
+    letter-spacing: var(--type-body-tracking, normal);
+    @apply bg-background font-sans text-base text-foreground antialiased;
   }
 
   h1,
@@ -60,7 +83,83 @@
   h3,
   h4 {
     font-family: var(--brand-font-heading);
+    color: var(--theme-heading, inherit);
   }
+}
+
+/* Text styles, one per role in `lib/theme/textStyles.ts` (except body text) */
+@utility type-banner {
+  font-family: var(--type-banner-font, var(--brand-font-heading));
+  font-size: calc(2.25rem * var(--type-banner-size, 1));
+  font-weight: var(--type-banner-weight, 700);
+  line-height: var(--type-banner-leading, calc(2.5 / 2.25));
+  text-transform: var(--type-banner-case, none);
+  letter-spacing: var(--type-banner-tracking, -0.025em);
+
+  @variant sm {
+    font-size: calc(3rem * var(--type-banner-size, 1));
+    line-height: var(--type-banner-leading, 1);
+  }
+}
+
+@utility type-title {
+  font-family: var(--type-title-font, var(--brand-font-heading));
+  font-size: calc(2.25rem * var(--type-title-size, 1));
+  font-weight: var(--type-title-weight, 700);
+  line-height: var(--type-title-leading, calc(2.5 / 2.25));
+  text-transform: var(--type-title-case, none);
+  letter-spacing: var(--type-title-tracking, normal);
+}
+
+@utility type-heading {
+  font-family: var(--type-heading-font, var(--brand-font-heading));
+  font-size: calc(1.875rem * var(--type-heading-size, 1));
+  font-weight: var(--type-heading-weight, 700);
+  line-height: var(--type-heading-leading, calc(2.25 / 1.875));
+  text-transform: var(--type-heading-case, none);
+  letter-spacing: var(--type-heading-tracking, normal);
+}
+
+@utility type-subheading {
+  font-family: var(--type-subheading-font, var(--brand-font-heading));
+  font-size: calc(1.25rem * var(--type-subheading-size, 1));
+  font-weight: var(--type-subheading-weight, 600);
+  line-height: var(--type-subheading-leading, calc(1.75 / 1.25));
+  text-transform: var(--type-subheading-case, none);
+  letter-spacing: var(--type-subheading-tracking, normal);
+}
+
+@utility type-wordmark {
+  font-family: var(--type-wordmark-font, var(--brand-font-body));
+  font-size: calc(1.25rem * var(--type-wordmark-size, 1));
+  font-weight: var(--type-wordmark-weight, 600);
+  line-height: var(--type-wordmark-leading, calc(1.75 / 1.25));
+  text-transform: var(--type-wordmark-case, none);
+  letter-spacing: var(--type-wordmark-tracking, normal);
+}
+
+/* The menu and buttons follow the body text style unless given their own */
+@utility type-menu {
+  font-family: var(--type-menu-font, inherit);
+  font-size: calc(1rem * var(--type-menu-size, var(--type-body-size, 1)));
+  font-weight: var(--type-menu-weight, inherit);
+  line-height: var(--type-menu-leading, inherit);
+  text-transform: var(--type-menu-case, inherit);
+  letter-spacing: var(--type-menu-tracking, inherit);
+}
+
+/* The current page's menu link, at least as bold as the others */
+@utility type-menu-current {
+  font-weight: max(600, var(--type-menu-weight, 400));
+}
+
+@utility type-button {
+  font-family: var(--type-button-font, inherit);
+  font-size: calc(1rem * var(--type-button-size, var(--type-body-size, 1)));
+  font-weight: var(--type-button-weight, 600);
+  line-height: var(--type-button-leading, inherit);
+  text-transform: var(--type-button-case, inherit);
+  letter-spacing: var(--type-button-tracking, inherit);
 }
 
 /*
@@ -72,6 +171,22 @@
 @custom-variant overlaid (body:has([data-page-hero])
   &:not([data-scrolled], :has([aria-expanded="true"])));
 
+/*
+ * Dark mode as the visitor sees it, whether it comes from the theme, their
+ * device or their own choice, rather than Tailwind's default of device only.
+ */
+@custom-variant dark {
+  &:where([data-color-mode="dark"] *) {
+    @slot;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    &:where([data-color-mode="system"] *) {
+      @slot;
+    }
+  }
+}
+
 /* Horizontal bounds shared by the header, footer and page content */
 @utility site-container {
   @apply mx-auto w-full max-w-5xl px-4;
@@ -81,6 +196,7 @@
 @utility surface-default {
   --theme-background: var(--brand-background);
   --theme-foreground: var(--brand-foreground);
+  --theme-heading: var(--brand-heading);
   --theme-muted: var(--brand-muted);
   --theme-muted-foreground: var(--brand-muted-foreground);
   --theme-border: var(--brand-border);
@@ -94,6 +210,7 @@
 @utility surface-overlay {
   --theme-background: transparent;
   --theme-foreground: #ffffff;
+  --theme-heading: initial;
   --theme-muted: rgb(255 255 255 / 0.15);
   --theme-muted-foreground: rgb(255 255 255 / 0.85);
   --theme-border: rgb(255 255 255 / 0.3);
@@ -113,6 +230,7 @@
 @utility surface-primary {
   --theme-background: var(--brand-primary);
   --theme-foreground: var(--brand-primary-foreground);
+  --theme-heading: initial;
   --theme-muted: color-mix(
     in oklab,
     var(--brand-primary-foreground) 12%,
@@ -134,10 +252,10 @@
   background-color: var(--theme-background);
 }
 
-/* Maps rich text (`prose`) colours onto the theme tokens */
+/* Maps rich text (`prose`) colours and text styles onto the theme tokens */
 @utility prose-theme {
   --tw-prose-body: var(--theme-foreground);
-  --tw-prose-headings: var(--theme-foreground);
+  --tw-prose-headings: var(--theme-heading, var(--theme-foreground));
   --tw-prose-lead: var(--theme-muted-foreground);
   --tw-prose-links: var(--theme-primary);
   --tw-prose-bold: var(--theme-foreground);
@@ -150,4 +268,33 @@
   --tw-prose-code: var(--theme-foreground);
   --tw-prose-th-borders: var(--theme-border);
   --tw-prose-td-borders: var(--theme-border);
+
+  /* Nested selectors outrank the typography plugin's own styles */
+  &.prose {
+    font-size: var(--text-base);
+    line-height: var(--type-body-leading, 1.75);
+  }
+
+  & h2 {
+    font-family: var(--type-heading-font, var(--brand-font-heading));
+    font-size: calc(1.5rem * var(--type-heading-size, 1));
+    font-weight: var(--type-heading-weight, 700);
+    line-height: var(--type-heading-leading, calc(2 / 1.5));
+    text-transform: var(--type-heading-case, none);
+    letter-spacing: var(--type-heading-tracking, normal);
+  }
+
+  & :is(h3, h4) {
+    font-family: var(--type-subheading-font, var(--brand-font-heading));
+    font-size: calc(1.25rem * var(--type-subheading-size, 1));
+    font-weight: var(--type-subheading-weight, 600);
+    line-height: var(--type-subheading-leading, 1.6);
+    text-transform: var(--type-subheading-case, none);
+    letter-spacing: var(--type-subheading-tracking, normal);
+  }
+
+  & h4 {
+    font-size: calc(1rem * var(--type-subheading-size, 1));
+    line-height: var(--type-subheading-leading, 1.5);
+  }
 }

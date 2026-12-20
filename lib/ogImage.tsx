@@ -2,8 +2,12 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import process from "node:process";
 import { ImageResponse } from "next/og";
-import { readableForeground } from "@/lib/theme/contrast";
-import { resolveTheme, type ThemeInput } from "@/lib/theme/resolveTheme";
+import {
+  mainPalette,
+  resolveTheme,
+  type ThemeInput,
+} from "@/lib/theme/resolveTheme";
+import { primaryForeground } from "@/lib/theme/themeToCss";
 
 export const ogImageSize = { width: 1200, height: 630 };
 
@@ -31,7 +35,7 @@ export const renderOgImage = async ({
   imageUrl?: string;
   theme: ThemeInput;
 }) => {
-  const background = resolveTheme(theme).light.primary;
+  const palette = mainPalette(resolveTheme(theme));
   return imageUrl
     ? new ImageResponse(
         // biome-ignore lint/performance/noImgElement: rendered to PNG by Satori, not the browser
@@ -52,8 +56,8 @@ export const renderOgImage = async ({
             width: "100%",
             height: "100%",
             padding: 80,
-            background,
-            color: readableForeground(background),
+            background: palette.primary,
+            color: primaryForeground(palette),
             fontFamily: "Inter",
           }}
         >

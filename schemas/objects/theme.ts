@@ -1,45 +1,39 @@
 import { ColorWheelIcon } from "@sanity/icons/ColorWheel";
 import { defineField, defineType } from "sanity";
+import { colourOptions } from "@/lib/theme/colourOptions";
 import { isHexColour } from "@/lib/theme/contrast";
 import { fontOptions } from "@/lib/theme/fontOptions";
-import { defaultThemePreset, themePresets } from "@/lib/theme/presets";
-import { colorModes, resolveTheme } from "@/lib/theme/resolveTheme";
+import { themePresets } from "@/lib/theme/presets";
+import {
+  colorModes,
+  defaultTheme,
+  isModeUsed,
+  resolveTheme,
+} from "@/lib/theme/resolveTheme";
+import { textRoles } from "@/lib/theme/textStyles";
 import { themeContrastWarnings } from "@/lib/theme/themeToCss";
-import { isAdvancedMode } from "@/plugins/advancedMode";
 import ColorInput from "@/schemas/fields/ColorInput";
+import ThemeInput from "@/schemas/fields/ThemeInput";
 import ThemePresetInput from "@/schemas/fields/ThemePresetInput";
+import { textStyleFields } from "@/schemas/fields/textStyleFields";
 
-const colourField = (name: string, title: string, description: string) =>
-  defineField({
-    name,
-    title,
-    description,
-    type: "string",
-    fieldset: "custom",
-    placeholder: "#1d4ed8",
-    components: { input: ColorInput },
-    validation: (rule) =>
-      rule.custom((value) =>
-        !value || isHexColour(value)
-          ? true
-          : "Use a six-digit colour code starting with #, e.g. #1d4ed8.",
-      ),
-  });
-
-const customFieldNames: ReadonlySet<string> = new Set([
-  "primaryColor",
-  "backgroundColor",
-  "textColor",
-  "headingFont",
-  "bodyFont",
-]);
-
-/** Whether any custom colour or font has been set. */
-const hasCustomisation = (parent: unknown) =>
-  typeof parent === "object" &&
-  parent !== null &&
-  Object.entries(parent).some(
-    ([name, value]) => customFieldNames.has(name) && Boolean(value),
+const colourFields = (fieldset?: string) =>
+  colourOptions.map(({ field, title, description }) =>
+    defineField({
+      name: field,
+      title,
+      description,
+      type: "string",
+      fieldset,
+      placeholder: "#1d4ed8",
+      components: { input: ColorInput },
+      validation: (rule) =>
+        rule.custom((value) =>
+          !value || isHexColour(value)
+            ? true
+            : "Use a six-digit colour code starting with #, e.g. #1d4ed8.",
+        ),
+    }),
   );
 
 const fontField = (name: string, title: string) =>
@@ -48,7 +42,7 @@ const fontField = (name: string, title: string) =>
     title,
     description: "Leave blank to use the theme's font.",
     type: "string",
-    fieldset: "custom",
+    fieldset: "typography",
     options: {
       list: fontOptions.map(({ title, value }) => ({ title, value })),
     },
@@ -59,15 +53,22 @@ export default defineType({
   title: "Theme",
   type: "object",
   icon: ColorWheelIcon,
+  components: { input: ThemeInput },
   fieldsets: [
     {
-      name: "custom",
-      title: "Custom colours and fonts",
+      name: "lightColors",
+      title: "Custom colours",
       description:
-        "Optional. Replace parts of the theme, e.g. to match your logo. Custom colours apply in light mode; dark mode keeps the theme's colours so it stays readable.",
+        "Optional. Replace any of the theme's colours, e.g. to match your logo. Dark mode has its own colours.",
       options: { collapsible: true, collapsed: true },
-      // Stays visible once used, so editors can see why the theme looks different
-      hidden: ({ parent }) => !(isAdvancedMode() || hasCustomisation(parent)),
+      hidden: ({ parent }) => !isModeUsed(resolveTheme(parent), "light"),
+    },
+    {
+      name: "typography",
+      title: "Custom fonts and text styles",
+      description:
+        "Optional. Change the fonts for the whole website, then adjust particular kinds of text.",
+      options: { collapsible: true, collapsed: true },
     },
   ],
   validation: (rule) =>
@@ -88,7 +89,7 @@ export default defineType({
         list: themePresets.map(({ title, value }) => ({ title, value })),
       },
       components: { input: ThemePresetInput },
-      initialValue: defaultThemePreset.value,
+      initialValue: defaultTheme.preset,
     }),
     defineField({
       name: "colorMode",
@@ -97,16 +98,45 @@ export default defineType({
         "Matching the visitor's device shows dark colours to people who've set their phone or computer to dark mode.",
       type: "string",
       options: { list: [...colorModes], layout: "radio" },
-      initialValue: "light",
+      initialValue: defaultTheme.colorMode,
     }),
-    colourField(
-      "primaryColor",
-      "Brand colour",
-      "Used for buttons, links and highlighted sections.",
-    ),
-    colourField("backgroundColor", "Background colour", "The page background."),
-    colourField("textColor", "Text colour", "The main text colour."),
+    defineField({
+      name: "hasModeToggle",
+      title: "Let visitors switch between light and dark",
+      description:
+        "Adds a button to the menu, or to the corner of the page if the menu is hidden. Visitors see the option chosen above until they press it, and their choice is remembered.",
+      type: "boolean",
+      initialValue: defaultTheme.hasModeToggle,
+    }),
+    ...colourFields("lightColors"),
+    defineField({
+      name: "darkColors",
+      title: "Custom colours in dark mode",
+      description: "Optional. Replace any of the theme's dark mode colours.",
+      type: "object",
+      options: { collapsible: true, collapsed: true },
+      hidden: ({ parent }) => !isModeUsed(resolveTheme(parent), "dark"),
+      fields: colourFields(),
+    }),
     fontField("headingFont", "Heading font"),
     fontField("bodyFont", "Text font"),
+    defineField({
+      name: "textStyles",
+      title: "Text styles",
+      description: "Anything left blank keeps the theme's usual look.",
+      type: "object",
+      fieldset: "typography",
+      options: { collapsible: false },
+      fields: textRoles.map(({ value, title, description }) =>
+        defineField({
+          name: value,
+          title,
+          description,
+          type: "object",
+          options: { collapsible: true, collapsed: true, columns: 2 },
+          fields: textStyleFields(value),
+        }),
+      ),
+    }),
   ],
 });

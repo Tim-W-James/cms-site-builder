@@ -1,5 +1,6 @@
 "use client";
 
+import { ChevronDownIcon } from "@sanity/icons/ChevronDown";
 import MenuIcon from "@/components/MenuIcon";
 import { useDismissibleDetails } from "@/components/navigation/useDismissibleDetails";
 import SmartLink from "@/components/SmartLink";
@@ -10,7 +11,7 @@ import {
 } from "@/lib/navigation";
 
 const linkClassName = (isActive: boolean) =>
-  `flex items-center gap-2 rounded-md px-3 py-2 hover:bg-muted ${isActive ? "font-semibold text-primary" : ""}`;
+  `flex items-center gap-2 rounded-md px-3 py-2 hover:bg-muted ${isActive ? "type-menu-current text-primary" : ""}`;
 
 const NavItemLink = ({
   link,
@@ -57,12 +58,11 @@ const NavGroup = ({
             <MenuIcon className="size-6 shrink-0" name={group.icon} />
           ) : null}
           {group.label}
-          <span
+          {/* Negative margins offset the blank space around the icon's shape */}
+          <ChevronDownIcon
             aria-hidden="true"
-            className="text-xs transition-transform group-open:rotate-180"
-          >
-            ▾
-          </span>
+            className="-mx-2 -my-0.5 size-7 shrink-0 transition-transform group-open:rotate-180"
+          />
         </summary>
         <ul className={`pl-4 ${dropdownClassName}`}>
           {group.links.map((link) => (

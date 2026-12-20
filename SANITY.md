@@ -9,11 +9,11 @@ The Studio connects to Sanity Content Lake, which provides hosted content APIs w
 ## Features
 
 - A performant, static site with editable pages, a menu, and site settings
-- A choice of menu layouts, including a side menu and one over the opening banner, with an optional sticky menu, app-style tab bar on phones, icons and quick links above the menu. The menu and footer can also be hidden
+- A choice of menu layouts, including a side menu and one over the opening banner, with an optional sticky menu, app-style tab bar on phones, icons and quick links above the menu. The footer can be sticky too, and either can be hidden
 - An announcement bar for promotions and notices, with optional start and end times
 - A page builder with 11 sections (banner, text, image with text, cards, call to action, gallery, testimonials, questions and answers, video, timeline, contact)
 - Optional blog (with RSS) and portfolio modules
-- Theming from the Studio: 8 accessible presets, light/dark/system colour modes, custom colours and fonts
+- Theming from the Studio: 8 accessible presets, light/dark/system colour modes with an optional switch for visitors, custom colours for each mode, and custom fonts, weights, sizes and spacing for each kind of text
 - An embedded authoring environment at `yoursite.com/studio`, simplified for non-technical editors with an "Advanced" switch for everything else
 - Live previews of draft content with click-to-edit overlays in the Presentation tool
 - Targeted revalidation through Sanity Live and a Sanity Function; no need to wait for a rebuild to publish new content
@@ -134,9 +134,9 @@ Set `ENABLE_EXPERIMENTAL_COREPACK=1` in the Vercel project's environment variabl
    Treat this as required: without it, content published while nobody has
    the site open can stay stale, which clients experience as "I published and
    nothing changed".
-5. **Fill in Settings** in the Studio: website name, description, logo,
-   browser tab icon, contact details, "This website is about", and a theme
-   under Branding. Then create the Home Page and the Menu.
+5. **Fill in Settings** in the Studio: website name, description,
+   contact details and "This website is about". Set the logo, browser tab icon
+   and theme in **Branding**. Then create the Home Page and the Menu.
 6. **Set up Google Search Console**: add the domain, choose the HTML tag
    method, paste the tag into Settings → Search & sharing (turn on Advanced
    to see the field), publish, then verify and submit

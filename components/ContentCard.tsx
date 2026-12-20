@@ -36,7 +36,7 @@ const ContentCard = ({
       </div>
     ) : null}
     <div className="flex flex-col gap-2 p-5">
-      <h3 className="font-semibold text-xl">
+      <h3 className="type-subheading">
         {to ? (
           // Stretches the link over the whole card
           <SmartLink className="after:absolute after:inset-0" to={to}>

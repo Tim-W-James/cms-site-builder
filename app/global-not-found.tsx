@@ -14,7 +14,7 @@ const GlobalNotFound = () => (
   <html lang="en">
     <body>
       <main className="site-container py-16">
-        <h1 className="font-bold text-3xl">Page not found</h1>
+        <h1 className="type-heading">Page not found</h1>
         <p className="mt-4 text-muted-foreground">
           This page may have been moved or deleted.
         </p>

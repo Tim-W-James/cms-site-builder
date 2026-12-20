@@ -3,7 +3,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { client } from "@/lib/sanity/client";
 
-const iconQuery = `*[_id == "settings"][0]{"url": coalesce(favicon, logo).asset->url}.url`;
+const iconQuery = `*[_id == "branding"][0]{"url": coalesce(favicon, logo).asset->url}.url`;
 
 /**
  * The client's favicon or logo as the Studio's icon, so editors recognise

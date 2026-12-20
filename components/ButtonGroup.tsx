@@ -10,7 +10,7 @@ type Button = {
 };
 
 const baseClassName =
-  "inline-flex items-center justify-center rounded-md px-5 py-2.5 font-semibold transition-opacity hover:opacity-85";
+  "type-button inline-flex items-center justify-center rounded-md px-5 py-2.5 transition-opacity hover:opacity-85";
 
 const variantClassName = (variant: string | null | undefined) =>
   stegaClean(variant) === "outline"

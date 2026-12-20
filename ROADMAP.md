@@ -62,7 +62,7 @@ Resolved with the user on 2026-12-07 unless marked _assumed_.
 | D4  | **Modules: blog and portfolio**, each switched on or off in a code-level `site.config.ts`. Developer-controlled, not a CMS setting. |
 | D5  | _Assumed:_ interactive UI (mobile menu, dropdowns, accordions) uses native HTML (`<details>`, `popover`) plus minimal client components. No headless UI library unless a concrete gap appears. |
 | D6  | _Assumed:_ redirects are captured by a custom Publish action when a published page's path changes, and resolved in the dynamic route before `notFound()`. No proxy/middleware fetch per request. |
-| D7  | _Assumed:_ themes are presets by default (colour scheme plus font pairing). Custom colours and fonts are advanced-mode fields. Colour mode is light, dark or system. |
+| D7  | _Assumed:_ themes are presets by default (colour scheme plus font pairing). Custom colours (per colour mode), fonts and text styles are optional, collapsed fields available to every editor. Colour mode is light, dark or system. |
 | D8  | _Assumed:_ fonts come from a curated list declared with `next/font/google` (`preload: false`). Only the selected font downloads. |
 | D9  | _Assumed:_ client-specific code (custom sections, schema extensions) lives in `client/` and is registered through the template's registries, keeping upstream merges clean. |
 | D10 | **Template updates are git merges** run by `pnpm template:update` ([scripts/updateTemplate.mts](scripts/updateTemplate.mts)). It links projects that were copied without history to the template commit they came from, so later updates are ordinary three-way merges. Generated files are rebuilt rather than merged. |
@@ -151,7 +151,9 @@ configuration in the CMS.
     and a size preset (small, medium, large or full) replacing pixel width.
   - File block: kept.
 - [x] **2.6 Settings.**
-  - Tabs: General, Branding, Contact & social, SEO (advanced).
+  - Tabs: General, Contact & social, SEO (advanced).
+  - Note: the logo, favicon and theme are in their own `branding` singleton
+    ([schemas/documents/branding.ts](schemas/documents/branding.ts)).
   - No placeholder `initialValue`s on required fields; use `placeholder`.
   - Description is a `text` field with warnings rather than errors.
   - Social links: an array of `{ platform, url }`.
@@ -229,37 +231,51 @@ configuration in the CMS.
   Check its maintenance and advisories first.
   - Note: added in Phase 2 for the path and link logic. Run with `pnpm test`.
     The config is `vitest.config.mts`.
-- [x] **4.2 `theme` field in settings (Branding tab).**
+- [x] **4.2 `theme` field in the `branding` document.**
   - A preset (radio input with swatches; 6–8 presets) and colour mode (light,
     dark or system).
-  - Advanced mode adds custom colours (primary, accent, background,
-    foreground) and heading/body fonts.
+  - Optional custom colours for light and dark mode, heading/body fonts, and
+    text styles.
   - Note: the `theme` object is in [schemas/objects/theme.ts](schemas/objects/theme.ts),
     with inputs [ThemePresetInput](schemas/fields/ThemePresetInput.tsx) (swatch
     cards) and [ColorInput](schemas/fields/ColorInput.tsx) (a native colour
     picker plus a text box; no plugin needed). The 8 presets are in
     [lib/theme/presets.ts](lib/theme/presets.ts).
-  - Note: the accent colour was dropped because nothing uses it. Custom colours
-    are brand, background and text, and apply in light mode only; dark mode
-    keeps the preset's palette so it stays readable. Custom colours and fonts
-    sit in a collapsed "Custom colours and fonts" fieldset that every editor
-    can see until Phase 5 gates it.
+  - Note: `theme.hasModeToggle` shows
+    [ColorModeToggle](components/ColorModeToggle.tsx) in the menu. The mode is
+    `data-color-mode` on `<html>`, set by the server from the theme and then by
+    [colorModeScript](lib/theme/colorModeScript.ts) from the visitor's saved
+    choice before the first paint, so pages stay static. Tailwind's `dark:`
+    variant follows it.
+  - Note: [ThemeInput](schemas/fields/ThemeInput.tsx) adds a button that resets
+    the whole theme to `defaultTheme`, keeping the logo and favicon.
+  - Note: the accent colour was dropped because nothing uses it. The colours
+    are listed in [lib/theme/colourOptions.ts](lib/theme/colourOptions.ts).
+    Light mode colours are top-level `theme` fields and dark mode ones are in
+    `theme.darkColors`, so a colour chosen for one can't make the other
+    unreadable.
+  - Note: `theme.textStyles` sets the font, weight, size, letter spacing, line
+    spacing and capitals of each role in
+    [lib/theme/textStyles.ts](lib/theme/textStyles.ts). They become
+    `--type-<role>-*` variables read by the `type-*` utilities in
+    [globals.css](app/(site)/globals.css). Use those (e.g. `type-heading`)
+    instead of `text-3xl font-bold` so new sections follow the theme.
 - [x] **4.3 `themeToCss(theme)`:** a pure function that emits the `--brand-*`
   CSS custom properties for light and dark. Inject it in the site layout. Unit tested.
   - Note: `resolveTheme` ([lib/theme/resolveTheme.ts](lib/theme/resolveTheme.ts))
     sanitises editor input, so only known presets, known fonts and `#rrggbb`
     colours reach the injected `<style>`. `themeToCss` derives muted, border
-    and primary-foreground from three colours per mode (`color-mix`, and the
+    and primary-foreground where they aren't customised (`color-mix`, and the
     more readable of black or white). Its `:root:root` selector outranks the
     defaults in `globals.css` regardless of stylesheet order. "System" mode
     uses `prefers-color-scheme`, so there's no flash of the wrong theme and no
     client JavaScript.
 - [x] **4.4 Contrast validation:** a pure WCAG contrast function. Warn below AA
   (4.5:1) for text on background and on primary. Unit tested.
-  - Note: the checks are text on background and the brand colour (links) on
-    background. Text on the brand colour always passes because its foreground
-    is picked automatically. Tests also check that every preset meets AA in
-    both modes.
+  - Note: the checks are text, headings, secondary text and the brand colour
+    (links) on the background and any custom soft background, and any custom
+    text colour on the brand colour. Derived colours aren't checked. Tests also
+    check that every preset meets AA in both modes.
 - [x] **4.5 Fonts (D8).**
   - `lib/theme/fontOptions.ts`: plain data, safe for the Studio bundle.
   - `app/(site)/fonts.ts`: maps each option to a `next/font` instance, typed
@@ -268,8 +284,8 @@ configuration in the CMS.
     `<html>`, and with `preload: false` only the fonts the theme references
     are downloaded. Builds download the fonts from Google, so they need
     network access.
-- [x] **4.6 Settings-driven branding:**
-  - favicon (settings image, falling back to the logo)
+- [x] **4.6 CMS-driven branding:**
+  - favicon (branding image, falling back to the logo)
   - `app/manifest.ts`
   - `generateViewport` theme colour
   - OG image colours, font and logo
@@ -292,12 +308,11 @@ configuration in the CMS.
     all follow it after the reload. On the server it's always `false`, because
     Node 24's experimental `localStorage` warns when read.
 - [x] **5.2 Gate advanced features:** the Vision tool, redirects, raw type
-  lists, SEO overrides, `noIndex`, custom theme colours and fonts, and the
-  Search Console field.
-  - Note: Vision is only registered in advanced mode. `seo.noIndex`, the
-    theme's custom fieldset and `settings.language` are hidden unless advanced
-    mode is on, but `noIndex` and the custom fieldset stay visible once they
-    have a value, so editors can see why the site behaves differently. Gate the
+  lists, SEO overrides, `noIndex`, and the Search Console field.
+  - Note: Vision is only registered in advanced mode. `seo.noIndex` and
+    `settings.language` are hidden unless advanced mode is on, but `noIndex`
+    stays visible once it has a value, so editors can see why the site behaves
+    differently. Gate the
     redirect type and Search Console field the same way when Phase 6 adds
     them.
 - [x] **5.3 Disable confusing workspace features:** releases, scheduled drafts,
@@ -322,7 +337,7 @@ configuration in the CMS.
   - Note: singletons also lose Unpublish. The redirect suggestion when
     deleting a page moved to 6.2, since it depends on redirects.
 - [x] **5.7 Studio branding:** icon and logo.
-  - Note: [StudioIcon](plugins/StudioIcon.tsx) fetches the Settings favicon
+  - Note: [StudioIcon](plugins/StudioIcon.tsx) fetches the Branding favicon
     or logo through the public CDN client, falling back to a generic icon.
     It needs the dataset to be publicly readable (Sanity's default). The
     Studio title still comes from `NEXT_PUBLIC_SANITY_PROJECT_TITLE`.

@@ -11,8 +11,7 @@ const HeroSection = ({ section, isFirst }: SectionProps<"heroSection">) => {
     layout !== "centered" && section.image?.asset ? section.image : null;
   // As the first section, the banner heading is the page's main heading
   const Heading = isFirst ? "h1" : "h2";
-  const headingClassName =
-    "text-balance font-bold text-4xl tracking-tight sm:text-5xl";
+  const headingClassName = "type-banner text-balance";
 
   if (layout === "overlay" && image) {
     return (
@@ -33,7 +32,9 @@ const HeroSection = ({ section, isFirst }: SectionProps<"heroSection">) => {
           className="absolute inset-0 -z-10 bg-black/55"
         />
         <div className="site-container py-24 text-center sm:py-32">
-          <Heading className={headingClassName}>{heading}</Heading>
+          <Heading className={`${headingClassName} text-white`}>
+            {heading}
+          </Heading>
           {subheading ? (
             <p className="mx-auto mt-4 max-w-2xl text-lg text-white/85">
               {subheading}

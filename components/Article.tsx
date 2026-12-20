@@ -21,7 +21,7 @@ const Article = ({
 }) => (
   <article className="pb-8">
     <header className="mx-auto w-full max-w-3xl px-4 pt-8">
-      <h1 className="text-balance font-bold text-4xl">{title}</h1>
+      <h1 className="type-title text-balance">{title}</h1>
       {meta ? <p className="mt-3 text-muted-foreground">{meta}</p> : null}
       {tags && tags.length > 0 ? (
         <ul className="mt-4 flex flex-wrap gap-2">
