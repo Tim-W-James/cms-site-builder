@@ -1,0 +1,7 @@
+# When a template update (`pnpm template:update`) and this project have both
+# changed one of these files, keep this project's version. The generated ones
+# are rebuilt afterwards. Has no effect on ordinary merges.
+/README.md       merge=ours
+/pnpm-lock.yaml  merge=ours
+/sanity.types.ts merge=ours
+/schema.json     merge=ours

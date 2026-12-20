@@ -29,6 +29,7 @@ The Studio connects to Sanity Content Lake, which provides hosted content APIs w
   - [Step 3. Run Next.js locally in development mode](#step-3-run-nextjs-locally-in-development-mode)
   - [Step 4. Deploy to production](#step-4-deploy-to-production)
 - [Setting up a new client](#setting-up-a-new-client)
+- [Updating from the template](#updating-from-the-template)
 - [Questions and Answers](#questions-and-answers)
   - [It doesn't work! Where can I get help?](#it-doesnt-work-where-can-i-get-help)
   - [How does content revalidation work?](#how-does-content-revalidation-work)
@@ -55,6 +56,7 @@ The Studio connects to Sanity Content Lake, which provides hosted content APIs w
 | `/schemas`                          | Document and object types, plus custom Studio inputs in `/schemas/fields`   |
 | `/sections`                         | Page builder sections: each has a `schema.ts` and `Section.tsx`             |
 | `/client`                           | Extension points for client-specific code; see `client/README.md`           |
+| `/scripts`, `.gitattributes`        | Template updates; see [Updating from the template](#updating-from-the-template) |
 | `/plugins`                          | Studio customisation: structure, Presentation, advanced mode, actions, help |
 | `/components`                       | Layout, navigation, cards, links and Portable Text renderers                |
 | `/lib/theme`                        | Theme presets, fonts, contrast checks and CSS generation                    |
@@ -117,10 +119,10 @@ Set `ENABLE_EXPERIMENTAL_COREPACK=1` in the Vercel project's environment variabl
 
 ## Setting up a new client
 
-1. **Fork or copy this repository**, then deploy it as in Steps 1–4 above.
-   Keep this repository as an upstream remote so template updates can be
-   merged in later; put client-specific code only in `/client` and
-   `site.config.ts`.
+1. **Create the client's repository** with the Deploy button, GitHub's "Use
+   this template" or a fork, then follow Steps 1–4 above. Put client-specific
+   code in `/client` and `site.config.ts` where you can, so
+   [template updates](#updating-from-the-template) merge cleanly.
 2. **Choose modules** in `site.config.ts`: switch the blog and portfolio on or
    off and set their titles.
 3. **Set `SITE_URL`** to the client's domain in the Vercel project if it
@@ -141,6 +143,36 @@ Set `ENABLE_EXPERIMENTAL_COREPACK=1` in the Vercel project's environment variabl
    Give them the Editor role where your plan allows, and show them the Help
    tool in the Studio. The Advanced switch only declutters the Studio; it
    doesn't restrict permissions.
+
+## Updating from the template
+
+In the client's repository, with no uncommitted changes:
+
+```bash
+pnpm template:update
+```
+
+This creates a `chore/template-<version>` branch, lists what changed in the template (breaking changes in full), merges it, and rebuilds the lockfile and generated types. It needs `.env.local`, as `pnpm sanity:typegen` does. Then:
+
+1. Check the branch: `pnpm type-check && pnpm lint && pnpm test && pnpm build`.
+2. Follow any breaking changes it listed, such as content that needs migrating.
+3. Merge the branch with a **merge commit**. Squashing or rebasing it makes git forget the update, so the next one conflicts with changes you already have.
+
+**If there are conflicts**, resolve them, `git add` the files and run `pnpm template:update --continue`. Either side will do for `pnpm-lock.yaml`, `sanity.types.ts` and `schema.json`, which are rebuilt. To give up, run `git merge --abort` and delete the branch.
+
+**The first update** links the repository to the template's history, because the Deploy button and "Use this template" copy the files without it. The script finds the template version closest to your first commit and prints its choice. If that's wrong, or an earlier update was squashed, name the last template commit you have: `pnpm template:update --base <commit>`.
+
+**To keep your version of a file** whenever both sides change it, add it to `.gitattributes` with `merge=ours`, as `README.md` is. Changes you make to other template files are kept too, but conflict if the template changes the same lines.
+
+**Dependency updates** arrive with the template. Running Renovate on client repositories as well causes conflicts in `package.json`.
+
+**If the project predates this command**, run the script from the template once:
+
+```bash
+git fetch https://github.com/Tim-W-James/cms-site-builder.git main
+git show FETCH_HEAD:scripts/updateTemplate.mts > .git/updateTemplate.mts
+node .git/updateTemplate.mts
+```
 
 ## Questions and Answers
 

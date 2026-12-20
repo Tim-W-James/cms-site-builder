@@ -9,7 +9,8 @@
     "sanity:typegen": "sanity schema extract --force && sanity typegen generate",
     "start": "next start",
     "type-check": "next typegen && tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "template:update": "node scripts/updateTemplate.mts"
   },
   "dependencies": {
     "@sanity/client": "^8.17.0",

@@ -149,6 +149,10 @@ list known issues.
   [client/README.md](./client/README.md).
 - Branding, theme, contact details and content are all set in the Studio.
 
+To pull later template changes into a client's project, run
+`pnpm template:update`. See
+[Updating from the template](./SANITY.md#updating-from-the-template).
+
 <!-- ### Features
 
 * -->

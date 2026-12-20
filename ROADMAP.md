@@ -43,6 +43,10 @@ Studio. Written for agents and developers picking up the work.
 - Studio copy is plain English for non-technical editors. Every field a client
   sees has a `description`. Australian spelling in prose; platform spelling in
   code.
+- Client projects pull changes from `main` with `pnpm template:update`, so keep
+  `main` releasable. Mark a commit that needs action in client projects (a
+  renamed schema field, environment variable or extension point) with `!`, e.g.
+  `feat!: …`, and say what to do in the commit body; the command prints it.
 - Validation that guides rather than blocks (lengths, missing descriptions)
   uses `.warning()`, not errors.
 
@@ -61,6 +65,7 @@ Resolved with the user on 2026-12-07 unless marked _assumed_.
 | D7  | _Assumed:_ themes are presets by default (colour scheme plus font pairing). Custom colours and fonts are advanced-mode fields. Colour mode is light, dark or system. |
 | D8  | _Assumed:_ fonts come from a curated list declared with `next/font/google` (`preload: false`). Only the selected font downloads. |
 | D9  | _Assumed:_ client-specific code (custom sections, schema extensions) lives in `client/` and is registered through the template's registries, keeping upstream merges clean. |
+| D10 | **Template updates are git merges** run by `pnpm template:update` ([scripts/updateTemplate.mts](scripts/updateTemplate.mts)). It links projects that were copied without history to the template commit they came from, so later updates are ordinary three-way merges. Generated files are rebuilt rather than merged. |
 
 **Out of scope for now:** contact form backend, internationalisation, analytics
 configuration in the CMS.
@@ -469,6 +474,9 @@ Not yet done or not yet verified. Pick these up next.
 - [ ] **Advisory.** `@tailwindcss/typography` pins
   `postcss-selector-parser@6.0.10` (moderate, build time only). Remove the
   pin once upstream updates, or add a pnpm override.
+- [ ] **Content migrations.** D2 assumes no client datasets exist. Once a
+  client is live, a schema change that alters stored content needs a
+  `sanity migration` script that client projects can run after updating.
 - [ ] **Possible enhancements**, each needing a decision first:
   - Blog and portfolio index titles editable in Settings rather than
     `site.config.ts`.

@@ -1,8 +1,9 @@
 # Client-specific code
 
-Code that only one client's site needs lives here, so the rest of the template
-can be merged from upstream without conflicts. Keep template files untouched
-where possible; register client code through the extension points below.
+Code that only one client's site needs lives here, so `pnpm template:update`
+can merge template changes without conflicts. Keep template files untouched
+where possible; register client code through the extension points below. If
+several clients need the same change, make it in the template instead.
 
 ## Adding a section
 
