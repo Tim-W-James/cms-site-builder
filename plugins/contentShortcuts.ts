@@ -23,6 +23,11 @@ export const contentShortcuts: ContentShortcut[] = [
           title: projects.title,
           action: "View and add projects",
         },
+        {
+          typeName: "projectOrder",
+          title: `${projects.title} order`,
+          action: "Choose what comes first",
+        },
       ]
     : []),
   { typeName: "sharedFile", title: "Files", action: "View and add files" },

@@ -2,6 +2,11 @@ import { CogIcon } from "@sanity/icons/Cog";
 import { defineArrayMember, defineField, defineType } from "sanity";
 import { socialPlatforms } from "@/lib/socialPlatforms";
 import { hiddenUnlessAdvanced, isAdvancedMode } from "@/plugins/advancedMode";
+import {
+  addressField,
+  openingHoursField,
+} from "@/schemas/fields/contactFields";
+import { navLink } from "@/schemas/objects/navLink";
 import { searchUpdateNote } from "@/schemas/objects/seo";
 
 export default defineType({
@@ -54,10 +59,19 @@ export default defineType({
       group: "general",
     }),
     defineField({
+      name: "footerLinks",
+      title: "Footer links",
+      description:
+        "Shown at the bottom of every page, e.g. your privacy policy or terms. Create the page first, then add a link to it here.",
+      type: "array",
+      group: "general",
+      of: [navLink],
+    }),
+    defineField({
       name: "isFooterHidden",
       title: "Hide the footer",
       description:
-        "Removes the copyright notice, footer text, contact details and social media links from the bottom of every page.",
+        "Removes the copyright notice, footer text and links, contact details and social media links from the bottom of every page.",
       type: "boolean",
       group: "general",
       initialValue: false,
@@ -87,6 +101,8 @@ export default defineType({
       type: "string",
       group: "contact",
     }),
+    addressField("contact"),
+    openingHoursField("contact"),
     defineField({
       name: "socialLinks",
       title: "Social media",
@@ -107,9 +123,27 @@ export default defineType({
               validation: (rule) => rule.required(),
             }),
             defineField({
+              name: "label",
+              title: "Name",
+              description: 'The text visitors see, e.g. "My podcast".',
+              type: "string",
+              hidden: ({ parent }) => parent?.platform !== "website",
+              validation: (rule) =>
+                rule.custom((value, { parent }) =>
+                  !value &&
+                  typeof parent === "object" &&
+                  parent !== null &&
+                  "platform" in parent &&
+                  parent.platform === "website"
+                    ? "Add the text visitors will see."
+                    : true,
+                ),
+            }),
+            defineField({
               name: "url",
               title: "Profile address",
-              description: "The full address, starting with https://",
+              description:
+                "The full address, starting with https://. For WhatsApp, use https://wa.me/ followed by your number with its country code and no spaces, e.g. https://wa.me/61412345678",
               type: "url",
               validation: (rule) =>
                 rule.required().uri({ scheme: ["http", "https"] }),
@@ -139,13 +173,17 @@ export default defineType({
       name: "ownerType",
       title: "This website is about",
       description:
-        "Helps search engines show the right details about who's behind the website.",
+        "Helps search engines show the right details about who's behind the website. Choose a local business if customers visit you, then add your address and opening hours under Contact & social.",
       type: "string",
       group: "seo",
       options: {
         list: [
           { title: "A person", value: "person" },
           { title: "A business or organisation", value: "organization" },
+          {
+            title: "A local business that customers visit",
+            value: "localBusiness",
+          },
         ],
         layout: "radio",
       },

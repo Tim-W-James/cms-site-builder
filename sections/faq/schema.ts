@@ -1,6 +1,6 @@
 import { HelpCircleIcon } from "@sanity/icons/HelpCircle";
 import { defineArrayMember, defineField, defineType } from "sanity";
-import { headingField, introField, styleField } from "@/sections/fields";
+import { headingField, introField, sharedFields } from "@/sections/fields";
 
 export default defineType({
   name: "faqSection",
@@ -39,7 +39,7 @@ export default defineType({
       ],
       validation: (rule) => rule.min(1),
     }),
-    styleField({ width: "narrow" }),
+    ...sharedFields({ width: "narrow" }),
   ],
   preview: {
     select: { title: "heading", items: "items" },

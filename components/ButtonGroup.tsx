@@ -1,4 +1,4 @@
-import { stegaClean } from "next-sanity";
+import { buttonClassName } from "@/components/buttonClassName";
 import SmartLink from "@/components/SmartLink";
 import { type LinkValue, resolveLink } from "@/lib/link";
 
@@ -8,14 +8,6 @@ type Button = {
   link?: LinkValue | null;
   variant?: string | null;
 };
-
-const baseClassName =
-  "type-button inline-flex items-center justify-center rounded-md px-5 py-2.5 transition-opacity hover:opacity-85";
-
-const variantClassName = (variant: string | null | undefined) =>
-  stegaClean(variant) === "outline"
-    ? "border-2 border-primary text-primary"
-    : "bg-primary text-primary-foreground";
 
 /** A row of buttons, skipping any whose link is incomplete. */
 const ButtonGroup = ({
@@ -37,7 +29,7 @@ const ButtonGroup = ({
     <div className={`flex flex-wrap gap-3 ${className}`}>
       {resolved.map(({ _key, label, to, variant }) => (
         <SmartLink
-          className={`${baseClassName} ${variantClassName(variant)}`}
+          className={`${buttonClassName(variant)} inline-flex items-center justify-center px-5 py-2.5`}
           key={_key}
           to={to}
         >

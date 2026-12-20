@@ -71,6 +71,11 @@
     border-color: var(--theme-border);
   }
 
+  /* Stops the page scrolling behind an enlarged image */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
   body {
     font-weight: var(--type-body-weight, 400);
     text-transform: var(--type-body-case, none);

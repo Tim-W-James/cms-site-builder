@@ -1,6 +1,13 @@
 import { LinkIcon } from "@sanity/icons/Link";
-import { defineField, defineType, type ValidationContext } from "sanity";
+import {
+  defineField,
+  defineType,
+  getPublishedId,
+  type ValidationContext,
+} from "sanity";
+import { publicEnv } from "@/lib/env/public";
 import { type LinkType, linkTypes } from "@/lib/link";
+import { readAnchors, validateSectionLink } from "@/lib/sectionAnchor";
 import { siteConfig } from "@/site.config";
 
 const linkTypeOf = (parent: unknown): unknown =>
@@ -19,6 +26,38 @@ const requiredFor =
   (type: LinkType, message: string) =>
   (value: unknown, { parent }: ValidationContext) =>
     linkTypeOf(parent) === type && !value ? message : true;
+
+const pageIdOf = (parent: unknown) =>
+  typeof parent === "object" &&
+  parent !== null &&
+  "page" in parent &&
+  typeof parent.page === "object" &&
+  parent.page !== null &&
+  "_ref" in parent.page
+    ? parent.page._ref
+    : undefined;
+
+const sectionsQuery = "*[_id == $pageId][0].sections[]{anchor}";
+
+/** Checks the linked page, including its unpublished changes, for the section. */
+const checkSection = async (
+  section: string | undefined,
+  { parent, document, getClient }: ValidationContext,
+) => {
+  const pageId = pageIdOf(parent);
+  if (!(section && pageId) || linkTypeOf(parent) !== "page") {
+    return true;
+  }
+  const isSamePage = document && getPublishedId(document._id) === pageId;
+  const sections = isSamePage
+    ? document.sections
+    : await getClient({ apiVersion: publicEnv.apiVersion }).fetch<unknown>(
+        sectionsQuery,
+        { pageId },
+        { perspective: "drafts" },
+      );
+  return validateSectionLink(section, readAnchors(sections));
+};
 
 const linkTypeTitles: ReadonlyMap<unknown, string> = new Map(
   linkTypes.map(({ title, value }) => [value, title]),
@@ -63,6 +102,15 @@ export default defineType({
         rule.custom(requiredFor("page", "Choose a page to link to.")),
     }),
     defineField({
+      name: "section",
+      title: "Section",
+      description:
+        'Optional. To go straight to part of that page, enter the section\'s Link name, e.g. "pricing".',
+      type: "string",
+      hidden: onlyFor("page"),
+      validation: (rule) => rule.custom(checkSection).warning(),
+    }),
+    defineField({
       name: "url",
       title: "Website address",
       description: "The full address, starting with https://",
@@ -85,11 +133,13 @@ export default defineType({
     defineField({
       name: "file",
       title: "File",
-      description: "Visitors can open or download this file.",
-      type: "file",
+      description:
+        "Choose a file from Files, or create one here. The link keeps working when you replace the file. It appears once the file is published.",
+      type: "reference",
+      to: [{ type: "sharedFile" }],
       hidden: onlyFor("file"),
       validation: (rule) =>
-        rule.custom(requiredFor("file", "Upload a file to link to.")),
+        rule.custom(requiredFor("file", "Choose a file to link to.")),
     }),
     defineField({
       name: "email",
@@ -116,7 +166,7 @@ export default defineType({
       type: "type",
       pageTitle: "page.title",
       url: "url",
-      fileName: "file.asset.originalFilename",
+      fileName: "file.title",
       email: "email",
       phone: "phone",
     },

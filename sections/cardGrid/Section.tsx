@@ -1,3 +1,4 @@
+import { stegaClean } from "next-sanity";
 import ContentCard from "@/components/ContentCard";
 import Prose from "@/components/portableText/Prose";
 import { formatDate } from "@/lib/date";
@@ -17,14 +18,21 @@ const itemTarget = ({ _type, path }: Item): LinkTarget | null => {
   return href ? { kind: "internal", href } : null;
 };
 
-/** Cards written by the editor, or the latest blog posts or projects. */
+/** Cards written by the editor, or blog posts or projects. */
 const CardGridSection = ({ section }: SectionProps<"cardGridSection">) => {
-  const items = section.items?.slice(0, section.count ?? 3) ?? [];
+  // Only set when showing posts or projects, even if there are none yet
+  const items =
+    stegaClean(section.source) === "chosen"
+      ? section.items
+      : section.items?.slice(0, section.count ?? 3);
   return (
     <SectionShell style={section.style}>
       <SectionHeading heading={section.heading} intro={section.intro} />
+      {items?.length === 0 ? (
+        <p className="text-muted-foreground">Nothing here yet.</p>
+      ) : null}
       <div className={`grid gap-6 ${gridColumnsClassName(section.columns)}`}>
-        {items.length > 0
+        {items
           ? items.map((item) => (
               <ContentCard
                 image={item.coverImage}

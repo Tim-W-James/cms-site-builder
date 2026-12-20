@@ -6,6 +6,7 @@ import navigation from "@/schemas/documents/navigation";
 import page from "@/schemas/documents/page";
 import post from "@/schemas/documents/post";
 import project from "@/schemas/documents/project";
+import projectOrder from "@/schemas/documents/projectOrder";
 import redirect from "@/schemas/documents/redirect";
 import settings from "@/schemas/documents/settings";
 import sharedFile from "@/schemas/documents/sharedFile";
@@ -22,6 +23,7 @@ import { sectionSchemaTypes } from "@/sections/schemaTypes";
 /** Document types with exactly one document, whose id is the type name. */
 export const singletonTypeNames = [
   "home",
+  "projectOrder",
   "navigation",
   "announcement",
   "branding",
@@ -33,6 +35,7 @@ export const schemaTypes = [
   page,
   post,
   project,
+  projectOrder,
   navigation,
   announcement,
   branding,

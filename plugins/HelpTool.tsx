@@ -1,6 +1,7 @@
 import { Box, Card, Container, Heading, Stack, Text } from "@sanity/ui";
 import type { ReactNode } from "react";
 import { searchUpdateNote } from "@/schemas/objects/seo";
+import { siteConfig } from "@/site.config";
 
 const Section = ({
   title,
@@ -81,6 +82,62 @@ const HelpTool = () => (
           </Stack>
         </Section>
 
+        {siteConfig.modules.projects.enabled ? (
+          <Section title="Choosing which projects come first">
+            <Paragraph>
+              Open <strong>{siteConfig.modules.projects.title} order</strong>,
+              add the projects you want at the top and drag them into place. The
+              rest follow, newest first.
+            </Paragraph>
+            <Paragraph>
+              To feature particular projects or blog posts on a page, add a{" "}
+              <strong>Cards</strong> section and choose{" "}
+              <strong>Posts and projects I choose</strong>.
+            </Paragraph>
+          </Section>
+        ) : null}
+
+        <Section title="Hiding part of a page">
+          <Paragraph>
+            To take a section off a page for a while, open it, turn on{" "}
+            <strong>Hide this section</strong> and publish. Its content stays in
+            the Studio, ready to show again.
+          </Paragraph>
+        </Section>
+
+        <Section title="Linking to part of a page">
+          <Paragraph>
+            Open the section you want to link to and fill in its{" "}
+            <strong>Link name</strong>, e.g. "pricing". Then add a link to the
+            page in the menu, a button or text, and enter the same name under{" "}
+            <strong>Section</strong>. This suits one-page websites, where the
+            menu moves visitors down the page.
+          </Paragraph>
+        </Section>
+
+        <Section title="Maps, forms and bookings">
+          <Paragraph>
+            Add a <strong>Map, form or booking</strong> section to show
+            something from another service. Set it up there first, e.g. a
+            contact form in Google Forms or Tally, then paste its link into the
+            section. Replies and bookings go to that service, not to this
+            website.
+          </Paragraph>
+          <Paragraph>
+            For Google Maps, find your place, choose Share, then{" "}
+            <strong>Embed a map</strong>, and paste the HTML it gives you.
+          </Paragraph>
+        </Section>
+
+        <Section title="Contact details and footer">
+          <Paragraph>
+            Add your email, phone, address, opening hours and social media in{" "}
+            <strong>Settings</strong>, under Contact & social. Links for the
+            bottom of every page, such as a privacy policy, are there too, under
+            General.
+          </Paragraph>
+        </Section>
+
         <Section title="Colours and fonts">
           <Paragraph>
             Choose a theme in <strong>Branding</strong>. To change parts of it,
@@ -135,10 +192,10 @@ const HelpTool = () => (
 
         <Section title="Sharing files">
           <Paragraph>
-            Replacing an uploaded file gives it a new web address. For a file
-            you share elsewhere, such as a CV linked from LinkedIn, add it under{" "}
-            <strong>Files</strong> instead. Its address stays the same however
-            many times you replace the file.
+            Keep files you link to, such as a CV or price list, under{" "}
+            <strong>Files</strong>. Each has a web address that stays the same
+            however many times you replace the file, so links from your menu,
+            your pages and other websites like LinkedIn keep working.
           </Paragraph>
         </Section>
 

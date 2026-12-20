@@ -32,12 +32,15 @@ export const slugify = (title: string) =>
     .slice(0, maxPathLength)
     .replace(edgeHyphens, "");
 
+/** Whether text can be used in a web address as it is, e.g. "about-us". */
+export const isPathSegment = (value: string) => pathPattern.test(value);
+
 /** Returns `true` for a valid page path, otherwise a message for editors. */
 export const validatePagePath = (path: string | undefined): true | string => {
   if (!path) {
     return "Add a path so the page has a web address.";
   }
-  if (!pathPattern.test(path)) {
+  if (!isPathSegment(path)) {
     return "Use only lowercase letters, numbers and single hyphens, e.g. about-us.";
   }
   if (reservedPathSet.has(path)) {

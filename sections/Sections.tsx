@@ -1,13 +1,18 @@
+import { stegaClean } from "next-sanity";
 import type { ComponentType } from "react";
 import { clientSectionComponents } from "@/client/sections/components";
 import type { Section } from "@/lib/sanity/queries";
 import CallToActionSection from "@/sections/callToAction/Section";
 import CardGridSection from "@/sections/cardGrid/Section";
 import ContactSection from "@/sections/contact/Section";
+import EmbedSection from "@/sections/embed/Section";
 import FaqSection from "@/sections/faq/Section";
 import GallerySection from "@/sections/gallery/Section";
 import HeroSection from "@/sections/hero/Section";
 import ImageTextSection from "@/sections/imageText/Section";
+import LogosSection from "@/sections/logos/Section";
+import PriceListSection from "@/sections/priceList/Section";
+import PricingSection from "@/sections/pricing/Section";
 import RichTextSection from "@/sections/richText/Section";
 import TestimonialsSection from "@/sections/testimonials/Section";
 import TimelineSection from "@/sections/timeline/Section";
@@ -28,10 +33,14 @@ const sectionComponents: {
   callToActionSection: CallToActionSection,
   gallerySection: GallerySection,
   testimonialsSection: TestimonialsSection,
+  logosSection: LogosSection,
+  pricingSection: PricingSection,
+  priceListSection: PriceListSection,
   faqSection: FaqSection,
   videoSection: VideoSection,
   timelineSection: TimelineSection,
   contactSection: ContactSection,
+  embedSection: EmbedSection,
   ...clientSectionComponents,
 };
 
@@ -41,7 +50,10 @@ const SectionView = <T extends SectionType>({
 }: SectionProps<T> & { section: { _type: T } }) => {
   const Component: ComponentType<SectionProps<T>> =
     sectionComponents[section._type];
-  return <Component isFirst={isFirst} section={section} />;
+  const content = <Component isFirst={isFirst} section={section} />;
+  // Client sections may not have a link name
+  const anchor = "anchor" in section ? stegaClean(section.anchor) : null;
+  return anchor ? <div id={anchor}>{content}</div> : content;
 };
 
 /** Renders a page's sections in order. */

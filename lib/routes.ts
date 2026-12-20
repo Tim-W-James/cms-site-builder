@@ -6,7 +6,13 @@ const routePrefixes: Record<string, string> = {
 };
 
 export const blogIndexHref = "/blog";
+export const blogPageHref = (page: number) =>
+  page === 1 ? blogIndexHref : `/blog/page/${page}`;
+export const blogTagHref = (slug: string) => `/blog/tags/${slug}`;
 export const projectsIndexHref = "/projects";
+
+/** The address of a file managed under Files, which survives replacing it. */
+export const fileHref = (name: string) => `/files/${name}`;
 
 /**
  * The website address of a document, e.g. `/blog/hello` for a post, or

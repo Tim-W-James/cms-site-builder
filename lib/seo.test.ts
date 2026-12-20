@@ -115,6 +115,56 @@ describe("homeJsonLd", () => {
   });
 });
 
+describe("homeJsonLd for a local business", () => {
+  const owner = {
+    name: "Acme Cafe",
+    address: { street: "12 High Street", city: "Newtown", country: null },
+    openingHours: [
+      { _key: "a", days: ["Saturday"], opens: "09:00", closes: "12:00" },
+      { _key: "b", days: ["Sunday"], opens: "09:00", closes: null },
+    ],
+    profileUrls: [],
+  };
+
+  it("includes the address and finished opening hours", () => {
+    const data = homeJsonLd({
+      siteUrl: "https://acme.com",
+      siteName: "Acme Cafe",
+      owner: { ...owner, type: "localBusiness" },
+    });
+
+    expect(data["@graph"][1]).toStrictEqual({
+      "@type": "LocalBusiness",
+      "@id": "https://acme.com/#owner",
+      name: "Acme Cafe",
+      url: "https://acme.com/",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "12 High Street",
+        addressLocality: "Newtown",
+      },
+      openingHoursSpecification: [
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Saturday"],
+          opens: "09:00",
+          closes: "12:00",
+        },
+      ],
+    });
+  });
+
+  it("leaves opening hours out for other organisations", () => {
+    const data = homeJsonLd({
+      siteUrl: "https://acme.com",
+      siteName: "Acme Cafe",
+      owner: { ...owner, type: "organization" },
+    });
+
+    expect(data["@graph"][1]).not.toHaveProperty("openingHoursSpecification");
+  });
+});
+
 describe("breadcrumbJsonLd", () => {
   it("lists the home page then each crumb", () => {
     expect(

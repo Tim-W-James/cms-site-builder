@@ -1,6 +1,6 @@
 import { SparklesIcon } from "@sanity/icons/Sparkles";
 import { defineField, defineType } from "sanity";
-import { buttonsField, styleField } from "@/sections/fields";
+import { buttonsField, sharedFields } from "@/sections/fields";
 
 export default defineType({
   name: "callToActionSection",
@@ -19,7 +19,7 @@ export default defineType({
     }),
     defineField({ name: "text", title: "Text", type: "simpleText" }),
     buttonsField(),
-    styleField({ background: "primary", width: "narrow" }),
+    ...sharedFields({ background: "primary", width: "narrow" }),
   ],
   preview: {
     select: { title: "heading" },

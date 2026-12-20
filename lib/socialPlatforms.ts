@@ -9,6 +9,14 @@ export const socialPlatforms = [
   { title: "X (Twitter)", value: "x" },
   { title: "Bluesky", value: "bluesky" },
   { title: "Mastodon", value: "mastodon" },
+  { title: "Threads", value: "threads" },
+  { title: "WhatsApp", value: "whatsapp" },
+  { title: "Pinterest", value: "pinterest" },
+  { title: "Behance", value: "behance" },
+  { title: "Dribbble", value: "dribbble" },
+  { title: "Vimeo", value: "vimeo" },
+  { title: "Spotify", value: "spotify" },
+  { title: "SoundCloud", value: "soundcloud" },
   { title: "Other website", value: "website" },
 ] as const;
 

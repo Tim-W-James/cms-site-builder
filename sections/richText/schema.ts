@@ -1,6 +1,6 @@
 import { TextIcon } from "@sanity/icons/Text";
 import { defineField, defineType } from "sanity";
-import { styleField } from "@/sections/fields";
+import { sharedFields } from "@/sections/fields";
 
 type PreviewBlock = { _type?: string; children?: { text?: string }[] };
 
@@ -14,7 +14,8 @@ const firstText = (content: PreviewBlock[] | undefined) =>
 export default defineType({
   name: "richTextSection",
   title: "Text",
-  description: "Paragraphs, headings, links, images and files.",
+  description:
+    "Paragraphs, headings, links, images, galleries, videos and files.",
   type: "object",
   icon: TextIcon,
   fields: [
@@ -23,7 +24,7 @@ export default defineType({
       title: "Content",
       type: "richText",
     }),
-    styleField({ width: "narrow" }),
+    ...sharedFields({ width: "narrow" }),
   ],
   preview: {
     select: { content: "content" },

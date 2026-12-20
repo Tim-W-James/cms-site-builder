@@ -1,8 +1,11 @@
 import { DocumentPdfIcon } from "@sanity/icons/DocumentPdf";
 import { ImageIcon } from "@sanity/icons/Image";
+import { ImagesIcon } from "@sanity/icons/Images";
+import { PlayIcon } from "@sanity/icons/Play";
 import { defineArrayMember, defineField, defineType } from "sanity";
+import { galleryFields, videoFields } from "@/schemas/fields/mediaFields";
 
-/** Rich text with headings, links, images and files, used inside sections. */
+/** Rich text with headings, links and media, used for text sections, posts and projects. */
 export default defineType({
   name: "richText",
   title: "Rich text",
@@ -92,6 +95,29 @@ export default defineType({
       preview: {
         select: { title: "alt", subtitle: "caption", media: "image" },
       },
+    }),
+    defineArrayMember({
+      name: "galleryBlock",
+      title: "Gallery",
+      type: "object",
+      icon: ImagesIcon,
+      fields: galleryFields(),
+      preview: {
+        select: { images: "images", media: "images.0" },
+        prepare: ({ images, media }) => ({
+          title: "Gallery",
+          subtitle: `${Array.isArray(images) ? images.length : 0} images`,
+          media,
+        }),
+      },
+    }),
+    defineArrayMember({
+      name: "videoBlock",
+      title: "Video",
+      type: "object",
+      icon: PlayIcon,
+      fields: videoFields(),
+      preview: { select: { title: "title", subtitle: "url" } },
     }),
     defineArrayMember({
       name: "fileBlock",

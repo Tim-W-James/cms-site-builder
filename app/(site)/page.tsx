@@ -27,7 +27,7 @@ const HomePage = async () => {
     fetchBranding(),
   ]);
   const siteName = settings.title ?? "Title";
-  const isOrganization = settings.ownerType === "organization";
+  const ownerType = settings.ownerType ?? "person";
   return (
     <>
       <JsonLd
@@ -36,13 +36,16 @@ const HomePage = async () => {
           siteName,
           description: settings.description,
           owner: {
-            type: isOrganization ? "organization" : "person",
+            type: ownerType,
             name: settings.ownerName ?? siteName,
             email: settings.email,
             phone: settings.phone,
-            logoUrl: isOrganization
-              ? imageUrl(branding.logo, logoWidth)
-              : undefined,
+            address: settings.address,
+            openingHours: settings.openingHours,
+            logoUrl:
+              ownerType === "person"
+                ? undefined
+                : imageUrl(branding.logo, logoWidth),
             profileUrls: (settings.socialLinks ?? []).flatMap(({ url }) =>
               url ? [url] : [],
             ),

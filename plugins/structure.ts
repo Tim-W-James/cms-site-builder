@@ -13,6 +13,7 @@ const listedTypeNames = new Set([
   "sharedFile",
   "post",
   "project",
+  "projectOrder",
 ]);
 
 const { blog, projects } = siteConfig.modules;
@@ -31,7 +32,10 @@ export const structure: StructureResolver = (S) =>
         ? [S.documentTypeListItem("post").title(blog.title)]
         : []),
       ...(projects.enabled
-        ? [S.documentTypeListItem("project").title(projects.title)]
+        ? [
+            S.documentTypeListItem("project").title(projects.title),
+            S.listItem().singleton("projectOrder"),
+          ]
         : []),
       S.documentTypeListItem("sharedFile").title("Files"),
       S.divider(),

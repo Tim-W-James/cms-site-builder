@@ -1,6 +1,6 @@
 import { SplitVerticalIcon } from "@sanity/icons/SplitVertical";
 import { defineField, defineType } from "sanity";
-import { buttonsField, headingField, styleField } from "@/sections/fields";
+import { buttonsField, headingField, sharedFields } from "@/sections/fields";
 
 export default defineType({
   name: "imageTextSection",
@@ -37,7 +37,7 @@ export default defineType({
       initialValue: "left",
     }),
     buttonsField(),
-    styleField(),
+    ...sharedFields(),
   ],
   preview: {
     select: { title: "heading", media: "image" },

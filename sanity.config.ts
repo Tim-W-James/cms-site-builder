@@ -35,7 +35,7 @@ const isAdvanced = isAdvancedMode();
 const hiddenTemplateIds: ReadonlySet<string> = new Set([
   ...(isAdvanced ? [] : ["redirect"]),
   ...(siteConfig.modules.blog.enabled ? [] : ["post"]),
-  ...(siteConfig.modules.projects.enabled ? [] : ["project"]),
+  ...(siteConfig.modules.projects.enabled ? [] : ["project", "projectOrder"]),
 ]);
 
 export default defineConfig({

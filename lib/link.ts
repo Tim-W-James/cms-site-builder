@@ -1,6 +1,10 @@
 import { stegaClean } from "@sanity/client/stega";
-import { blogIndexHref, documentHref, projectsIndexHref } from "@/lib/routes";
-import { resolveFileAsset } from "@/lib/sanity/fileUrl";
+import {
+  blogIndexHref,
+  documentHref,
+  fileHref,
+  projectsIndexHref,
+} from "@/lib/routes";
 
 /** What a `link` can point to, in the order editors see the options. */
 export const linkTypes = [
@@ -19,10 +23,13 @@ export type LinkType = (typeof linkTypes)[number]["value"];
 export type LinkValue = {
   type?: string | null;
   page?: { _type: string; path?: string | null } | null;
+  /** The link name of a section on the page. */
+  section?: string | null;
   url?: string | null;
   email?: string | null;
   phone?: string | null;
-  file?: { asset?: { _ref: string } | null } | null;
+  /** The name of a document under Files. */
+  fileName?: string | null;
   openInNewTab?: boolean | null;
 };
 
@@ -49,12 +56,14 @@ export const resolveLink = (
     return null;
   }
 
-  const { type, page, url, email, phone, file, openInNewTab } =
+  const { type, page, section, url, email, phone, fileName, openInNewTab } =
     stegaClean(link);
   switch (type) {
     case "page": {
       const href = page ? documentHref(page._type, page.path) : undefined;
-      return href ? { kind: "internal", href } : null;
+      return href
+        ? { kind: "internal", href: section ? `${href}#${section}` : href }
+        : null;
     }
     case "blog":
       return { kind: "internal", href: blogIndexHref };
@@ -69,9 +78,8 @@ export const resolveLink = (
         ? external(`tel:${phone.replace(phoneSeparators, "")}`)
         : null;
     case "file":
-      return file?.asset?._ref
-        ? external(resolveFileAsset(file.asset._ref).url)
-        : null;
+      // Not "internal", as it leads to a download rather than a page
+      return fileName ? external(fileHref(fileName)) : null;
     default:
       return null;
   }

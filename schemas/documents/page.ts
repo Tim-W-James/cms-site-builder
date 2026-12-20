@@ -4,7 +4,7 @@ import { publicEnv } from "@/lib/env/public";
 import { pathField } from "@/schemas/fields/pathField";
 import { sectionsField } from "@/sections/schemaTypes";
 
-const menuReferenceCountQuery = `count(*[_type == "navigation" && references($id)])`;
+const linkCountQuery = `count(*[_type in ["navigation", "settings"] && references($id)])`;
 
 export default defineType({
   name: "page",
@@ -41,14 +41,14 @@ export default defineType({
         if (!document?._id) {
           return true;
         }
-        const menuReferenceCount = await context
+        const linkCount = await context
           .getClient({ apiVersion: publicEnv.apiVersion })
-          .fetch<number>(menuReferenceCountQuery, {
+          .fetch<number>(linkCountQuery, {
             id: getPublishedId(document._id),
           });
-        return menuReferenceCount > 0
+        return linkCount > 0
           ? true
-          : "This page isn't in the menu, so visitors can only reach it through links on other pages. Add it under Menu if it should appear there.";
+          : "This page isn't in the menu or footer, so visitors can only reach it through links on other pages. Add it under Menu if it should appear there.";
       })
       .warning(),
   preview: {

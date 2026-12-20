@@ -1,6 +1,6 @@
 import { StarIcon } from "@sanity/icons/Star";
 import { defineField, defineType } from "sanity";
-import { buttonsField, styleField } from "@/sections/fields";
+import { buttonsField, sharedFields } from "@/sections/fields";
 
 export const heroLayouts = [
   { title: "Text beside image", value: "split" },
@@ -57,7 +57,7 @@ export default defineType({
       initialValue: false,
       hidden: ({ parent }) => parent?.layout !== "overlay",
     }),
-    styleField(),
+    ...sharedFields(),
   ],
   preview: {
     select: { title: "heading", media: "image" },

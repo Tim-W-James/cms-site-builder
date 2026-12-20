@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField } from "sanity";
+import { readAnchors, validateAnchor } from "@/lib/sectionAnchor";
 
 /** Optional heading shown above a section's content. */
 export const headingField = (description?: string) =>
@@ -29,8 +30,33 @@ export const buttonsField = () =>
     validation: (rule) => rule.max(2),
   });
 
-/** Background and width options shared by every section. */
-export const styleField = (
+/** Names a section so links can go straight to it; becomes its `id` on the page. */
+const anchorField = () =>
+  defineField({
+    name: "anchor",
+    title: "Link name",
+    description:
+      'Optional. A short name such as "pricing", so the menu, buttons and other links can go straight to this section. Changing it breaks links that use it.',
+    type: "string",
+    validation: (rule) =>
+      rule.custom((value, { document }) =>
+        validateAnchor(value, readAnchors(document?.sections)),
+      ),
+  });
+
+/** Takes a section off the page without losing its content. */
+const hiddenField = () =>
+  defineField({
+    name: "isHidden",
+    title: "Hide this section",
+    description:
+      "Takes it off the page but keeps it here for later. Publish after changing this. Links to it go to the top of the page instead.",
+    type: "boolean",
+    initialValue: false,
+  });
+
+/** Background and width options. */
+const styleField = (
   initialValue?: Partial<Record<"background" | "width", string>>,
 ) =>
   defineField({
@@ -39,6 +65,16 @@ export const styleField = (
     type: "sectionStyle",
     initialValue,
   });
+
+/**
+ * Options every section has, for the end of its `fields`: a link name, hiding
+ * and appearance. Pass the section's usual background or width.
+ */
+export const sharedFields = (style?: Parameters<typeof styleField>[0]) => [
+  anchorField(),
+  hiddenField(),
+  styleField(style),
+];
 
 /** A column-count choice for grid sections. */
 export const columnsField = () =>

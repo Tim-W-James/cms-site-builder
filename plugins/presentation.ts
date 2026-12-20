@@ -25,6 +25,7 @@ export const presentation = () =>
           route: "/blog/:slug",
           filter: `_type == "post" && path.current == $slug`,
         },
+        { route: "/projects", type: "projectOrder" },
         {
           route: "/projects/:slug",
           filter: `_type == "project" && path.current == $slug`,
@@ -74,6 +75,9 @@ export const presentation = () =>
                   ],
                 }
               : null,
+        }),
+        projectOrder: defineLocations({
+          locations: [{ title: "Portfolio", href: "/projects" }],
         }),
         navigation: defineLocations({
           message: "The menu is displayed on every page",

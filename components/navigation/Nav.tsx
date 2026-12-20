@@ -137,6 +137,8 @@ const Navigation = ({
             <NavEntryList
               dropdownClassName={classNames.dropdown}
               entries={entries}
+              // Links to a section of this page don't change the pathname
+              onLinkClick={() => setMenuOpenedAt(null)}
               pathname={pathname}
             />
           </ul>

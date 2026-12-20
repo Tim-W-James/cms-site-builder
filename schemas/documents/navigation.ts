@@ -8,6 +8,22 @@ import {
 } from "sanity";
 import { iconField, navLink } from "@/schemas/objects/navLink";
 
+/** A link directly in the menu, which can stand out as a button. */
+const menuLink = defineArrayMember({
+  ...navLink,
+  fields: [
+    ...navLink.fields,
+    defineField({
+      name: "isButton",
+      title: "Show as a button",
+      description:
+        'Makes one important link stand out, e.g. "Book now". Tab bars show it like any other link.',
+      type: "boolean",
+      initialValue: false,
+    }),
+  ],
+});
+
 const navGroup = defineArrayMember({
   name: "navGroup",
   title: "Dropdown",
@@ -84,7 +100,7 @@ export default defineType({
       description:
         "Shown in this order; drag to reorder. Add a Link for a single page, or a Dropdown to group several. Tip: start with a link to your Home Page.",
       type: "array",
-      of: [navLink, navGroup],
+      of: [menuLink, navGroup],
     }),
     defineField({
       name: "layout",
@@ -133,7 +149,7 @@ export default defineType({
     defineField({
       name: "hasContactLinks",
       title: "Include contact details and social media",
-      description: "Adds the email, phone and profiles from Settings.",
+      description: "Adds the email, phone, address and profiles from Settings.",
       type: "boolean",
       fieldset: "topLinks",
       initialValue: false,

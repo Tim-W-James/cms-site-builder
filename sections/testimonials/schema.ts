@@ -1,6 +1,6 @@
 import { BlockquoteIcon } from "@sanity/icons/Blockquote";
 import { defineArrayMember, defineField, defineType } from "sanity";
-import { headingField, styleField } from "@/sections/fields";
+import { headingField, sharedFields } from "@/sections/fields";
 
 export default defineType({
   name: "testimonialsSection",
@@ -53,7 +53,7 @@ export default defineType({
       ],
       validation: (rule) => rule.min(1),
     }),
-    styleField(),
+    ...sharedFields(),
   ],
   preview: {
     select: { title: "heading", testimonials: "testimonials" },

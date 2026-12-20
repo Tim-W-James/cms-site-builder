@@ -1,11 +1,16 @@
+import { stegaClean } from "next-sanity";
 import SmartLink from "@/components/SmartLink";
 import { toContactLinks } from "@/lib/contactLinks";
+import { formatOpeningHours } from "@/lib/openingHours";
 import SectionHeading from "@/sections/SectionHeading";
 import SectionShell from "@/sections/SectionShell";
 import type { SectionProps } from "@/sections/types";
 
 const ContactSection = ({ section }: SectionProps<"contactSection">) => {
   const links = section.contact ? toContactLinks(section.contact) : [];
+  const openingHours = formatOpeningHours(
+    stegaClean(section.contact?.openingHours),
+  );
   return (
     <SectionShell className="text-center" style={section.style}>
       <SectionHeading heading={section.heading} intro={section.intro} />
@@ -19,12 +24,25 @@ const ContactSection = ({ section }: SectionProps<"contactSection">) => {
             </li>
           ))}
         </ul>
-      ) : (
+      ) : null}
+      {openingHours.length > 0 ? (
+        <div className="mt-8">
+          <h3 className="type-subheading">Opening hours</h3>
+          <dl className="mt-3 inline-grid grid-cols-[auto_auto] gap-x-6 gap-y-1 text-left">
+            {openingHours.map(({ key, days, hours }) => (
+              <div className="contents" key={key}>
+                <dt>{days}</dt>
+                <dd className="text-muted-foreground">{hours}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ) : null}
+      {links.length === 0 && openingHours.length === 0 ? (
         <p className="text-muted-foreground">
-          Add an email address, phone number or social media links in Settings
-          to show them here.
+          Add contact details in Settings to show them here.
         </p>
-      )}
+      ) : null}
     </SectionShell>
   );
 };

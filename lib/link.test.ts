@@ -14,6 +14,20 @@ describe("resolveLink", () => {
       { kind: "internal", href: "/about-us" },
     ],
     [
+      "a section of a page",
+      {
+        type: "page",
+        page: { _type: "page", path: "about-us" },
+        section: "team",
+      },
+      { kind: "internal", href: "/about-us#team" },
+    ],
+    [
+      "a section of the home page",
+      { type: "page", page: { _type: "home" }, section: "pricing" },
+      { kind: "internal", href: "/#pricing" },
+    ],
+    [
       "a blog post",
       { type: "page", page: { _type: "post", path: "hello" } },
       { kind: "internal", href: "/blog/hello" },
@@ -49,10 +63,10 @@ describe("resolveLink", () => {
     ],
     [
       "a file",
-      { type: "file", file: { asset: { _ref: "file-abc123-pdf" } } },
+      { type: "file", fileName: "cv" },
       {
         kind: "external",
-        href: "https://cdn.sanity.io/files/test-project/test-dataset/abc123.pdf",
+        href: "/files/cv",
         openInNewTab: false,
       },
     ],
@@ -65,6 +79,7 @@ describe("resolveLink", () => {
     ["a page without a path", { type: "page", page: { _type: "page" } }],
     ["a deleted page", { type: "page", page: null }],
     ["a URL link without a URL", { type: "url" }],
+    ["a file that isn't published", { type: "file", fileName: null }],
     ["an unknown type", { type: "fax" }],
   ])("returns null for %s", (_, link) => {
     expect(resolveLink(link)).toBeNull();

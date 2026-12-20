@@ -1,9 +1,21 @@
+import { type Address, formatAddress } from "@/lib/address";
+import { completeOpeningHours, type OpeningHours } from "@/lib/openingHours";
+
+const ownerSchemaTypes = {
+  person: "Person",
+  organization: "Organization",
+  localBusiness: "LocalBusiness",
+} as const;
+
 export type SiteOwner = {
-  type: "person" | "organization";
+  type: keyof typeof ownerSchemaTypes;
   name: string;
   email?: string | null;
   phone?: string | null;
-  /** Organisations only. */
+  address?: Address | null;
+  /** Local businesses only. */
+  openingHours?: OpeningHours[] | null;
+  /** Organisations and local businesses only. */
   logoUrl?: string;
   profileUrls: string[];
 };
@@ -18,6 +30,28 @@ const withoutEmpty = (value: Record<string, unknown>) =>
         !(Array.isArray(entry) && entry.length === 0),
     ),
   );
+
+const postalAddress = (address: Address | null | undefined) =>
+  address && formatAddress(address)
+    ? withoutEmpty({
+        "@type": "PostalAddress",
+        streetAddress: address.street,
+        addressLocality: address.city,
+        addressRegion: address.state,
+        postalCode: address.postcode,
+        addressCountry: address.country,
+      })
+    : undefined;
+
+const openingHoursSpecification = (
+  openingHours: OpeningHours[] | null | undefined,
+) =>
+  completeOpeningHours(openingHours).map(({ days, opens, closes }) => ({
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: days,
+    opens,
+    closes,
+  }));
 
 /**
  * Structured data for the home page: the website and the person or
@@ -47,12 +81,18 @@ export const homeJsonLd = ({
         publisher: { "@id": ownerId },
       }),
       withoutEmpty({
-        "@type": owner.type === "person" ? "Person" : "Organization",
+        "@type": ownerSchemaTypes[owner.type],
         "@id": ownerId,
         name: owner.name,
         url: `${siteUrl}/`,
         email: owner.email,
         telephone: owner.phone,
+        address: postalAddress(owner.address),
+        // Only places have opening hours in schema.org
+        openingHoursSpecification:
+          owner.type === "localBusiness"
+            ? openingHoursSpecification(owner.openingHours)
+            : undefined,
         logo: owner.logoUrl,
         sameAs: owner.profileUrls,
       }),

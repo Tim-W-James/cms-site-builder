@@ -9,10 +9,11 @@ import {
 const pageLink = (path: string | null) => ({
   type: "page" as const,
   page: { _type: "page" as const, title: null, path },
+  section: null,
   url: null,
   email: null,
   phone: null,
-  file: null,
+  fileName: null,
   openInNewTab: null,
 });
 
@@ -25,6 +26,7 @@ describe("toNavEntries", () => {
           _type: "navLink",
           label: "About",
           icon: "user",
+          isButton: true,
           link: pageLink("about"),
         },
         {
@@ -47,6 +49,7 @@ describe("toNavEntries", () => {
     expect(entries).toStrictEqual([
       {
         kind: "link",
+        isButton: true,
         key: "a",
         label: "About",
         icon: "user",
@@ -77,6 +80,7 @@ describe("toNavEntries", () => {
           _type: "navLink",
           label: "Draft",
           icon: null,
+          isButton: null,
           link: pageLink(null),
         },
         {
@@ -145,6 +149,7 @@ describe("toTopLinks", () => {
 describe("toTabs", () => {
   const link = (key: string): NavEntry => ({
     kind: "link",
+    isButton: false,
     key,
     label: key,
     icon: null,

@@ -10,9 +10,14 @@ The Studio connects to Sanity Content Lake, which provides hosted content APIs w
 
 - A performant, static site with editable pages, a menu, and site settings
 - A choice of menu layouts, including a side menu and one over the opening banner, with an optional sticky menu, app-style tab bar on phones, icons and quick links above the menu. The footer can be sticky too, and either can be hidden
+- Sections that can be hidden without deleting them, and menu links that can stand out as buttons
+- Links straight to a section of a page, for one-page sites, and footer links for pages such as a privacy policy
+- Contact details in one place: email, phone, address (linked to a map), opening hours and social media
 - An announcement bar for promotions and notices, with optional start and end times
-- A page builder with 11 sections (banner, text, image with text, cards, call to action, gallery, testimonials, questions and answers, video, timeline, contact)
-- Optional blog (with RSS) and portfolio modules
+- A page builder with 15 sections (banner, text, image with text, cards, call to action, gallery, testimonials, logos, packages, price list, questions and answers, video, timeline, contact, and a map, form or booking calendar from another service)
+- Visitor numbers and page speed through Vercel Web Analytics and Speed Insights, without cookies; editors' previews aren't counted
+- Galleries that enlarge when clicked, and videos, also within text, blog posts and projects
+- Optional blog (with topics, pages and RSS) and portfolio modules, with control over which projects come first and cards for featured posts and projects
 - Theming from the Studio: 8 accessible presets, light/dark/system colour modes with an optional switch for visitors, custom colours for each mode, and custom fonts, weights, sizes and spacing for each kind of text
 - An embedded authoring environment at `yoursite.com/studio`, simplified for non-technical editors with an "Advanced" switch for everything else
 - Live previews of draft content with click-to-edit overlays in the Presentation tool
@@ -135,13 +140,18 @@ Set `ENABLE_EXPERIMENTAL_COREPACK=1` in the Vercel project's environment variabl
    the site open can stay stale, which clients experience as "I published and
    nothing changed".
 5. **Fill in Settings** in the Studio: website name, description,
-   contact details and "This website is about". Set the logo, browser tab icon
+   contact details (with address and opening hours for a local business),
+   footer links and "This website is about". Set the logo, browser tab icon
    and theme in **Branding**. Then create the Home Page and the Menu.
 6. **Set up Google Search Console**: add the domain, choose the HTML tag
    method, paste the tag into Settings → Search & sharing (turn on Advanced
    to see the field), publish, then verify and submit
    `https://<domain>/sitemap.xml`.
-7. **Invite the client** to the Sanity project (manage.sanity.io → Members).
+7. **Turn on Web Analytics and Speed Insights** in the Vercel project, each
+   under its own tab. The site already includes both, and neither uses
+   cookies. They collect nothing on other hosts, where you can remove them
+   from `app/(site)/layout.tsx`.
+8. **Invite the client** to the Sanity project (manage.sanity.io → Members).
    Give them the Editor role where your plan allows, and show them the Help
    tool in the Studio. The Advanced switch only declutters the Studio; it
    doesn't restrict permissions.

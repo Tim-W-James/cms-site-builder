@@ -11,7 +11,7 @@ export type NavLinkEntry = {
 };
 
 export type NavEntry =
-  | ({ kind: "link" } & NavLinkEntry)
+  | ({ kind: "link"; isButton: boolean } & NavLinkEntry)
   | {
       kind: "group";
       key: string;
@@ -47,7 +47,11 @@ export const toNavEntries = ({
 }: Pick<Navigation, "items">): NavEntry[] =>
   (items ?? []).flatMap((item): NavEntry[] => {
     if (item._type === "navLink") {
-      return toLinkEntries(item).map((entry) => ({ kind: "link", ...entry }));
+      return toLinkEntries(item).map((entry) => ({
+        kind: "link",
+        isButton: item.isButton ?? false,
+        ...entry,
+      }));
     }
     const links = (item.links ?? []).flatMap(toLinkEntries);
     return links.length > 0
@@ -66,6 +70,7 @@ export const toNavEntries = ({
 const contactIcons: ReadonlyMap<string, MenuIconName> = new Map([
   ["email", "envelope"],
   ["phone", "phone"],
+  ["address", "marker"],
 ]);
 
 /** The links above the menu, followed by any contact details to include. */

@@ -449,8 +449,7 @@ configuration in the CMS.
   - The card grid can use projects as its source.
   - Note: projects have a summary, cover, "when", client, tags, an optional
     link (shown as a "View project" button) and a rich-text description.
-    They're listed newest-created first; add an order field if clients need
-    manual ordering.
+    They're listed newest-created first, after any chosen in 9.11.
   - Not yet checked visually: no dev server has been run, and there's no
     post or project content in the dataset.
 
@@ -468,6 +467,63 @@ configuration in the CMS.
     important-files table there were updated for the new structure.
 - [x] **8.2 README:** replace the roadmap section with a link to this file, and
   document `client/` and `site.config.ts`.
+
+## Phase 9: Common use-cases
+
+- [x] **9.1 Links to a section.** Sections have an optional "Link name"
+  (`anchor`), rendered as an `id`, and the `link` object has a matching
+  `section` for page links.
+  - Note: [Sections.tsx](sections/Sections.tsx) adds the `id` in a wrapper, so
+    client sections only need `sharedFields()`. A link whose section isn't on
+    the page gets a warning listing the names that are
+    ([sectionAnchor.ts](lib/sectionAnchor.ts), unit tested).
+  - Note: menus close when a link is followed, because links within a page
+    don't change the pathname.
+- [x] **9.2 Footer links** in Settings. They count as being in the menu for the
+  "This page isn't in the menu" warning.
+- [x] **9.3 Address and opening hours** in Settings, shown with the other
+  contact details. Opening hours appear in the Contact details section only.
+  - Note: "This website is about" gains a local business option, which uses
+    `LocalBusiness` structured data with opening hours.
+- [x] **9.4 Embeds.** A "Map, form or booking" section for Google Maps, Forms
+  and Calendar, Calendly, Tally, Typeform and Spotify.
+  - Note: [lib/embed.ts](lib/embed.ts) (unit tested) accepts a link or pasted
+    `<iframe>` code, and rebuilds the frame from its address alone. Add a
+    provider there. This covers contact forms without a backend.
+  - Note: embeds load lazily rather than on click, so visitors see forms and
+    maps straight away. The service may set cookies.
+- [x] **9.5 Galleries.** Square or original proportions, with a full-screen
+  viewer ([Lightbox](components/Lightbox.tsx)) built on `<dialog>` (D5).
+- [x] **9.6 Galleries and videos in rich text**, so posts and projects can use
+  them. Fields are shared with the sections through
+  [mediaFields.ts](schemas/fields/mediaFields.ts).
+- [x] **9.7 Menu buttons.** A menu link can be shown as a button, styled by
+  [buttonClassName](components/buttonClassName.ts).
+- [x] **9.8 File links use Files.** The `link` object references a `sharedFile`
+  rather than holding its own upload, so links survive replacing the file.
+- [x] **9.9 Hidden sections.** `isHidden` sections are filtered out by GROQ, so
+  the next section takes over as the page's first.
+  - Note: `sharedFields()` in [fields.ts](sections/fields.ts) adds the options
+    every section has.
+- [x] **9.10 More social platforms**, and a name for "Other website".
+- [x] **9.11 Project order.** The `projectOrder` singleton lists the projects to
+  show first; the rest follow, newest first. It's used by `/projects` and by
+  Cards sections that show projects.
+  - Note: a list of references needs no ordering plugin, and new projects
+    appear without being added to it.
+- [x] **9.12 Featured items.** Cards sections can show chosen posts and
+  projects.
+  - 9.1–9.12 were checked by hand.
+- [x] **9.13 Packages, Price list and Logos sections.** Packages compare plans
+  side by side; Price list suits menus and treatments.
+- [x] **9.14 Blog topics and pages.** `/blog/tags/[tag]` lists every post with a
+  tag, and `/blog/page/[page]` continues from `/blog`, 12 posts at a time.
+  - Note: tag addresses come from `slugify`, so spellings that differ only in
+    case share a page. Tags with no Latin letters or numbers aren't linked.
+    Logic is in [lib/blog.ts](lib/blog.ts) (unit tested).
+- [x] **9.15 Vercel Web Analytics** alongside Speed Insights, in the site layout
+  only, so the Studio and draft previews aren't counted.
+  - Not yet checked visually (9.13–9.15): no dev server has been run.
 
 ## Follow-ups
 
@@ -495,7 +551,6 @@ Not yet done or not yet verified. Pick these up next.
 - [ ] **Possible enhancements**, each needing a decision first:
   - Blog and portfolio index titles editable in Settings rather than
     `site.config.ts`.
-  - Manual ordering for projects.
   - Redirects for multi-level paths, such as old post addresses or a previous
     site's URLs.
   - OG images in the theme's fonts (needs font files for `ImageResponse`).

@@ -4,15 +4,32 @@ import {
   columnsField,
   headingField,
   introField,
-  styleField,
+  sharedFields,
 } from "@/sections/fields";
 import { siteConfig } from "@/site.config";
+
+const { blog, projects } = siteConfig.modules;
+
+const enabledTypes = [
+  ...(blog.enabled ? ["post"] : []),
+  ...(projects.enabled ? ["project"] : []),
+];
+
+const sourceOf = (parent: unknown) =>
+  typeof parent === "object" && parent !== null && "source" in parent
+    ? (parent.source ?? "manual")
+    : "manual";
+
+const sourceSubtitles = new Map<unknown, string>([
+  ["posts", "Latest blog posts"],
+  ["projects", "Projects"],
+]);
 
 export default defineType({
   name: "cardGridSection",
   title: "Cards",
   description:
-    "A grid of cards, e.g. services or features, or your latest blog posts or projects.",
+    "A grid of cards, e.g. services or features, or your blog posts or projects.",
   type: "object",
   icon: DashboardIcon,
   fields: [
@@ -26,19 +43,20 @@ export default defineType({
         list: [
           { title: "Cards I write myself", value: "manual" },
           { title: "Latest blog posts", value: "posts" },
-          { title: "Latest projects", value: "projects" },
+          {
+            title: `Projects, in ${projects.title} order`,
+            value: "projects",
+          },
+          { title: "Posts and projects I choose", value: "chosen" },
         ],
         layout: "radio",
       },
       initialValue: "manual",
-      hidden: () =>
-        !(
-          siteConfig.modules.blog.enabled || siteConfig.modules.projects.enabled
-        ),
+      hidden: () => enabledTypes.length === 0,
       validation: (rule) =>
         rule.custom((value) =>
-          (value === "posts" && !siteConfig.modules.blog.enabled) ||
-          (value === "projects" && !siteConfig.modules.projects.enabled)
+          (value === "posts" && !blog.enabled) ||
+          (value === "projects" && !projects.enabled)
             ? "This website doesn't have that section. Choose another option."
             : true,
         ),
@@ -53,7 +71,35 @@ export default defineType({
         direction: "horizontal",
       },
       initialValue: 3,
-      hidden: ({ parent }) => !parent?.source || parent.source === "manual",
+      hidden: ({ parent }) => !sourceSubtitles.has(sourceOf(parent)),
+    }),
+    defineField({
+      name: "chosen",
+      title: "Posts and projects",
+      description:
+        "Shown in this order; drag to reorder. Any that aren't published yet appear once they are.",
+      type: "array",
+      of: [
+        defineArrayMember({
+          type: "reference",
+          to: [{ type: "post" }, { type: "project" }],
+          options: {
+            disableNew: true,
+            filter: "_type in $enabledTypes",
+            filterParams: { enabledTypes },
+          },
+        }),
+      ],
+      hidden: ({ parent }) => sourceOf(parent) !== "chosen",
+      validation: (rule) => [
+        rule.unique(),
+        rule.custom((chosen, { parent }) =>
+          sourceOf(parent) === "chosen" &&
+          !(Array.isArray(chosen) && chosen.length > 0)
+            ? "Choose at least one post or project."
+            : true,
+        ),
+      ],
     }),
     defineField({
       name: "cards",
@@ -87,29 +133,33 @@ export default defineType({
           preview: { select: { title: "title", media: "image" } },
         }),
       ],
-      hidden: ({ parent }) =>
-        Boolean(parent?.source && parent.source !== "manual"),
+      hidden: ({ parent }) => sourceOf(parent) !== "manual",
       validation: (rule) =>
-        rule.custom((cards, { parent }) => {
-          const isManual =
-            typeof parent !== "object" ||
-            parent === null ||
-            !("source" in parent) ||
-            !parent.source ||
-            parent.source === "manual";
-          return isManual && !(Array.isArray(cards) && cards.length > 0)
+        rule.custom((cards, { parent }) =>
+          sourceOf(parent) === "manual" &&
+          !(Array.isArray(cards) && cards.length > 0)
             ? "Add at least one card."
-            : true;
-        }),
+            : true,
+        ),
     }),
     columnsField(),
-    styleField(),
+    ...sharedFields(),
   ],
   preview: {
-    select: { title: "heading", cards: "cards" },
-    prepare: ({ title, cards }) => ({
-      title: title ?? "Cards",
-      subtitle: `${Array.isArray(cards) ? cards.length : 0} cards`,
-    }),
+    select: {
+      title: "heading",
+      source: "source",
+      cards: "cards",
+      chosen: "chosen",
+    },
+    prepare: ({ title, source, cards, chosen }) => {
+      const items = source === "chosen" ? chosen : cards;
+      return {
+        title: title ?? "Cards",
+        subtitle:
+          sourceSubtitles.get(source) ??
+          `${Array.isArray(items) ? items.length : 0} cards`,
+      };
+    },
   },
 });

@@ -9,8 +9,9 @@ several clients need the same change, make it in the template instead.
 
 1. Create `client/sections/<name>/schema.ts` with `defineType({ type: "object", … })`.
    Reuse the helpers in [`sections/fields.ts`](../sections/fields.ts)
-   (`headingField`, `buttonsField`, `styleField`, …) and give every field a
-   plain-English `description`.
+   (`headingField`, `buttonsField`, …) and give every field a plain-English
+   `description`. End `fields` with `...sharedFields()`, which adds the link
+   name, hiding and Appearance options.
 2. Add the schema to `clientSectionSchemaTypes` in
    [`sections/schemaTypes.ts`](sections/schemaTypes.ts).
 3. Run `pnpm sanity:typegen`.

@@ -8,8 +8,9 @@ import {
 
 /** Projects a `link` object into the shape `resolveLink` expects. */
 const linkFields = `
-  type, url, email, phone, file, openInNewTab,
-  "page": page->{_type, title, "path": path.current}
+  type, section, url, email, phone, openInNewTab,
+  "page": page->{_type, title, "path": path.current},
+  "fileName": file->name.current
 `;
 
 const navLinkFields = `
@@ -26,20 +27,35 @@ const richTextFields = `
 
 const buttonFields = `..., link{${linkFields}}`;
 
-const postListFields = `
-  _id, _type, title, "path": path.current, publishedAt,
-  "summary": excerpt, coverImage, tags
-`;
-
-const projectListFields = `
-  _id, _type, title, "path": path.current, when,
-  summary, coverImage, tags
+/** A blog post or project as shown in lists; fields the other type has are null. */
+const listItemFields = `
+  _id, _type, title, "path": path.current, publishedAt, when,
+  "summary": coalesce(summary, excerpt), coverImage, tags
 `;
 
 const latestPosts = `*[_type == "post" && defined(path.current)] | order(publishedAt desc)`;
-const latestProjects = `*[_type == "project" && defined(path.current)] | order(_createdAt desc)`;
 
-const contactFields = "email, phone, socialLinks[]{_key, platform, url}";
+const firstProjects = `*[_type == "projectOrder"][0].projects`;
+
+/**
+ * Projects the editor chose to show first, in their order, then the rest
+ * newest first. The brackets around `[]->` make the filter apply to the list
+ * rather than to each project.
+ */
+const orderedProjects = `[
+  ...coalesce((${firstProjects}[]->)[defined(path.current)], []),
+  ...*[
+    _type == "project" &&
+    defined(path.current) &&
+    !(_id in coalesce(${firstProjects}[]._ref, []))
+  ] | order(_createdAt desc)
+]`;
+
+const contactFields = `
+  email, phone, address{street, city, state, postcode, country},
+  openingHours[]{_key, days, opens, closes},
+  socialLinks[]{_key, platform, label, url}
+`;
 
 /** Dereferences links in every section type; other fields pass through. */
 const sectionsFields = `
@@ -54,15 +70,25 @@ const sectionsFields = `
     intro[]{${richTextFields}},
     cards[]{..., text[]{${richTextFields}}, link{${linkFields}}},
     "items": select(
-      source == "posts" => ${latestPosts}[0...12]{${postListFields}},
-      source == "projects" => ${latestProjects}[0...12]{${projectListFields}}
+      source == "posts" => ${latestPosts}[0...12]{${listItemFields}},
+      source == "projects" => ${orderedProjects}[0...12]{${listItemFields}},
+      source == "chosen" => coalesce(
+        (chosen[]->)[defined(path.current)]{${listItemFields}},
+        []
+      )
     )
   },
   _type == "callToActionSection" => {
     text[]{${richTextFields}},
     buttons[]{${buttonFields}}
   },
+  _type == "embedSection" => {intro[]{${richTextFields}}},
   _type == "gallerySection" => {intro[]{${richTextFields}}},
+  _type == "pricingSection" => {
+    intro[]{${richTextFields}},
+    plans[]{..., buttons[]{${buttonFields}}}
+  },
+  _type == "priceListSection" => {intro[]{${richTextFields}}},
   _type == "faqSection" => {
     intro[]{${richTextFields}},
     items[]{..., answer[]{${richTextFields}}}
@@ -82,8 +108,9 @@ const seoFields = "seo{title, description, image, noIndex}";
 
 const settingsQuery = defineQuery(`
 *[_type == "settings"][0]{
-  title, description, footerText, email, phone, shareImage,
-  language, socialLinks[]{_key, platform, url},
+  title, description, footerText, shareImage, language,
+  ${contactFields},
+  "footerLinks": footerLinks[]{${navLinkFields}},
   ownerType, ownerName, googleSiteVerification,
   isFooterHidden, isFooterSticky
 }
@@ -96,14 +123,14 @@ const brandingQuery = defineQuery(`
 const pageQuery = defineQuery(`
 *[_type == "page" && path.current == $path][0]{
   title,
-  sections[]{${sectionsFields}}
+  sections[isHidden != true]{${sectionsFields}}
 }
 `);
 
 const homeQuery = defineQuery(`
 *[_type == "home"][0]{
   title,
-  sections[]{${sectionsFields}}
+  sections[isHidden != true]{${sectionsFields}}
 }
 `);
 
@@ -120,7 +147,7 @@ const navigationQuery = defineQuery(`
   "items": items[]{
     _key,
     _type,
-    _type == "navLink" => {${navLinkFields}},
+    _type == "navLink" => {${navLinkFields}, isButton},
     _type == "navGroup" => {
       label,
       icon,
@@ -148,7 +175,7 @@ const sitemapQuery = defineQuery(`
 }
 `);
 
-const postsQuery = defineQuery(`${latestPosts}{${postListFields}}`);
+const postsQuery = defineQuery(`${latestPosts}{${listItemFields}}`);
 
 const postQuery = defineQuery(`
 *[_type == "post" && path.current == $path][0]{
@@ -167,7 +194,7 @@ const postPathsQuery = defineQuery(`
 *[_type == "post" && defined(path.current)].path.current
 `);
 
-const projectsQuery = defineQuery(`${latestProjects}{${projectListFields}}`);
+const projectsQuery = defineQuery(`${orderedProjects}{${listItemFields}}`);
 
 const projectQuery = defineQuery(`
 *[_type == "project" && path.current == $path][0]{
@@ -206,8 +233,11 @@ export const fetchSettings = async (
     title: null,
     description: null,
     footerText: null,
+    footerLinks: null,
     email: null,
     phone: null,
+    address: null,
+    openingHours: null,
     shareImage: null,
     language: null,
     socialLinks: null,
