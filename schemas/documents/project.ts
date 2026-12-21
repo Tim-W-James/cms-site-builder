@@ -10,6 +10,8 @@ export default defineType({
   description: "A piece of work in your portfolio.",
   type: "document",
   icon: CaseIcon,
+  // `link` starts as a page link, which would make this optional field required
+  initialValue: { link: undefined },
   groups: [
     { name: "content", title: "Content", default: true },
     { name: "seo", title: "Search & sharing" },

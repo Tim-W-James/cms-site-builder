@@ -110,6 +110,8 @@ export default defineType({
           name: "card",
           title: "Card",
           type: "object",
+          // `link` starts as a page link, which would make this optional field required
+          initialValue: { link: undefined },
           fields: [
             defineField({
               name: "image",
