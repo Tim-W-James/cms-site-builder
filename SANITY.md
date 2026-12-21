@@ -15,6 +15,7 @@ The Studio connects to Sanity Content Lake, which provides hosted content APIs w
 - Sections that can be hidden without deleting them, and menu links that can stand out as buttons
 - Links straight to a section of a page, for one-page sites, and footer links for pages such as a privacy policy
 - Contact details in one place: email, phone, address (linked to a map), opening hours and social media, each shown in the footer, above the menu, both or neither
+- Rich text with tooltips, icons, code (with colours and a copy button) and headings that visitors can copy a link to
 - An announcement bar for promotions and notices, with optional start and end times
 - A page builder with 19 sections (banner, text, image with text, cards, call to action, gallery, testimonials, press and awards, logos, packages, price list, questions and answers, video, timeline, credits, events, people, contact, and a map, form, booking calendar or music player from another service)
 - Banners with a slideshow or silent background video, which visitors can pause

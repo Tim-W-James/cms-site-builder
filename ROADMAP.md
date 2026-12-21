@@ -619,6 +619,25 @@ configuration in the CMS.
   - Checked in Chromium and Firefox with the example content. Not yet checked
     in the Studio.
 
+- [x] **9.31 Rich text formatting.** Strikethrough, inline code, tooltips, icons
+  (with an optional tooltip or link) and code blocks. Visitors can copy links to
+  headings.
+  - Note: these are in `richText` only. `simpleText`, used for introductions,
+    cards and answers, stays minimal.
+  - Note: headings in rich text are named after their text by
+    [headingIds.ts](lib/headingIds.ts) (unit tested), so rewording one breaks
+    links to it. Names are unique across the page, and the Studio accepts them
+    in a link's Section field.
+  - Note: "Show copy link buttons" is on for new posts, and off for projects and
+    sections. Other sections need a link name before it's offered.
+  - Note: code is coloured on the server by `refractor`, which Sanity already
+    installs. To add a language, edit
+    [codeLanguages.ts](lib/codeLanguages.ts) and
+    [highlightCode.ts](lib/highlightCode.ts).
+  - Note: tooltips use `popover` (D5) with CSS anchor positioning, and appear in
+    the middle of the screen in browsers without it.
+  - Not yet checked in the running site or Studio.
+
 ## Follow-ups
 
 Not yet done or not yet verified. Pick these up next.

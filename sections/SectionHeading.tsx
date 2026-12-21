@@ -6,16 +6,24 @@ import type { RichTextValue } from "@/lib/sanity/queries";
 const SectionHeading = ({
   heading,
   intro,
+  linkId,
   className = "",
 }: {
   heading?: string | null;
   intro?: RichTextValue | null;
+  /** See `headingLinkId`. */
+  linkId?: string;
   className?: string;
 }) =>
   heading || intro?.length ? (
     <div className={`mb-8 ${className}`}>
       {heading ? (
-        <EditableHeading as="h2" className="type-heading" text={heading} />
+        <EditableHeading
+          as="h2"
+          className="type-heading"
+          linkId={linkId}
+          text={heading}
+        />
       ) : null}
       <Prose className="mt-3" value={intro} />
     </div>

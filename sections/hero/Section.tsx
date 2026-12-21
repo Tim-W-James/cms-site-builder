@@ -2,6 +2,7 @@ import { stegaClean } from "next-sanity";
 import ButtonGroup from "@/components/ButtonGroup";
 import EditableHeading from "@/components/EditableHeading";
 import SanityImage from "@/components/SanityImage";
+import { headingLinkId } from "@/sections/headingLinkId";
 import HeroBackground from "@/sections/hero/HeroBackground";
 import SectionShell from "@/sections/SectionShell";
 import type { SectionProps } from "@/sections/types";
@@ -42,6 +43,7 @@ const HeroSection = ({ section, isFirst }: SectionProps<"heroSection">) => {
           <EditableHeading
             as={Heading}
             className={headingClassName}
+            linkId={headingLinkId(section)}
             text={heading}
           />
           {subheading ? (
@@ -58,6 +60,7 @@ const HeroSection = ({ section, isFirst }: SectionProps<"heroSection">) => {
       <EditableHeading
         as={Heading}
         className={headingClassName}
+        linkId={headingLinkId(section)}
         text={heading}
       />
       {subheading ? (

@@ -2,6 +2,7 @@ import { stegaClean } from "next-sanity";
 import SmartLink from "@/components/SmartLink";
 import { toContactLinks } from "@/lib/contactLinks";
 import { formatOpeningHours } from "@/lib/openingHours";
+import { headingLinkId } from "@/sections/headingLinkId";
 import { itemHeading } from "@/sections/itemHeading";
 import SectionHeading from "@/sections/SectionHeading";
 import SectionShell from "@/sections/SectionShell";
@@ -15,7 +16,11 @@ const ContactSection = ({ section }: SectionProps<"contactSection">) => {
   const ItemHeading = itemHeading(section.heading);
   return (
     <SectionShell isCentered style={section.style}>
-      <SectionHeading heading={section.heading} intro={section.intro} />
+      <SectionHeading
+        heading={section.heading}
+        intro={section.intro}
+        linkId={headingLinkId(section)}
+      />
       {links.length > 0 ? (
         <ul className="flex flex-col items-center gap-3 text-lg">
           {links.map(({ key, label, to }) => (

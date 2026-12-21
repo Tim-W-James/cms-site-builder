@@ -69,10 +69,11 @@ describe("seed documents", () => {
   it("use addresses the website can show", () => {
     const paths = stringsIn("current");
     const videos = entries.filter(({ shape }) => shape !== undefined);
+    const embeds = entries.filter(({ _type }) => _type === "embedSection");
 
     expect(paths.filter((path) => validatePagePath(path) !== true)).toEqual([]);
     expect(videos.filter(({ url }) => !parseVideoUrl(String(url)))).toEqual([]);
-    expect(stringsIn("code").filter((code) => !parseEmbed(code))).toEqual([]);
+    expect(embeds.filter(({ code }) => !parseEmbed(String(code)))).toEqual([]);
   });
 
   it("include events before and after the given date", () => {

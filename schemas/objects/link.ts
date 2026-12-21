@@ -6,8 +6,9 @@ import {
   type ValidationContext,
 } from "sanity";
 import { publicEnv } from "@/lib/env/public";
+import { readLinkNames } from "@/lib/headingIds";
 import { type LinkType, linkTypes } from "@/lib/link";
-import { readAnchors, validateSectionLink } from "@/lib/sectionAnchor";
+import { validateSectionLink } from "@/lib/sectionAnchor";
 import { siteConfig } from "@/site.config";
 
 const linkTypeOf = (parent: unknown): unknown =>
@@ -37,9 +38,13 @@ const pageIdOf = (parent: unknown) =>
     ? parent.page._ref
     : undefined;
 
-const sectionsQuery = "*[_id == $pageId][0].sections[]{anchor}";
+type LinkedContent = Parameters<typeof readLinkNames>[0];
 
-/** Checks the linked page, including its unpublished changes, for the section. */
+const linkedContentQuery = `*[_id == $pageId][0]{
+  content, sections[]{_key, anchor, isHidden, content}
+}`;
+
+/** Checks the linked page, including its unpublished changes, for the section or heading. */
 const checkSection = async (
   section: string | undefined,
   { parent, document, getClient }: ValidationContext,
@@ -49,14 +54,19 @@ const checkSection = async (
     return true;
   }
   const isSamePage = document && getPublishedId(document._id) === pageId;
-  const sections = isSamePage
-    ? document.sections
-    : await getClient({ apiVersion: publicEnv.apiVersion }).fetch<unknown>(
-        sectionsQuery,
+  const linked = isSamePage
+    ? document
+    : await getClient({
+        apiVersion: publicEnv.apiVersion,
+      }).fetch<LinkedContent | null>(
+        linkedContentQuery,
         { pageId },
         { perspective: "drafts" },
       );
-  return validateSectionLink(section, readAnchors(sections));
+  return validateSectionLink(
+    section,
+    readLinkNames({ content: linked?.content, sections: linked?.sections }),
+  );
 };
 
 const linkTypeTitles: ReadonlyMap<unknown, string> = new Map(
@@ -105,7 +115,7 @@ export default defineType({
       name: "section",
       title: "Section",
       description:
-        'Optional. To go straight to part of that page, enter the section\'s Link name, e.g. "pricing".',
+        'Optional. To go straight to part of that page, enter the section\'s Link name, e.g. "pricing". For a heading within text, enter what comes after # in its copied link.',
       type: "string",
       hidden: onlyFor("page"),
       validation: (rule) => rule.custom(checkSection).warning(),

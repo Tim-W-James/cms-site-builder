@@ -21,7 +21,8 @@ const richTextFields = `
   ...,
   _type == "block" => {
     ...,
-    markDefs[]{..., _type == "link" => {${linkFields}}}
+    markDefs[]{..., _type == "link" => {${linkFields}}},
+    children[]{..., _type == "inlineIcon" => {link{${linkFields}}}}
   }
 `;
 
@@ -192,7 +193,7 @@ const postsQuery = defineQuery(`${latestPosts}{${listItemFields}}`);
 
 const postQuery = defineQuery(`
 *[_type == "post" && path.current == $path][0]{
-  title, publishedAt, excerpt, coverImage, tags,
+  title, publishedAt, excerpt, coverImage, tags, hasHeadingLinks,
   content[]{${richTextFields}}
 }
 `);
@@ -215,7 +216,7 @@ const portfolioOptionsQuery = defineQuery(`
 
 const projectQuery = defineQuery(`
 *[_type == "project" && path.current == $path][0]{
-  title, summary, coverImage, when, client, tags,
+  title, summary, coverImage, when, client, tags, hasHeadingLinks,
   link{${linkFields}},
   content[]{${richTextFields}},
   details[]{_key, label, value},
@@ -384,6 +385,12 @@ type RichTextBlock = Extract<RichTextItem, { _type: "block" }>;
  */
 export type RichTextType<T extends RichTextItem["_type"]> = Extract<
   RichTextItem,
+  { _type: T }
+>;
+
+/** An object within a line of rich text. */
+export type RichTextInline<T extends string> = Extract<
+  NonNullable<RichTextBlock["children"]>[number],
   { _type: T }
 >;
 

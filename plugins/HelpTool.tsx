@@ -168,6 +168,13 @@ const HelpTool = () => (
             <strong>Section</strong>. This suits one-page websites, where the
             menu moves visitors down the page.
           </Paragraph>
+          <Paragraph>
+            Headings in a blog post, project or Text section can be linked to as
+            well. Turn on <strong>Show copy link buttons</strong> and publish,
+            then copy the link from beside the heading on your website. For
+            links within your website, use the part after # as the{" "}
+            <strong>Section</strong>. Rewording a heading changes its link.
+          </Paragraph>
         </Section>
 
         <Section title="Maps, forms, bookings and music">

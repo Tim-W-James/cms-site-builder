@@ -3,6 +3,7 @@ import ButtonGroup from "@/components/ButtonGroup";
 import EventList from "@/components/EventList";
 import { formatDateRange } from "@/lib/date";
 import { fetchToday } from "@/lib/today";
+import { headingLinkId } from "@/sections/headingLinkId";
 import { itemHeading } from "@/sections/itemHeading";
 import SectionHeading from "@/sections/SectionHeading";
 import SectionShell from "@/sections/SectionShell";
@@ -43,7 +44,11 @@ const EventsSection = async ({ section }: SectionProps<"eventsSection">) => {
   });
   return (
     <SectionShell style={section.style}>
-      <SectionHeading heading={section.heading} intro={section.intro} />
+      <SectionHeading
+        heading={section.heading}
+        intro={section.intro}
+        linkId={headingLinkId(section)}
+      />
       <EventList
         events={events}
         heading={itemHeading(section.heading)}

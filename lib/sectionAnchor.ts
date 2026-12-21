@@ -29,15 +29,15 @@ export const validateAnchor = (
     : true;
 };
 
-/** Returns `true` when a link's section is on the page, otherwise a message for editors. */
+/** Returns `true` when a link's section or heading is on the page, otherwise a message for editors. */
 export const validateSectionLink = (
   section: string,
-  pageAnchors: string[],
+  linkNames: string[],
 ): true | string => {
-  if (pageAnchors.includes(section)) {
+  if (linkNames.includes(section)) {
     return true;
   }
-  return pageAnchors.length > 0
-    ? `That page doesn't have a section with this link name. It has: ${pageAnchors.join(", ")}.`
-    : "None of that page's sections have a link name yet. Open the section you want and fill in its Link name.";
+  return linkNames.length > 0
+    ? `That page doesn't have a section with this link name. It has: ${linkNames.join(", ")}.`
+    : "That page has no headings in its text, and none of its sections have a link name yet. Open the section you want and fill in its Link name.";
 };

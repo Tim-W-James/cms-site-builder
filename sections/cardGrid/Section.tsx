@@ -5,6 +5,7 @@ import Prose from "@/components/portableText/Prose";
 import { type LinkTarget, resolveLink } from "@/lib/link";
 import { documentHref } from "@/lib/routes";
 import { gridColumnsClassName } from "@/sections/gridColumns";
+import { headingLinkId } from "@/sections/headingLinkId";
 import { itemHeading } from "@/sections/itemHeading";
 import SectionHeading from "@/sections/SectionHeading";
 import SectionShell from "@/sections/SectionShell";
@@ -36,7 +37,11 @@ const CardGridSection = ({ section }: SectionProps<"cardGridSection">) => {
   const cardHeading = itemHeading(section.heading);
   return (
     <SectionShell style={section.style}>
-      <SectionHeading heading={section.heading} intro={section.intro} />
+      <SectionHeading
+        heading={section.heading}
+        intro={section.intro}
+        linkId={headingLinkId(section)}
+      />
       {items?.length === 0 ? (
         <p className="text-muted-foreground">Nothing here yet.</p>
       ) : null}

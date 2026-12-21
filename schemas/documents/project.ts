@@ -1,5 +1,6 @@
 import { CaseIcon } from "@sanity/icons/Case";
 import { defineArrayMember, defineField, defineType } from "sanity";
+import { headingLinksField } from "@/schemas/fields/headingLinksField";
 import { pathField } from "@/schemas/fields/pathField";
 import { sectionsField } from "@/sections/schemaTypes";
 
@@ -77,6 +78,7 @@ export default defineType({
       type: "richText",
       group: "content",
     }),
+    headingLinksField({ group: "content" }),
     defineField({
       name: "details",
       title: "Credits and details",

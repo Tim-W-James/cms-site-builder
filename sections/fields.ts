@@ -4,6 +4,7 @@ import {
   defineField,
 } from "sanity";
 import { readAnchors, validateAnchor } from "@/lib/sectionAnchor";
+import { headingLinksField } from "@/schemas/fields/headingLinksField";
 
 /** Optional heading shown above a section's content. */
 export const headingField = (description?: string) =>
@@ -48,6 +49,14 @@ const anchorField = () =>
       ),
   });
 
+/** Whether a section has a heading that links can go to. */
+const hasLinkableHeading = (section: unknown) =>
+  typeof section === "object" &&
+  section !== null &&
+  (("anchor" in section && Boolean(section.anchor)) ||
+    // Headings within text are named after their own words
+    ("_type" in section && section._type === "richTextSection"));
+
 /** Takes a section off the page without losing its content. */
 const hiddenField = () =>
   defineField({
@@ -73,14 +82,19 @@ const styleField = (
   });
 
 /**
- * Options every section has, for the end of its `fields`: a link name, hiding
- * and appearance. Pass the section's usual background or width, and when to
+ * Options every section has, for the end of its `fields`: a link name, copy
+ * link buttons, hiding and appearance. Pass the section's usual background or width, and when to
  * leave appearance out because it would have no effect.
  */
 export const sharedFields = (
   style?: Parameters<typeof styleField>[0],
   isStyleHidden?: ConditionalProperty,
-) => [anchorField(), hiddenField(), styleField(style, isStyleHidden)];
+) => [
+  anchorField(),
+  headingLinksField({ hidden: ({ parent }) => !hasLinkableHeading(parent) }),
+  hiddenField(),
+  styleField(style, isStyleHidden),
+];
 
 /** A column-count choice for grid sections. */
 export const columnsField = () =>

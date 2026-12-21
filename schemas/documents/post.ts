@@ -1,5 +1,6 @@
 import { ComposeIcon } from "@sanity/icons/Compose";
 import { defineArrayMember, defineField, defineType } from "sanity";
+import { headingLinksField } from "@/schemas/fields/headingLinksField";
 import { pathField } from "@/schemas/fields/pathField";
 
 export default defineType({
@@ -65,6 +66,7 @@ export default defineType({
       type: "richText",
       group: "content",
     }),
+    headingLinksField({ group: "content", initialValue: true }),
     defineField({
       name: "seo",
       title: "Search & sharing",

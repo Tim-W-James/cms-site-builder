@@ -8,6 +8,7 @@ import {
   paragraph,
   paragraphs,
   quote,
+  richParagraph,
   type SeedDocument,
   seedIds,
   slug,
@@ -27,6 +28,7 @@ const articles: SeedDocument[] = [
       "Layers of pine trees fading into morning mist",
     ),
     tags: ["Process", "Sketchbooks"],
+    hasHeadingLinks: true,
     content: [
       paragraph(
         "Almost every finished piece on this website started as a ",
@@ -54,6 +56,16 @@ const articles: SeedDocument[] = [
       },
       ...paragraphs(
         "I look for three layers: something close, something in the middle and something far away. If I can squint and still tell them apart, there's a picture in it.",
+      ),
+      richParagraph(
+        "It helps to check the ",
+        {
+          text: "values",
+          tooltip: "How light or dark each part is, ignoring its colour",
+        },
+        " before anything else.",
+      ),
+      ...paragraphs(
         "Then I set a timer. Ten minutes is long enough to notice things and too short to fuss over them.",
       ),
       quote("A sketchbook is a place to look, not a place to perform."),
@@ -65,10 +77,17 @@ const articles: SeedDocument[] = [
         "Write down the colours you can't mix",
         "Stop when the timer rings",
       ),
-      paragraph(
-        "If you'd like to try it with company, come along to ",
+      richParagraph(
+        "The aim is ",
+        { text: "a finished drawing", mark: "strike-through" },
+        " a full page. If you'd like to try it with company, come along to ",
         { text: "a workshop", link: pageLink(seedIds.events) },
-        ".",
+        " ",
+        {
+          icon: "calendar",
+          tooltip: "See upcoming events",
+          link: pageLink(seedIds.events),
+        },
       ),
     ],
     seo: {
@@ -166,6 +185,46 @@ const articles: SeedDocument[] = [
         title: "Commission guide",
         showPreview: true,
       },
+    ],
+  },
+  {
+    _id: "seed-post-scans-for-the-web",
+    _type: "post",
+    title: "Getting scans ready for the web",
+    path: slug("scans-for-the-web"),
+    publishedAt: "2026-05-13",
+    excerpt:
+      "How I turn a folder of enormous scans into pictures that load quickly.",
+    coverImage: image(
+      "studio",
+      "A desk with brushes, a plant and prints pinned to the wall",
+    ),
+    tags: ["Process"],
+    hasHeadingLinks: true,
+    content: [
+      richParagraph(
+        "My scanner saves huge ",
+        { text: ".png", mark: "code" },
+        " files, which are perfect for printing and far too slow for a website.",
+      ),
+      heading("h2", "Shrinking a whole folder"),
+      richParagraph(
+        "I use a free tool called ImageMagick. This makes a smaller copy of every scan and leaves the originals alone.",
+      ),
+      {
+        _type: "codeBlock",
+        language: "bash",
+        hasCopyButton: true,
+        code: `# Save a web-sized copy of each scan
+mkdir -p web
+for scan in *.png; do
+  magick "$scan" -resize 2000x -quality 82 "web/\${scan%.png}.jpg"
+done`,
+      },
+      heading("h2", "Checking the colours"),
+      ...paragraphs(
+        "Compare a few copies with the originals before you upload them. Reds shift first, so I start with the waratahs.",
+      ),
     ],
   },
   {

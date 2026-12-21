@@ -1,4 +1,5 @@
 import SanityImage from "@/components/SanityImage";
+import { headingLinkId } from "@/sections/headingLinkId";
 import SectionHeading from "@/sections/SectionHeading";
 import SectionShell from "@/sections/SectionShell";
 import type { SectionProps } from "@/sections/types";
@@ -9,7 +10,10 @@ const TestimonialsSection = ({
   const testimonials = section.testimonials ?? [];
   return (
     <SectionShell style={section.style}>
-      <SectionHeading heading={section.heading} />
+      <SectionHeading
+        heading={section.heading}
+        linkId={headingLinkId(section)}
+      />
       <div
         className={`grid gap-6 md:grid-cols-2 ${testimonials.length > 2 ? "lg:grid-cols-3" : ""}`}
       >

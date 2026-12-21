@@ -1,4 +1,5 @@
 import Prose from "@/components/portableText/Prose";
+import { headingLinkId } from "@/sections/headingLinkId";
 import { itemHeading } from "@/sections/itemHeading";
 import SectionHeading from "@/sections/SectionHeading";
 import SectionShell from "@/sections/SectionShell";
@@ -8,7 +9,11 @@ const TimelineSection = ({ section }: SectionProps<"timelineSection">) => {
   const ItemHeading = itemHeading(section.heading);
   return (
     <SectionShell style={section.style}>
-      <SectionHeading heading={section.heading} intro={section.intro} />
+      <SectionHeading
+        heading={section.heading}
+        intro={section.intro}
+        linkId={headingLinkId(section)}
+      />
       <ol className="ml-2 space-y-8 border-l-2 pl-6">
         {section.entries?.map(
           ({ _key, title, organisation, period, description }) => (

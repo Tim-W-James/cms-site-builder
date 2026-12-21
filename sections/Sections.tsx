@@ -1,6 +1,7 @@
 import { stegaClean } from "next-sanity";
 import type { ComponentType } from "react";
 import { clientSectionComponents } from "@/client/sections/components";
+import { assignSectionHeadingIds } from "@/lib/headingIds";
 import type { Section } from "@/lib/sanity/queries";
 import CallToActionSection from "@/sections/callToAction/Section";
 import CardGridSection from "@/sections/cardGrid/Section";
@@ -54,11 +55,11 @@ const sectionComponents: {
 
 const SectionView = <T extends SectionType>({
   section,
-  isFirst,
+  ...props
 }: SectionProps<T> & { section: { _type: T } }) => {
   const Component: ComponentType<SectionProps<T>> =
     sectionComponents[section._type];
-  const content = <Component isFirst={isFirst} section={section} />;
+  const content = <Component section={section} {...props} />;
   // Client sections may not have a link name
   const anchor = "anchor" in section ? stegaClean(section.anchor) : null;
   return anchor ? (
@@ -75,16 +76,22 @@ const SectionView = <T extends SectionType>({
 const Sections = ({
   sections,
   isBelowContent = false,
+  takenIds,
 }: {
   sections: Section[] | null | undefined;
   /** Whether other content, with the page's `<h1>`, comes before the sections. */
   isBelowContent?: boolean;
-}) =>
-  sections?.map((section, index) => (
+  /** Ids of headings elsewhere on the page, so none are repeated. */
+  takenIds?: readonly string[];
+}) => {
+  const headingIds = assignSectionHeadingIds(sections, takenIds);
+  return sections?.map((section, index) => (
     <SectionView
+      headingIds={headingIds.get(section._key)}
       isFirst={index === 0 && !isBelowContent}
       key={section._key}
       section={section}
     />
   ));
+};
 export default Sections;

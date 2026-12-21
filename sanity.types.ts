@@ -228,6 +228,7 @@ export type EmbedSection = {
   title?: string;
   height?: "short" | "medium" | "tall";
   anchor?: string;
+  hasHeadingLinks?: boolean;
   isHidden?: boolean;
   style?: SectionStyle;
 };
@@ -237,6 +238,7 @@ export type ContactSection = {
   heading?: string;
   intro?: SimpleText;
   anchor?: string;
+  hasHeadingLinks?: boolean;
   isHidden?: boolean;
   style?: SectionStyle;
 };
@@ -258,6 +260,7 @@ export type PeopleSection = {
   }>;
   columns?: 2 | 3 | 4;
   anchor?: string;
+  hasHeadingLinks?: boolean;
   isHidden?: boolean;
   style?: SectionStyle;
 };
@@ -283,6 +286,7 @@ export type EventsSection = {
   }>;
   isPastHidden?: boolean;
   anchor?: string;
+  hasHeadingLinks?: boolean;
   isHidden?: boolean;
   style?: SectionStyle;
 };
@@ -305,6 +309,7 @@ export type CreditsSection = {
     _key: string;
   }>;
   anchor?: string;
+  hasHeadingLinks?: boolean;
   isHidden?: boolean;
   style?: SectionStyle;
 };
@@ -322,6 +327,7 @@ export type TimelineSection = {
     _key: string;
   }>;
   anchor?: string;
+  hasHeadingLinks?: boolean;
   isHidden?: boolean;
   style?: SectionStyle;
 };
@@ -341,6 +347,7 @@ export type VideoSection = {
   shape?: "widescreen" | "cinema" | "square" | "vertical";
   caption?: string;
   anchor?: string;
+  hasHeadingLinks?: boolean;
   isHidden?: boolean;
   style?: SectionStyle;
 };
@@ -356,6 +363,7 @@ export type FaqSection = {
     _key: string;
   }>;
   anchor?: string;
+  hasHeadingLinks?: boolean;
   isHidden?: boolean;
   style?: SectionStyle;
 };
@@ -372,6 +380,7 @@ export type PriceListSection = {
     _key: string;
   }>;
   anchor?: string;
+  hasHeadingLinks?: boolean;
   isHidden?: boolean;
   style?: SectionStyle;
 };
@@ -396,6 +405,7 @@ export type PricingSection = {
     _key: string;
   }>;
   anchor?: string;
+  hasHeadingLinks?: boolean;
   isHidden?: boolean;
   style?: SectionStyle;
 };
@@ -414,6 +424,7 @@ export type LogosSection = {
     _key: string;
   }>;
   anchor?: string;
+  hasHeadingLinks?: boolean;
   isHidden?: boolean;
   style?: SectionStyle;
 };
@@ -431,6 +442,7 @@ export type PressSection = {
     _key: string;
   }>;
   anchor?: string;
+  hasHeadingLinks?: boolean;
   isHidden?: boolean;
   style?: SectionStyle;
 };
@@ -447,6 +459,7 @@ export type TestimonialsSection = {
     _key: string;
   }>;
   anchor?: string;
+  hasHeadingLinks?: boolean;
   isHidden?: boolean;
   style?: SectionStyle;
 };
@@ -472,6 +485,7 @@ export type GallerySection = {
   layout?: "square" | "original";
   columns?: 2 | 3 | 4;
   anchor?: string;
+  hasHeadingLinks?: boolean;
   isHidden?: boolean;
   style?: SectionStyle;
 };
@@ -486,6 +500,7 @@ export type CallToActionSection = {
     } & Button
   >;
   anchor?: string;
+  hasHeadingLinks?: boolean;
   isHidden?: boolean;
   style?: SectionStyle;
 };
@@ -521,6 +536,7 @@ export type CardGridSection = {
   }>;
   columns?: 2 | 3 | 4;
   anchor?: string;
+  hasHeadingLinks?: boolean;
   isHidden?: boolean;
   style?: SectionStyle;
 };
@@ -537,6 +553,7 @@ export type ImageTextSection = {
     } & Button
   >;
   anchor?: string;
+  hasHeadingLinks?: boolean;
   isHidden?: boolean;
   style?: SectionStyle;
 };
@@ -545,6 +562,7 @@ export type RichTextSection = {
   _type: "richTextSection";
   content?: RichText;
   anchor?: string;
+  hasHeadingLinks?: boolean;
   isHidden?: boolean;
   style?: SectionStyle;
 };
@@ -572,6 +590,7 @@ export type HeroSection = {
     } & ImageWithAlt
   >;
   anchor?: string;
+  hasHeadingLinks?: boolean;
   isHidden?: boolean;
   style?: SectionStyle;
 };
@@ -650,18 +669,62 @@ export type SimpleText = Array<{
 
 export type RichText = Array<
   | {
-      children?: Array<{
-        marks?: Array<string>;
-        text?: string;
-        _type: "span";
-        _key: string;
-      }>;
+      children?: Array<
+        | {
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }
+        | {
+            icon?:
+              | "home"
+              | "user"
+              | "users"
+              | "info"
+              | "envelope"
+              | "phone"
+              | "comment"
+              | "calendar"
+              | "clock"
+              | "marker"
+              | "globe"
+              | "document"
+              | "book"
+              | "image"
+              | "images"
+              | "video"
+              | "briefcase"
+              | "grid"
+              | "tag"
+              | "basket"
+              | "creditCard"
+              | "star"
+              | "heart"
+              | "sparkles"
+              | "bell"
+              | "help"
+              | "download"
+              | "link"
+              | "github"
+              | "linkedin";
+            tooltip?: string;
+            link?: Link;
+            _type: "inlineIcon";
+            _key: string;
+          }
+      >;
       style?: "normal" | "h2" | "h3" | "h4" | "blockquote";
       listItem?: "bullet" | "number";
       markDefs?: Array<
-        {
-          _key: string;
-        } & Link
+        | ({
+            _key: string;
+          } & Link)
+        | {
+            text?: string;
+            _type: "tooltip";
+            _key: string;
+          }
       >;
       level?: number;
       _type: "block";
@@ -710,6 +773,24 @@ export type RichText = Array<
       title?: string;
       showPreview?: boolean;
       _type: "fileBlock";
+      _key: string;
+    }
+  | {
+      code?: string;
+      language?:
+        | "plain"
+        | "css"
+        | "html"
+        | "javascript"
+        | "json"
+        | "markdown"
+        | "python"
+        | "sql"
+        | "bash"
+        | "typescript"
+        | "yaml";
+      hasCopyButton?: boolean;
+      _type: "codeBlock";
       _key: string;
     }
 >;
@@ -1200,6 +1281,7 @@ export type Project = {
   tags?: Array<string>;
   link?: Link;
   content?: RichText;
+  hasHeadingLinks?: boolean;
   details?: Array<{
     label?: string;
     value?: string;
@@ -1281,6 +1363,7 @@ export type Post = {
   coverImage?: ImageWithAlt;
   tags?: Array<string>;
   content?: RichText;
+  hasHeadingLinks?: boolean;
   seo?: Seo;
 };
 
@@ -1759,7 +1842,7 @@ export type BrandingQueryResult = {
 
 // Source: lib/sanity/queries.ts
 // Variable: pageQuery
-// Query: *[_type == "page" && path.current == $path][0]{  title, headingLayout, isFullWidth,  sections[isHidden != true]{  ...,  _type == "heroSection" => {    buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    "videoUrl": video.asset->url  },  _type == "richTextSection" => {content[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}},  _type == "imageTextSection" => {    text[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  },  _type == "cardGridSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    cards[]{..., text[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}, link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    "items": select(      source == "posts" => *[_type == "post" && defined(path.current)] | order(publishedAt desc)[0...12]{  _id, _type, title, "path": path.current, publishedAt, when,  "summary": coalesce(summary, excerpt), coverImage, tags},      source == "projects" => [  ...coalesce((*[_type == "projectOrder"][0].projects[]->)[defined(path.current)], []),  ...*[    _type == "project" &&    defined(path.current) &&    !(_id in coalesce(*[_type == "projectOrder"][0].projects[]._ref, []))  ] | order(_createdAt desc)][0...12]{  _id, _type, title, "path": path.current, publishedAt, when,  "summary": coalesce(summary, excerpt), coverImage, tags},      source == "chosen" => coalesce(        (chosen[]->)[defined(path.current)]{  _id, _type, title, "path": path.current, publishedAt, when,  "summary": coalesce(summary, excerpt), coverImage, tags},        []      )    )  },  _type == "callToActionSection" => {    text[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  },  _type == "embedSection" => {intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}},  _type == "gallerySection" => {intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}},  _type == "pricingSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    plans[]{..., buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  },  _type == "priceListSection" => {intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}},  _type == "faqSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    items[]{..., answer[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}}  },  _type == "timelineSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    entries[]{..., description[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}}  },  _type == "creditsSection" => {intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}},  _type == "eventsSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    events[]{..., buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  },  _type == "peopleSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    people[]{..., bio[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}}  },  _type == "contactSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    "contact": *[_type == "settings"][0]{  email, emailPlacement, phone, phonePlacement,  address{street, city, state, postcode, country}, addressPlacement,  openingHours[]{_key, days, opens, closes},  socialLinks[]{_key, platform, label, url, placement}}  },  }}
+// Query: *[_type == "page" && path.current == $path][0]{  title, headingLayout, isFullWidth,  sections[isHidden != true]{  ...,  _type == "heroSection" => {    buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    "videoUrl": video.asset->url  },  _type == "richTextSection" => {content[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }}},  _type == "imageTextSection" => {    text[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }},    buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  },  _type == "cardGridSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }},    cards[]{..., text[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }}, link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    "items": select(      source == "posts" => *[_type == "post" && defined(path.current)] | order(publishedAt desc)[0...12]{  _id, _type, title, "path": path.current, publishedAt, when,  "summary": coalesce(summary, excerpt), coverImage, tags},      source == "projects" => [  ...coalesce((*[_type == "projectOrder"][0].projects[]->)[defined(path.current)], []),  ...*[    _type == "project" &&    defined(path.current) &&    !(_id in coalesce(*[_type == "projectOrder"][0].projects[]._ref, []))  ] | order(_createdAt desc)][0...12]{  _id, _type, title, "path": path.current, publishedAt, when,  "summary": coalesce(summary, excerpt), coverImage, tags},      source == "chosen" => coalesce(        (chosen[]->)[defined(path.current)]{  _id, _type, title, "path": path.current, publishedAt, when,  "summary": coalesce(summary, excerpt), coverImage, tags},        []      )    )  },  _type == "callToActionSection" => {    text[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }},    buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  },  _type == "embedSection" => {intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }}},  _type == "gallerySection" => {intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }}},  _type == "pricingSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }},    plans[]{..., buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  },  _type == "priceListSection" => {intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }}},  _type == "faqSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }},    items[]{..., answer[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }}}  },  _type == "timelineSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }},    entries[]{..., description[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }}}  },  _type == "creditsSection" => {intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }}},  _type == "eventsSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }},    events[]{..., buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  },  _type == "peopleSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }},    people[]{..., bio[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }}}  },  _type == "contactSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }},    "contact": *[_type == "settings"][0]{  email, emailPlacement, phone, phonePlacement,  address{street, city, state, postcode, country}, addressPlacement,  openingHours[]{_key, days, opens, closes},  socialLinks[]{_key, platform, label, url, placement}}  },  }}
 export type PageQueryResult = {
   title: string | null;
   headingLayout: "centered" | "hidden" | "left" | null;
@@ -1770,12 +1853,12 @@ export type PageQueryResult = {
         _type: "callToActionSection";
         heading?: string;
         text: Array<{
-          children?: Array<{
+          children: Array<{
             marks?: Array<string>;
             text?: string;
             _type: "span";
             _key: string;
-          }>;
+          }> | null;
           style?: "normal";
           listItem?: "bullet" | "number";
           markDefs: Array<{
@@ -1870,6 +1953,7 @@ export type PageQueryResult = {
           variant?: "outline" | "solid";
         }> | null;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -1878,12 +1962,12 @@ export type PageQueryResult = {
         _type: "cardGridSection";
         heading?: string;
         intro: Array<{
-          children?: Array<{
+          children: Array<{
             marks?: Array<string>;
             text?: string;
             _type: "span";
             _key: string;
-          }>;
+          }> | null;
           style?: "normal";
           listItem?: "bullet" | "number";
           markDefs: Array<{
@@ -1939,12 +2023,12 @@ export type PageQueryResult = {
           image?: ImageWithAlt;
           title?: string;
           text: Array<{
-            children?: Array<{
+            children: Array<{
               marks?: Array<string>;
               text?: string;
               _type: "span";
               _key: string;
-            }>;
+            }> | null;
             style?: "normal";
             listItem?: "bullet" | "number";
             markDefs: Array<{
@@ -2037,6 +2121,7 @@ export type PageQueryResult = {
         }> | null;
         columns?: 2 | 3 | 4;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
         items:
@@ -2094,12 +2179,12 @@ export type PageQueryResult = {
         _type: "contactSection";
         heading?: string;
         intro: Array<{
-          children?: Array<{
+          children: Array<{
             marks?: Array<string>;
             text?: string;
             _type: "span";
             _key: string;
-          }>;
+          }> | null;
           style?: "normal";
           listItem?: "bullet" | "number";
           markDefs: Array<{
@@ -2149,6 +2234,7 @@ export type PageQueryResult = {
           _key: string;
         }> | null;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
         contact: {
@@ -2203,12 +2289,12 @@ export type PageQueryResult = {
         _type: "creditsSection";
         heading?: string;
         intro: Array<{
-          children?: Array<{
+          children: Array<{
             marks?: Array<string>;
             text?: string;
             _type: "span";
             _key: string;
-          }>;
+          }> | null;
           style?: "normal";
           listItem?: "bullet" | "number";
           markDefs: Array<{
@@ -2271,6 +2357,7 @@ export type PageQueryResult = {
           _key: string;
         }>;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -2279,12 +2366,12 @@ export type PageQueryResult = {
         _type: "embedSection";
         heading?: string;
         intro: Array<{
-          children?: Array<{
+          children: Array<{
             marks?: Array<string>;
             text?: string;
             _type: "span";
             _key: string;
-          }>;
+          }> | null;
           style?: "normal";
           listItem?: "bullet" | "number";
           markDefs: Array<{
@@ -2337,6 +2424,7 @@ export type PageQueryResult = {
         title?: string;
         height?: "medium" | "short" | "tall";
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -2345,12 +2433,12 @@ export type PageQueryResult = {
         _type: "eventsSection";
         heading?: string;
         intro: Array<{
-          children?: Array<{
+          children: Array<{
             marks?: Array<string>;
             text?: string;
             _type: "span";
             _key: string;
-          }>;
+          }> | null;
           style?: "normal";
           listItem?: "bullet" | "number";
           markDefs: Array<{
@@ -2456,6 +2544,7 @@ export type PageQueryResult = {
         }> | null;
         isPastHidden?: boolean;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -2464,12 +2553,12 @@ export type PageQueryResult = {
         _type: "faqSection";
         heading?: string;
         intro: Array<{
-          children?: Array<{
+          children: Array<{
             marks?: Array<string>;
             text?: string;
             _type: "span";
             _key: string;
-          }>;
+          }> | null;
           style?: "normal";
           listItem?: "bullet" | "number";
           markDefs: Array<{
@@ -2521,12 +2610,12 @@ export type PageQueryResult = {
         items: Array<{
           question?: string;
           answer: Array<{
-            children?: Array<{
+            children: Array<{
               marks?: Array<string>;
               text?: string;
               _type: "span";
               _key: string;
-            }>;
+            }> | null;
             style?: "normal";
             listItem?: "bullet" | "number";
             markDefs: Array<{
@@ -2579,6 +2668,7 @@ export type PageQueryResult = {
           _key: string;
         }> | null;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -2587,12 +2677,12 @@ export type PageQueryResult = {
         _type: "gallerySection";
         heading?: string;
         intro: Array<{
-          children?: Array<{
+          children: Array<{
             marks?: Array<string>;
             text?: string;
             _type: "span";
             _key: string;
-          }>;
+          }> | null;
           style?: "normal";
           listItem?: "bullet" | "number";
           markDefs: Array<{
@@ -2658,6 +2748,7 @@ export type PageQueryResult = {
         layout?: "original" | "square";
         columns?: 2 | 3 | 4;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -2725,6 +2816,7 @@ export type PageQueryResult = {
           } & ImageWithAlt
         >;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
         videoUrl: string | null;
@@ -2734,12 +2826,12 @@ export type PageQueryResult = {
         _type: "imageTextSection";
         heading?: string;
         text: Array<{
-          children?: Array<{
+          children: Array<{
             marks?: Array<string>;
             text?: string;
             _type: "span";
             _key: string;
-          }>;
+          }> | null;
           style?: "normal";
           listItem?: "bullet" | "number";
           markDefs: Array<{
@@ -2836,6 +2928,7 @@ export type PageQueryResult = {
           variant?: "outline" | "solid";
         }> | null;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -2854,6 +2947,7 @@ export type PageQueryResult = {
           _key: string;
         }>;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -2862,12 +2956,12 @@ export type PageQueryResult = {
         _type: "peopleSection";
         heading?: string;
         intro: Array<{
-          children?: Array<{
+          children: Array<{
             marks?: Array<string>;
             text?: string;
             _type: "span";
             _key: string;
-          }>;
+          }> | null;
           style?: "normal";
           listItem?: "bullet" | "number";
           markDefs: Array<{
@@ -2921,12 +3015,12 @@ export type PageQueryResult = {
           role?: string;
           photo?: ImageWithAlt;
           bio: Array<{
-            children?: Array<{
+            children: Array<{
               marks?: Array<string>;
               text?: string;
               _type: "span";
               _key: string;
-            }>;
+            }> | null;
             style?: "normal";
             listItem?: "bullet" | "number";
             markDefs: Array<{
@@ -2983,6 +3077,7 @@ export type PageQueryResult = {
         }> | null;
         columns?: 2 | 3 | 4;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -3000,6 +3095,7 @@ export type PageQueryResult = {
           _key: string;
         }>;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -3008,12 +3104,12 @@ export type PageQueryResult = {
         _type: "priceListSection";
         heading?: string;
         intro: Array<{
-          children?: Array<{
+          children: Array<{
             marks?: Array<string>;
             text?: string;
             _type: "span";
             _key: string;
-          }>;
+          }> | null;
           style?: "normal";
           listItem?: "bullet" | "number";
           markDefs: Array<{
@@ -3070,6 +3166,7 @@ export type PageQueryResult = {
           _key: string;
         }>;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -3078,12 +3175,12 @@ export type PageQueryResult = {
         _type: "pricingSection";
         heading?: string;
         intro: Array<{
-          children?: Array<{
+          children: Array<{
             marks?: Array<string>;
             text?: string;
             _type: "span";
             _key: string;
-          }>;
+          }> | null;
           style?: "normal";
           listItem?: "bullet" | "number";
           markDefs: Array<{
@@ -3188,6 +3285,7 @@ export type PageQueryResult = {
           _key: string;
         }> | null;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -3196,58 +3294,160 @@ export type PageQueryResult = {
         _type: "richTextSection";
         content: Array<
           | {
-              children?: Array<{
-                marks?: Array<string>;
-                text?: string;
-                _type: "span";
-                _key: string;
-              }>;
+              children: Array<
+                | {
+                    icon?:
+                      | "basket"
+                      | "bell"
+                      | "book"
+                      | "briefcase"
+                      | "calendar"
+                      | "clock"
+                      | "comment"
+                      | "creditCard"
+                      | "document"
+                      | "download"
+                      | "envelope"
+                      | "github"
+                      | "globe"
+                      | "grid"
+                      | "heart"
+                      | "help"
+                      | "home"
+                      | "image"
+                      | "images"
+                      | "info"
+                      | "link"
+                      | "linkedin"
+                      | "marker"
+                      | "phone"
+                      | "sparkles"
+                      | "star"
+                      | "tag"
+                      | "user"
+                      | "users"
+                      | "video";
+                    tooltip?: string;
+                    link: {
+                      type:
+                        | "blog"
+                        | "email"
+                        | "file"
+                        | "page"
+                        | "phone"
+                        | "projects"
+                        | "url"
+                        | null;
+                      section: string | null;
+                      url: string | null;
+                      email: string | null;
+                      phone: string | null;
+                      openInNewTab: boolean | null;
+                      page:
+                        | {
+                            _type: "home";
+                            title: string | null;
+                            path: null;
+                          }
+                        | {
+                            _type: "page";
+                            title: string | null;
+                            path: string | null;
+                          }
+                        | {
+                            _type: "post";
+                            title: string | null;
+                            path: string | null;
+                          }
+                        | {
+                            _type: "project";
+                            title: string | null;
+                            path: string | null;
+                          }
+                        | null;
+                      fileName: string | null;
+                    } | null;
+                    _type: "inlineIcon";
+                    _key: string;
+                  }
+                | {
+                    marks?: Array<string>;
+                    text?: string;
+                    _type: "span";
+                    _key: string;
+                  }
+              > | null;
               style?: "blockquote" | "h2" | "h3" | "h4" | "normal";
               listItem?: "bullet" | "number";
-              markDefs: Array<{
-                _key: string;
-                _type: "link";
-                type:
-                  | "blog"
-                  | "email"
-                  | "file"
-                  | "page"
-                  | "phone"
-                  | "projects"
-                  | "url"
-                  | null;
-                page:
-                  | {
-                      _type: "home";
-                      title: string | null;
-                      path: null;
-                    }
-                  | {
-                      _type: "page";
-                      title: string | null;
-                      path: string | null;
-                    }
-                  | {
-                      _type: "post";
-                      title: string | null;
-                      path: string | null;
-                    }
-                  | {
-                      _type: "project";
-                      title: string | null;
-                      path: string | null;
-                    }
-                  | null;
-                section: string | null;
-                url: string | null;
-                openInNewTab: boolean | null;
-                file?: SharedFileReference;
-                email: string | null;
-                phone: string | null;
-                fileName: string | null;
-              }> | null;
+              markDefs: Array<
+                | {
+                    _key: string;
+                    _type: "link";
+                    type:
+                      | "blog"
+                      | "email"
+                      | "file"
+                      | "page"
+                      | "phone"
+                      | "projects"
+                      | "url"
+                      | null;
+                    page:
+                      | {
+                          _type: "home";
+                          title: string | null;
+                          path: null;
+                        }
+                      | {
+                          _type: "page";
+                          title: string | null;
+                          path: string | null;
+                        }
+                      | {
+                          _type: "post";
+                          title: string | null;
+                          path: string | null;
+                        }
+                      | {
+                          _type: "project";
+                          title: string | null;
+                          path: string | null;
+                        }
+                      | null;
+                    section: string | null;
+                    url: string | null;
+                    openInNewTab: boolean | null;
+                    file?: SharedFileReference;
+                    email: string | null;
+                    phone: string | null;
+                    fileName: string | null;
+                  }
+                | {
+                    text?: string;
+                    _type: "tooltip";
+                    _key: string;
+                  }
+              > | null;
               level?: number;
               _type: "block";
+              _key: string;
+            }
+          | {
+              code?: string;
+              language?:
+                | "bash"
+                | "css"
+                | "html"
+                | "javascript"
+                | "json"
+                | "markdown"
+                | "plain"
+                | "python"
+                | "sql"
+                | "typescript"
+                | "yaml";
+              hasCopyButton?: boolean;
+              _type: "codeBlock";
               _key: string;
             }
           | {
@@ -3297,6 +3497,7 @@ export type PageQueryResult = {
             }
         > | null;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -3313,6 +3514,7 @@ export type PageQueryResult = {
           _key: string;
         }>;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -3321,12 +3523,12 @@ export type PageQueryResult = {
         _type: "timelineSection";
         heading?: string;
         intro: Array<{
-          children?: Array<{
+          children: Array<{
             marks?: Array<string>;
             text?: string;
             _type: "span";
             _key: string;
-          }>;
+          }> | null;
           style?: "normal";
           listItem?: "bullet" | "number";
           markDefs: Array<{
@@ -3380,12 +3582,12 @@ export type PageQueryResult = {
           organisation?: string;
           period?: string;
           description: Array<{
-            children?: Array<{
+            children: Array<{
               marks?: Array<string>;
               text?: string;
               _type: "span";
               _key: string;
-            }>;
+            }> | null;
             style?: "normal";
             listItem?: "bullet" | "number";
             markDefs: Array<{
@@ -3438,6 +3640,7 @@ export type PageQueryResult = {
           _key: string;
         }> | null;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -3457,6 +3660,7 @@ export type PageQueryResult = {
         shape?: "cinema" | "square" | "vertical" | "widescreen";
         caption?: string;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -3465,7 +3669,7 @@ export type PageQueryResult = {
 
 // Source: lib/sanity/queries.ts
 // Variable: homeQuery
-// Query: *[_type == "home"][0]{  title, headingLayout, isFullWidth,  sections[isHidden != true]{  ...,  _type == "heroSection" => {    buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    "videoUrl": video.asset->url  },  _type == "richTextSection" => {content[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}},  _type == "imageTextSection" => {    text[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  },  _type == "cardGridSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    cards[]{..., text[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}, link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    "items": select(      source == "posts" => *[_type == "post" && defined(path.current)] | order(publishedAt desc)[0...12]{  _id, _type, title, "path": path.current, publishedAt, when,  "summary": coalesce(summary, excerpt), coverImage, tags},      source == "projects" => [  ...coalesce((*[_type == "projectOrder"][0].projects[]->)[defined(path.current)], []),  ...*[    _type == "project" &&    defined(path.current) &&    !(_id in coalesce(*[_type == "projectOrder"][0].projects[]._ref, []))  ] | order(_createdAt desc)][0...12]{  _id, _type, title, "path": path.current, publishedAt, when,  "summary": coalesce(summary, excerpt), coverImage, tags},      source == "chosen" => coalesce(        (chosen[]->)[defined(path.current)]{  _id, _type, title, "path": path.current, publishedAt, when,  "summary": coalesce(summary, excerpt), coverImage, tags},        []      )    )  },  _type == "callToActionSection" => {    text[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  },  _type == "embedSection" => {intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}},  _type == "gallerySection" => {intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}},  _type == "pricingSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    plans[]{..., buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  },  _type == "priceListSection" => {intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}},  _type == "faqSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    items[]{..., answer[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}}  },  _type == "timelineSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    entries[]{..., description[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}}  },  _type == "creditsSection" => {intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}},  _type == "eventsSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    events[]{..., buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  },  _type == "peopleSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    people[]{..., bio[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}}  },  _type == "contactSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    "contact": *[_type == "settings"][0]{  email, emailPlacement, phone, phonePlacement,  address{street, city, state, postcode, country}, addressPlacement,  openingHours[]{_key, days, opens, closes},  socialLinks[]{_key, platform, label, url, placement}}  },  }}
+// Query: *[_type == "home"][0]{  title, headingLayout, isFullWidth,  sections[isHidden != true]{  ...,  _type == "heroSection" => {    buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    "videoUrl": video.asset->url  },  _type == "richTextSection" => {content[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }}},  _type == "imageTextSection" => {    text[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }},    buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  },  _type == "cardGridSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }},    cards[]{..., text[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }}, link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    "items": select(      source == "posts" => *[_type == "post" && defined(path.current)] | order(publishedAt desc)[0...12]{  _id, _type, title, "path": path.current, publishedAt, when,  "summary": coalesce(summary, excerpt), coverImage, tags},      source == "projects" => [  ...coalesce((*[_type == "projectOrder"][0].projects[]->)[defined(path.current)], []),  ...*[    _type == "project" &&    defined(path.current) &&    !(_id in coalesce(*[_type == "projectOrder"][0].projects[]._ref, []))  ] | order(_createdAt desc)][0...12]{  _id, _type, title, "path": path.current, publishedAt, when,  "summary": coalesce(summary, excerpt), coverImage, tags},      source == "chosen" => coalesce(        (chosen[]->)[defined(path.current)]{  _id, _type, title, "path": path.current, publishedAt, when,  "summary": coalesce(summary, excerpt), coverImage, tags},        []      )    )  },  _type == "callToActionSection" => {    text[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }},    buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  },  _type == "embedSection" => {intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }}},  _type == "gallerySection" => {intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }}},  _type == "pricingSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }},    plans[]{..., buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  },  _type == "priceListSection" => {intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }}},  _type == "faqSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }},    items[]{..., answer[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }}}  },  _type == "timelineSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }},    entries[]{..., description[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }}}  },  _type == "creditsSection" => {intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }}},  _type == "eventsSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }},    events[]{..., buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  },  _type == "peopleSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }},    people[]{..., bio[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }}}  },  _type == "contactSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }},    "contact": *[_type == "settings"][0]{  email, emailPlacement, phone, phonePlacement,  address{street, city, state, postcode, country}, addressPlacement,  openingHours[]{_key, days, opens, closes},  socialLinks[]{_key, platform, label, url, placement}}  },  }}
 export type HomeQueryResult = {
   title: string | null;
   headingLayout: "centered" | "hidden" | "left" | null;
@@ -3476,12 +3680,12 @@ export type HomeQueryResult = {
         _type: "callToActionSection";
         heading?: string;
         text: Array<{
-          children?: Array<{
+          children: Array<{
             marks?: Array<string>;
             text?: string;
             _type: "span";
             _key: string;
-          }>;
+          }> | null;
           style?: "normal";
           listItem?: "bullet" | "number";
           markDefs: Array<{
@@ -3576,6 +3780,7 @@ export type HomeQueryResult = {
           variant?: "outline" | "solid";
         }> | null;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -3584,12 +3789,12 @@ export type HomeQueryResult = {
         _type: "cardGridSection";
         heading?: string;
         intro: Array<{
-          children?: Array<{
+          children: Array<{
             marks?: Array<string>;
             text?: string;
             _type: "span";
             _key: string;
-          }>;
+          }> | null;
           style?: "normal";
           listItem?: "bullet" | "number";
           markDefs: Array<{
@@ -3645,12 +3850,12 @@ export type HomeQueryResult = {
           image?: ImageWithAlt;
           title?: string;
           text: Array<{
-            children?: Array<{
+            children: Array<{
               marks?: Array<string>;
               text?: string;
               _type: "span";
               _key: string;
-            }>;
+            }> | null;
             style?: "normal";
             listItem?: "bullet" | "number";
             markDefs: Array<{
@@ -3743,6 +3948,7 @@ export type HomeQueryResult = {
         }> | null;
         columns?: 2 | 3 | 4;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
         items:
@@ -3800,12 +4006,12 @@ export type HomeQueryResult = {
         _type: "contactSection";
         heading?: string;
         intro: Array<{
-          children?: Array<{
+          children: Array<{
             marks?: Array<string>;
             text?: string;
             _type: "span";
             _key: string;
-          }>;
+          }> | null;
           style?: "normal";
           listItem?: "bullet" | "number";
           markDefs: Array<{
@@ -3855,6 +4061,7 @@ export type HomeQueryResult = {
           _key: string;
         }> | null;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
         contact: {
@@ -3909,12 +4116,12 @@ export type HomeQueryResult = {
         _type: "creditsSection";
         heading?: string;
         intro: Array<{
-          children?: Array<{
+          children: Array<{
             marks?: Array<string>;
             text?: string;
             _type: "span";
             _key: string;
-          }>;
+          }> | null;
           style?: "normal";
           listItem?: "bullet" | "number";
           markDefs: Array<{
@@ -3977,6 +4184,7 @@ export type HomeQueryResult = {
           _key: string;
         }>;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -3985,12 +4193,12 @@ export type HomeQueryResult = {
         _type: "embedSection";
         heading?: string;
         intro: Array<{
-          children?: Array<{
+          children: Array<{
             marks?: Array<string>;
             text?: string;
             _type: "span";
             _key: string;
-          }>;
+          }> | null;
           style?: "normal";
           listItem?: "bullet" | "number";
           markDefs: Array<{
@@ -4043,6 +4251,7 @@ export type HomeQueryResult = {
         title?: string;
         height?: "medium" | "short" | "tall";
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -4051,12 +4260,12 @@ export type HomeQueryResult = {
         _type: "eventsSection";
         heading?: string;
         intro: Array<{
-          children?: Array<{
+          children: Array<{
             marks?: Array<string>;
             text?: string;
             _type: "span";
             _key: string;
-          }>;
+          }> | null;
           style?: "normal";
           listItem?: "bullet" | "number";
           markDefs: Array<{
@@ -4162,6 +4371,7 @@ export type HomeQueryResult = {
         }> | null;
         isPastHidden?: boolean;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -4170,12 +4380,12 @@ export type HomeQueryResult = {
         _type: "faqSection";
         heading?: string;
         intro: Array<{
-          children?: Array<{
+          children: Array<{
             marks?: Array<string>;
             text?: string;
             _type: "span";
             _key: string;
-          }>;
+          }> | null;
           style?: "normal";
           listItem?: "bullet" | "number";
           markDefs: Array<{
@@ -4227,12 +4437,12 @@ export type HomeQueryResult = {
         items: Array<{
           question?: string;
           answer: Array<{
-            children?: Array<{
+            children: Array<{
               marks?: Array<string>;
               text?: string;
               _type: "span";
               _key: string;
-            }>;
+            }> | null;
             style?: "normal";
             listItem?: "bullet" | "number";
             markDefs: Array<{
@@ -4285,6 +4495,7 @@ export type HomeQueryResult = {
           _key: string;
         }> | null;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -4293,12 +4504,12 @@ export type HomeQueryResult = {
         _type: "gallerySection";
         heading?: string;
         intro: Array<{
-          children?: Array<{
+          children: Array<{
             marks?: Array<string>;
             text?: string;
             _type: "span";
             _key: string;
-          }>;
+          }> | null;
           style?: "normal";
           listItem?: "bullet" | "number";
           markDefs: Array<{
@@ -4364,6 +4575,7 @@ export type HomeQueryResult = {
         layout?: "original" | "square";
         columns?: 2 | 3 | 4;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -4431,6 +4643,7 @@ export type HomeQueryResult = {
           } & ImageWithAlt
         >;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
         videoUrl: string | null;
@@ -4440,12 +4653,12 @@ export type HomeQueryResult = {
         _type: "imageTextSection";
         heading?: string;
         text: Array<{
-          children?: Array<{
+          children: Array<{
             marks?: Array<string>;
             text?: string;
             _type: "span";
             _key: string;
-          }>;
+          }> | null;
           style?: "normal";
           listItem?: "bullet" | "number";
           markDefs: Array<{
@@ -4542,6 +4755,7 @@ export type HomeQueryResult = {
           variant?: "outline" | "solid";
         }> | null;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -4560,6 +4774,7 @@ export type HomeQueryResult = {
           _key: string;
         }>;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -4568,12 +4783,12 @@ export type HomeQueryResult = {
         _type: "peopleSection";
         heading?: string;
         intro: Array<{
-          children?: Array<{
+          children: Array<{
             marks?: Array<string>;
             text?: string;
             _type: "span";
             _key: string;
-          }>;
+          }> | null;
           style?: "normal";
           listItem?: "bullet" | "number";
           markDefs: Array<{
@@ -4627,12 +4842,12 @@ export type HomeQueryResult = {
           role?: string;
           photo?: ImageWithAlt;
           bio: Array<{
-            children?: Array<{
+            children: Array<{
               marks?: Array<string>;
               text?: string;
               _type: "span";
               _key: string;
-            }>;
+            }> | null;
             style?: "normal";
             listItem?: "bullet" | "number";
             markDefs: Array<{
@@ -4689,6 +4904,7 @@ export type HomeQueryResult = {
         }> | null;
         columns?: 2 | 3 | 4;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -4706,6 +4922,7 @@ export type HomeQueryResult = {
           _key: string;
         }>;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -4714,12 +4931,12 @@ export type HomeQueryResult = {
         _type: "priceListSection";
         heading?: string;
         intro: Array<{
-          children?: Array<{
+          children: Array<{
             marks?: Array<string>;
             text?: string;
             _type: "span";
             _key: string;
-          }>;
+          }> | null;
           style?: "normal";
           listItem?: "bullet" | "number";
           markDefs: Array<{
@@ -4776,6 +4993,7 @@ export type HomeQueryResult = {
           _key: string;
         }>;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -4784,12 +5002,12 @@ export type HomeQueryResult = {
         _type: "pricingSection";
         heading?: string;
         intro: Array<{
-          children?: Array<{
+          children: Array<{
             marks?: Array<string>;
             text?: string;
             _type: "span";
             _key: string;
-          }>;
+          }> | null;
           style?: "normal";
           listItem?: "bullet" | "number";
           markDefs: Array<{
@@ -4894,6 +5112,7 @@ export type HomeQueryResult = {
           _key: string;
         }> | null;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -4902,58 +5121,160 @@ export type HomeQueryResult = {
         _type: "richTextSection";
         content: Array<
           | {
-              children?: Array<{
-                marks?: Array<string>;
-                text?: string;
-                _type: "span";
-                _key: string;
-              }>;
+              children: Array<
+                | {
+                    icon?:
+                      | "basket"
+                      | "bell"
+                      | "book"
+                      | "briefcase"
+                      | "calendar"
+                      | "clock"
+                      | "comment"
+                      | "creditCard"
+                      | "document"
+                      | "download"
+                      | "envelope"
+                      | "github"
+                      | "globe"
+                      | "grid"
+                      | "heart"
+                      | "help"
+                      | "home"
+                      | "image"
+                      | "images"
+                      | "info"
+                      | "link"
+                      | "linkedin"
+                      | "marker"
+                      | "phone"
+                      | "sparkles"
+                      | "star"
+                      | "tag"
+                      | "user"
+                      | "users"
+                      | "video";
+                    tooltip?: string;
+                    link: {
+                      type:
+                        | "blog"
+                        | "email"
+                        | "file"
+                        | "page"
+                        | "phone"
+                        | "projects"
+                        | "url"
+                        | null;
+                      section: string | null;
+                      url: string | null;
+                      email: string | null;
+                      phone: string | null;
+                      openInNewTab: boolean | null;
+                      page:
+                        | {
+                            _type: "home";
+                            title: string | null;
+                            path: null;
+                          }
+                        | {
+                            _type: "page";
+                            title: string | null;
+                            path: string | null;
+                          }
+                        | {
+                            _type: "post";
+                            title: string | null;
+                            path: string | null;
+                          }
+                        | {
+                            _type: "project";
+                            title: string | null;
+                            path: string | null;
+                          }
+                        | null;
+                      fileName: string | null;
+                    } | null;
+                    _type: "inlineIcon";
+                    _key: string;
+                  }
+                | {
+                    marks?: Array<string>;
+                    text?: string;
+                    _type: "span";
+                    _key: string;
+                  }
+              > | null;
               style?: "blockquote" | "h2" | "h3" | "h4" | "normal";
               listItem?: "bullet" | "number";
-              markDefs: Array<{
-                _key: string;
-                _type: "link";
-                type:
-                  | "blog"
-                  | "email"
-                  | "file"
-                  | "page"
-                  | "phone"
-                  | "projects"
-                  | "url"
-                  | null;
-                page:
-                  | {
-                      _type: "home";
-                      title: string | null;
-                      path: null;
-                    }
-                  | {
-                      _type: "page";
-                      title: string | null;
-                      path: string | null;
-                    }
-                  | {
-                      _type: "post";
-                      title: string | null;
-                      path: string | null;
-                    }
-                  | {
-                      _type: "project";
-                      title: string | null;
-                      path: string | null;
-                    }
-                  | null;
-                section: string | null;
-                url: string | null;
-                openInNewTab: boolean | null;
-                file?: SharedFileReference;
-                email: string | null;
-                phone: string | null;
-                fileName: string | null;
-              }> | null;
+              markDefs: Array<
+                | {
+                    _key: string;
+                    _type: "link";
+                    type:
+                      | "blog"
+                      | "email"
+                      | "file"
+                      | "page"
+                      | "phone"
+                      | "projects"
+                      | "url"
+                      | null;
+                    page:
+                      | {
+                          _type: "home";
+                          title: string | null;
+                          path: null;
+                        }
+                      | {
+                          _type: "page";
+                          title: string | null;
+                          path: string | null;
+                        }
+                      | {
+                          _type: "post";
+                          title: string | null;
+                          path: string | null;
+                        }
+                      | {
+                          _type: "project";
+                          title: string | null;
+                          path: string | null;
+                        }
+                      | null;
+                    section: string | null;
+                    url: string | null;
+                    openInNewTab: boolean | null;
+                    file?: SharedFileReference;
+                    email: string | null;
+                    phone: string | null;
+                    fileName: string | null;
+                  }
+                | {
+                    text?: string;
+                    _type: "tooltip";
+                    _key: string;
+                  }
+              > | null;
               level?: number;
               _type: "block";
+              _key: string;
+            }
+          | {
+              code?: string;
+              language?:
+                | "bash"
+                | "css"
+                | "html"
+                | "javascript"
+                | "json"
+                | "markdown"
+                | "plain"
+                | "python"
+                | "sql"
+                | "typescript"
+                | "yaml";
+              hasCopyButton?: boolean;
+              _type: "codeBlock";
               _key: string;
             }
           | {
@@ -5003,6 +5324,7 @@ export type HomeQueryResult = {
             }
         > | null;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -5019,6 +5341,7 @@ export type HomeQueryResult = {
           _key: string;
         }>;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -5027,12 +5350,12 @@ export type HomeQueryResult = {
         _type: "timelineSection";
         heading?: string;
         intro: Array<{
-          children?: Array<{
+          children: Array<{
             marks?: Array<string>;
             text?: string;
             _type: "span";
             _key: string;
-          }>;
+          }> | null;
           style?: "normal";
           listItem?: "bullet" | "number";
           markDefs: Array<{
@@ -5086,12 +5409,12 @@ export type HomeQueryResult = {
           organisation?: string;
           period?: string;
           description: Array<{
-            children?: Array<{
+            children: Array<{
               marks?: Array<string>;
               text?: string;
               _type: "span";
               _key: string;
-            }>;
+            }> | null;
             style?: "normal";
             listItem?: "bullet" | "number";
             markDefs: Array<{
@@ -5144,6 +5467,7 @@ export type HomeQueryResult = {
           _key: string;
         }> | null;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -5163,6 +5487,7 @@ export type HomeQueryResult = {
         shape?: "cinema" | "square" | "vertical" | "widescreen";
         caption?: string;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -5616,67 +5941,170 @@ export type PostsQueryResult = Array<{
 
 // Source: lib/sanity/queries.ts
 // Variable: postQuery
-// Query: *[_type == "post" && path.current == $path][0]{  title, publishedAt, excerpt, coverImage, tags,  content[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}}
+// Query: *[_type == "post" && path.current == $path][0]{  title, publishedAt, excerpt, coverImage, tags, hasHeadingLinks,  content[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }}}
 export type PostQueryResult = {
   title: string | null;
   publishedAt: string | null;
   excerpt: string | null;
   coverImage: ImageWithAlt | null;
   tags: Array<string> | null;
+  hasHeadingLinks: boolean | null;
   content: Array<
     | {
-        children?: Array<{
-          marks?: Array<string>;
-          text?: string;
-          _type: "span";
-          _key: string;
-        }>;
+        children: Array<
+          | {
+              icon?:
+                | "basket"
+                | "bell"
+                | "book"
+                | "briefcase"
+                | "calendar"
+                | "clock"
+                | "comment"
+                | "creditCard"
+                | "document"
+                | "download"
+                | "envelope"
+                | "github"
+                | "globe"
+                | "grid"
+                | "heart"
+                | "help"
+                | "home"
+                | "image"
+                | "images"
+                | "info"
+                | "link"
+                | "linkedin"
+                | "marker"
+                | "phone"
+                | "sparkles"
+                | "star"
+                | "tag"
+                | "user"
+                | "users"
+                | "video";
+              tooltip?: string;
+              link: {
+                type:
+                  | "blog"
+                  | "email"
+                  | "file"
+                  | "page"
+                  | "phone"
+                  | "projects"
+                  | "url"
+                  | null;
+                section: string | null;
+                url: string | null;
+                email: string | null;
+                phone: string | null;
+                openInNewTab: boolean | null;
+                page:
+                  | {
+                      _type: "home";
+                      title: string | null;
+                      path: null;
+                    }
+                  | {
+                      _type: "page";
+                      title: string | null;
+                      path: string | null;
+                    }
+                  | {
+                      _type: "post";
+                      title: string | null;
+                      path: string | null;
+                    }
+                  | {
+                      _type: "project";
+                      title: string | null;
+                      path: string | null;
+                    }
+                  | null;
+                fileName: string | null;
+              } | null;
+              _type: "inlineIcon";
+              _key: string;
+            }
+          | {
+              marks?: Array<string>;
+              text?: string;
+              _type: "span";
+              _key: string;
+            }
+        > | null;
         style?: "blockquote" | "h2" | "h3" | "h4" | "normal";
         listItem?: "bullet" | "number";
-        markDefs: Array<{
-          _key: string;
-          _type: "link";
-          type:
-            | "blog"
-            | "email"
-            | "file"
-            | "page"
-            | "phone"
-            | "projects"
-            | "url"
-            | null;
-          page:
-            | {
-                _type: "home";
-                title: string | null;
-                path: null;
-              }
-            | {
-                _type: "page";
-                title: string | null;
-                path: string | null;
-              }
-            | {
-                _type: "post";
-                title: string | null;
-                path: string | null;
-              }
-            | {
-                _type: "project";
-                title: string | null;
-                path: string | null;
-              }
-            | null;
-          section: string | null;
-          url: string | null;
-          openInNewTab: boolean | null;
-          file?: SharedFileReference;
-          email: string | null;
-          phone: string | null;
-          fileName: string | null;
-        }> | null;
+        markDefs: Array<
+          | {
+              _key: string;
+              _type: "link";
+              type:
+                | "blog"
+                | "email"
+                | "file"
+                | "page"
+                | "phone"
+                | "projects"
+                | "url"
+                | null;
+              page:
+                | {
+                    _type: "home";
+                    title: string | null;
+                    path: null;
+                  }
+                | {
+                    _type: "page";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | {
+                    _type: "post";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | {
+                    _type: "project";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | null;
+              section: string | null;
+              url: string | null;
+              openInNewTab: boolean | null;
+              file?: SharedFileReference;
+              email: string | null;
+              phone: string | null;
+              fileName: string | null;
+            }
+          | {
+              text?: string;
+              _type: "tooltip";
+              _key: string;
+            }
+        > | null;
         level?: number;
         _type: "block";
+        _key: string;
+      }
+    | {
+        code?: string;
+        language?:
+          | "bash"
+          | "css"
+          | "html"
+          | "javascript"
+          | "json"
+          | "markdown"
+          | "plain"
+          | "python"
+          | "sql"
+          | "typescript"
+          | "yaml";
+        hasCopyButton?: boolean;
+        _type: "codeBlock";
         _key: string;
       }
     | {
@@ -5780,7 +6208,7 @@ export type PortfolioOptionsQueryResult = {
 
 // Source: lib/sanity/queries.ts
 // Variable: projectQuery
-// Query: *[_type == "project" && path.current == $path][0]{  title, summary, coverImage, when, client, tags,  link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current},  content[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},  details[]{_key, label, value},  sections[isHidden != true]{  ...,  _type == "heroSection" => {    buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    "videoUrl": video.asset->url  },  _type == "richTextSection" => {content[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}},  _type == "imageTextSection" => {    text[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  },  _type == "cardGridSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    cards[]{..., text[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}, link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    "items": select(      source == "posts" => *[_type == "post" && defined(path.current)] | order(publishedAt desc)[0...12]{  _id, _type, title, "path": path.current, publishedAt, when,  "summary": coalesce(summary, excerpt), coverImage, tags},      source == "projects" => [  ...coalesce((*[_type == "projectOrder"][0].projects[]->)[defined(path.current)], []),  ...*[    _type == "project" &&    defined(path.current) &&    !(_id in coalesce(*[_type == "projectOrder"][0].projects[]._ref, []))  ] | order(_createdAt desc)][0...12]{  _id, _type, title, "path": path.current, publishedAt, when,  "summary": coalesce(summary, excerpt), coverImage, tags},      source == "chosen" => coalesce(        (chosen[]->)[defined(path.current)]{  _id, _type, title, "path": path.current, publishedAt, when,  "summary": coalesce(summary, excerpt), coverImage, tags},        []      )    )  },  _type == "callToActionSection" => {    text[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  },  _type == "embedSection" => {intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}},  _type == "gallerySection" => {intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}},  _type == "pricingSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    plans[]{..., buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  },  _type == "priceListSection" => {intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}},  _type == "faqSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    items[]{..., answer[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}}  },  _type == "timelineSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    entries[]{..., description[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}}  },  _type == "creditsSection" => {intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}},  _type == "eventsSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    events[]{..., buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  },  _type == "peopleSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    people[]{..., bio[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }}}  },  _type == "contactSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  }},    "contact": *[_type == "settings"][0]{  email, emailPlacement, phone, phonePlacement,  address{street, city, state, postcode, country}, addressPlacement,  openingHours[]{_key, days, opens, closes},  socialLinks[]{_key, platform, label, url, placement}}  },  }}
+// Query: *[_type == "project" && path.current == $path][0]{  title, summary, coverImage, when, client, tags, hasHeadingLinks,  link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current},  content[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }},  details[]{_key, label, value},  sections[isHidden != true]{  ...,  _type == "heroSection" => {    buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    "videoUrl": video.asset->url  },  _type == "richTextSection" => {content[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }}},  _type == "imageTextSection" => {    text[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }},    buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  },  _type == "cardGridSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }},    cards[]{..., text[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }}, link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    "items": select(      source == "posts" => *[_type == "post" && defined(path.current)] | order(publishedAt desc)[0...12]{  _id, _type, title, "path": path.current, publishedAt, when,  "summary": coalesce(summary, excerpt), coverImage, tags},      source == "projects" => [  ...coalesce((*[_type == "projectOrder"][0].projects[]->)[defined(path.current)], []),  ...*[    _type == "project" &&    defined(path.current) &&    !(_id in coalesce(*[_type == "projectOrder"][0].projects[]._ref, []))  ] | order(_createdAt desc)][0...12]{  _id, _type, title, "path": path.current, publishedAt, when,  "summary": coalesce(summary, excerpt), coverImage, tags},      source == "chosen" => coalesce(        (chosen[]->)[defined(path.current)]{  _id, _type, title, "path": path.current, publishedAt, when,  "summary": coalesce(summary, excerpt), coverImage, tags},        []      )    )  },  _type == "callToActionSection" => {    text[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }},    buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}  },  _type == "embedSection" => {intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }}},  _type == "gallerySection" => {intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }}},  _type == "pricingSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }},    plans[]{..., buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  },  _type == "priceListSection" => {intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }}},  _type == "faqSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }},    items[]{..., answer[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }}}  },  _type == "timelineSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }},    entries[]{..., description[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }}}  },  _type == "creditsSection" => {intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }}},  _type == "eventsSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }},    events[]{..., buttons[]{..., link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  },  _type == "peopleSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }},    people[]{..., bio[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }}}  },  _type == "contactSection" => {    intro[]{  ...,  _type == "block" => {    ...,    markDefs[]{..., _type == "link" => {  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}},    children[]{..., _type == "inlineIcon" => {link{  type, section, url, email, phone, openInNewTab,  "page": page->{_type, title, "path": path.current},  "fileName": file->name.current}}}  }},    "contact": *[_type == "settings"][0]{  email, emailPlacement, phone, phonePlacement,  address{street, city, state, postcode, country}, addressPlacement,  openingHours[]{_key, days, opens, closes},  socialLinks[]{_key, platform, label, url, placement}}  },  }}
 export type ProjectQueryResult = {
   title: string | null;
   summary: string | null;
@@ -5788,6 +6216,7 @@ export type ProjectQueryResult = {
   when: string | null;
   client: string | null;
   tags: Array<string> | null;
+  hasHeadingLinks: boolean | null;
   link: {
     type:
       "blog" | "email" | "file" | "page" | "phone" | "projects" | "url" | null;
@@ -5822,58 +6251,160 @@ export type ProjectQueryResult = {
   } | null;
   content: Array<
     | {
-        children?: Array<{
-          marks?: Array<string>;
-          text?: string;
-          _type: "span";
-          _key: string;
-        }>;
+        children: Array<
+          | {
+              icon?:
+                | "basket"
+                | "bell"
+                | "book"
+                | "briefcase"
+                | "calendar"
+                | "clock"
+                | "comment"
+                | "creditCard"
+                | "document"
+                | "download"
+                | "envelope"
+                | "github"
+                | "globe"
+                | "grid"
+                | "heart"
+                | "help"
+                | "home"
+                | "image"
+                | "images"
+                | "info"
+                | "link"
+                | "linkedin"
+                | "marker"
+                | "phone"
+                | "sparkles"
+                | "star"
+                | "tag"
+                | "user"
+                | "users"
+                | "video";
+              tooltip?: string;
+              link: {
+                type:
+                  | "blog"
+                  | "email"
+                  | "file"
+                  | "page"
+                  | "phone"
+                  | "projects"
+                  | "url"
+                  | null;
+                section: string | null;
+                url: string | null;
+                email: string | null;
+                phone: string | null;
+                openInNewTab: boolean | null;
+                page:
+                  | {
+                      _type: "home";
+                      title: string | null;
+                      path: null;
+                    }
+                  | {
+                      _type: "page";
+                      title: string | null;
+                      path: string | null;
+                    }
+                  | {
+                      _type: "post";
+                      title: string | null;
+                      path: string | null;
+                    }
+                  | {
+                      _type: "project";
+                      title: string | null;
+                      path: string | null;
+                    }
+                  | null;
+                fileName: string | null;
+              } | null;
+              _type: "inlineIcon";
+              _key: string;
+            }
+          | {
+              marks?: Array<string>;
+              text?: string;
+              _type: "span";
+              _key: string;
+            }
+        > | null;
         style?: "blockquote" | "h2" | "h3" | "h4" | "normal";
         listItem?: "bullet" | "number";
-        markDefs: Array<{
-          _key: string;
-          _type: "link";
-          type:
-            | "blog"
-            | "email"
-            | "file"
-            | "page"
-            | "phone"
-            | "projects"
-            | "url"
-            | null;
-          page:
-            | {
-                _type: "home";
-                title: string | null;
-                path: null;
-              }
-            | {
-                _type: "page";
-                title: string | null;
-                path: string | null;
-              }
-            | {
-                _type: "post";
-                title: string | null;
-                path: string | null;
-              }
-            | {
-                _type: "project";
-                title: string | null;
-                path: string | null;
-              }
-            | null;
-          section: string | null;
-          url: string | null;
-          openInNewTab: boolean | null;
-          file?: SharedFileReference;
-          email: string | null;
-          phone: string | null;
-          fileName: string | null;
-        }> | null;
+        markDefs: Array<
+          | {
+              _key: string;
+              _type: "link";
+              type:
+                | "blog"
+                | "email"
+                | "file"
+                | "page"
+                | "phone"
+                | "projects"
+                | "url"
+                | null;
+              page:
+                | {
+                    _type: "home";
+                    title: string | null;
+                    path: null;
+                  }
+                | {
+                    _type: "page";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | {
+                    _type: "post";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | {
+                    _type: "project";
+                    title: string | null;
+                    path: string | null;
+                  }
+                | null;
+              section: string | null;
+              url: string | null;
+              openInNewTab: boolean | null;
+              file?: SharedFileReference;
+              email: string | null;
+              phone: string | null;
+              fileName: string | null;
+            }
+          | {
+              text?: string;
+              _type: "tooltip";
+              _key: string;
+            }
+        > | null;
         level?: number;
         _type: "block";
+        _key: string;
+      }
+    | {
+        code?: string;
+        language?:
+          | "bash"
+          | "css"
+          | "html"
+          | "javascript"
+          | "json"
+          | "markdown"
+          | "plain"
+          | "python"
+          | "sql"
+          | "typescript"
+          | "yaml";
+        hasCopyButton?: boolean;
+        _type: "codeBlock";
         _key: string;
       }
     | {
@@ -5933,12 +6464,12 @@ export type ProjectQueryResult = {
         _type: "callToActionSection";
         heading?: string;
         text: Array<{
-          children?: Array<{
+          children: Array<{
             marks?: Array<string>;
             text?: string;
             _type: "span";
             _key: string;
-          }>;
+          }> | null;
           style?: "normal";
           listItem?: "bullet" | "number";
           markDefs: Array<{
@@ -6033,6 +6564,7 @@ export type ProjectQueryResult = {
           variant?: "outline" | "solid";
         }> | null;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -6041,12 +6573,12 @@ export type ProjectQueryResult = {
         _type: "cardGridSection";
         heading?: string;
         intro: Array<{
-          children?: Array<{
+          children: Array<{
             marks?: Array<string>;
             text?: string;
             _type: "span";
             _key: string;
-          }>;
+          }> | null;
           style?: "normal";
           listItem?: "bullet" | "number";
           markDefs: Array<{
@@ -6102,12 +6634,12 @@ export type ProjectQueryResult = {
           image?: ImageWithAlt;
           title?: string;
           text: Array<{
-            children?: Array<{
+            children: Array<{
               marks?: Array<string>;
               text?: string;
               _type: "span";
               _key: string;
-            }>;
+            }> | null;
             style?: "normal";
             listItem?: "bullet" | "number";
             markDefs: Array<{
@@ -6200,6 +6732,7 @@ export type ProjectQueryResult = {
         }> | null;
         columns?: 2 | 3 | 4;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
         items:
@@ -6257,12 +6790,12 @@ export type ProjectQueryResult = {
         _type: "contactSection";
         heading?: string;
         intro: Array<{
-          children?: Array<{
+          children: Array<{
             marks?: Array<string>;
             text?: string;
             _type: "span";
             _key: string;
-          }>;
+          }> | null;
           style?: "normal";
           listItem?: "bullet" | "number";
           markDefs: Array<{
@@ -6312,6 +6845,7 @@ export type ProjectQueryResult = {
           _key: string;
         }> | null;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
         contact: {
@@ -6366,12 +6900,12 @@ export type ProjectQueryResult = {
         _type: "creditsSection";
         heading?: string;
         intro: Array<{
-          children?: Array<{
+          children: Array<{
             marks?: Array<string>;
             text?: string;
             _type: "span";
             _key: string;
-          }>;
+          }> | null;
           style?: "normal";
           listItem?: "bullet" | "number";
           markDefs: Array<{
@@ -6434,6 +6968,7 @@ export type ProjectQueryResult = {
           _key: string;
         }>;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -6442,12 +6977,12 @@ export type ProjectQueryResult = {
         _type: "embedSection";
         heading?: string;
         intro: Array<{
-          children?: Array<{
+          children: Array<{
             marks?: Array<string>;
             text?: string;
             _type: "span";
             _key: string;
-          }>;
+          }> | null;
           style?: "normal";
           listItem?: "bullet" | "number";
           markDefs: Array<{
@@ -6500,6 +7035,7 @@ export type ProjectQueryResult = {
         title?: string;
         height?: "medium" | "short" | "tall";
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -6508,12 +7044,12 @@ export type ProjectQueryResult = {
         _type: "eventsSection";
         heading?: string;
         intro: Array<{
-          children?: Array<{
+          children: Array<{
             marks?: Array<string>;
             text?: string;
             _type: "span";
             _key: string;
-          }>;
+          }> | null;
           style?: "normal";
           listItem?: "bullet" | "number";
           markDefs: Array<{
@@ -6619,6 +7155,7 @@ export type ProjectQueryResult = {
         }> | null;
         isPastHidden?: boolean;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -6627,12 +7164,12 @@ export type ProjectQueryResult = {
         _type: "faqSection";
         heading?: string;
         intro: Array<{
-          children?: Array<{
+          children: Array<{
             marks?: Array<string>;
             text?: string;
             _type: "span";
             _key: string;
-          }>;
+          }> | null;
           style?: "normal";
           listItem?: "bullet" | "number";
           markDefs: Array<{
@@ -6684,12 +7221,12 @@ export type ProjectQueryResult = {
         items: Array<{
           question?: string;
           answer: Array<{
-            children?: Array<{
+            children: Array<{
               marks?: Array<string>;
               text?: string;
               _type: "span";
               _key: string;
-            }>;
+            }> | null;
             style?: "normal";
             listItem?: "bullet" | "number";
             markDefs: Array<{
@@ -6742,6 +7279,7 @@ export type ProjectQueryResult = {
           _key: string;
         }> | null;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -6750,12 +7288,12 @@ export type ProjectQueryResult = {
         _type: "gallerySection";
         heading?: string;
         intro: Array<{
-          children?: Array<{
+          children: Array<{
             marks?: Array<string>;
             text?: string;
             _type: "span";
             _key: string;
-          }>;
+          }> | null;
           style?: "normal";
           listItem?: "bullet" | "number";
           markDefs: Array<{
@@ -6821,6 +7359,7 @@ export type ProjectQueryResult = {
         layout?: "original" | "square";
         columns?: 2 | 3 | 4;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -6888,6 +7427,7 @@ export type ProjectQueryResult = {
           } & ImageWithAlt
         >;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
         videoUrl: string | null;
@@ -6897,12 +7437,12 @@ export type ProjectQueryResult = {
         _type: "imageTextSection";
         heading?: string;
         text: Array<{
-          children?: Array<{
+          children: Array<{
             marks?: Array<string>;
             text?: string;
             _type: "span";
             _key: string;
-          }>;
+          }> | null;
           style?: "normal";
           listItem?: "bullet" | "number";
           markDefs: Array<{
@@ -6999,6 +7539,7 @@ export type ProjectQueryResult = {
           variant?: "outline" | "solid";
         }> | null;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -7017,6 +7558,7 @@ export type ProjectQueryResult = {
           _key: string;
         }>;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -7025,12 +7567,12 @@ export type ProjectQueryResult = {
         _type: "peopleSection";
         heading?: string;
         intro: Array<{
-          children?: Array<{
+          children: Array<{
             marks?: Array<string>;
             text?: string;
             _type: "span";
             _key: string;
-          }>;
+          }> | null;
           style?: "normal";
           listItem?: "bullet" | "number";
           markDefs: Array<{
@@ -7084,12 +7626,12 @@ export type ProjectQueryResult = {
           role?: string;
           photo?: ImageWithAlt;
           bio: Array<{
-            children?: Array<{
+            children: Array<{
               marks?: Array<string>;
               text?: string;
               _type: "span";
               _key: string;
-            }>;
+            }> | null;
             style?: "normal";
             listItem?: "bullet" | "number";
             markDefs: Array<{
@@ -7146,6 +7688,7 @@ export type ProjectQueryResult = {
         }> | null;
         columns?: 2 | 3 | 4;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -7163,6 +7706,7 @@ export type ProjectQueryResult = {
           _key: string;
         }>;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -7171,12 +7715,12 @@ export type ProjectQueryResult = {
         _type: "priceListSection";
         heading?: string;
         intro: Array<{
-          children?: Array<{
+          children: Array<{
             marks?: Array<string>;
             text?: string;
             _type: "span";
             _key: string;
-          }>;
+          }> | null;
           style?: "normal";
           listItem?: "bullet" | "number";
           markDefs: Array<{
@@ -7233,6 +7777,7 @@ export type ProjectQueryResult = {
           _key: string;
         }>;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -7241,12 +7786,12 @@ export type ProjectQueryResult = {
         _type: "pricingSection";
         heading?: string;
         intro: Array<{
-          children?: Array<{
+          children: Array<{
             marks?: Array<string>;
             text?: string;
             _type: "span";
             _key: string;
-          }>;
+          }> | null;
           style?: "normal";
           listItem?: "bullet" | "number";
           markDefs: Array<{
@@ -7351,6 +7896,7 @@ export type ProjectQueryResult = {
           _key: string;
         }> | null;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -7359,58 +7905,160 @@ export type ProjectQueryResult = {
         _type: "richTextSection";
         content: Array<
           | {
-              children?: Array<{
-                marks?: Array<string>;
-                text?: string;
-                _type: "span";
-                _key: string;
-              }>;
+              children: Array<
+                | {
+                    icon?:
+                      | "basket"
+                      | "bell"
+                      | "book"
+                      | "briefcase"
+                      | "calendar"
+                      | "clock"
+                      | "comment"
+                      | "creditCard"
+                      | "document"
+                      | "download"
+                      | "envelope"
+                      | "github"
+                      | "globe"
+                      | "grid"
+                      | "heart"
+                      | "help"
+                      | "home"
+                      | "image"
+                      | "images"
+                      | "info"
+                      | "link"
+                      | "linkedin"
+                      | "marker"
+                      | "phone"
+                      | "sparkles"
+                      | "star"
+                      | "tag"
+                      | "user"
+                      | "users"
+                      | "video";
+                    tooltip?: string;
+                    link: {
+                      type:
+                        | "blog"
+                        | "email"
+                        | "file"
+                        | "page"
+                        | "phone"
+                        | "projects"
+                        | "url"
+                        | null;
+                      section: string | null;
+                      url: string | null;
+                      email: string | null;
+                      phone: string | null;
+                      openInNewTab: boolean | null;
+                      page:
+                        | {
+                            _type: "home";
+                            title: string | null;
+                            path: null;
+                          }
+                        | {
+                            _type: "page";
+                            title: string | null;
+                            path: string | null;
+                          }
+                        | {
+                            _type: "post";
+                            title: string | null;
+                            path: string | null;
+                          }
+                        | {
+                            _type: "project";
+                            title: string | null;
+                            path: string | null;
+                          }
+                        | null;
+                      fileName: string | null;
+                    } | null;
+                    _type: "inlineIcon";
+                    _key: string;
+                  }
+                | {
+                    marks?: Array<string>;
+                    text?: string;
+                    _type: "span";
+                    _key: string;
+                  }
+              > | null;
               style?: "blockquote" | "h2" | "h3" | "h4" | "normal";
               listItem?: "bullet" | "number";
-              markDefs: Array<{
-                _key: string;
-                _type: "link";
-                type:
-                  | "blog"
-                  | "email"
-                  | "file"
-                  | "page"
-                  | "phone"
-                  | "projects"
-                  | "url"
-                  | null;
-                page:
-                  | {
-                      _type: "home";
-                      title: string | null;
-                      path: null;
-                    }
-                  | {
-                      _type: "page";
-                      title: string | null;
-                      path: string | null;
-                    }
-                  | {
-                      _type: "post";
-                      title: string | null;
-                      path: string | null;
-                    }
-                  | {
-                      _type: "project";
-                      title: string | null;
-                      path: string | null;
-                    }
-                  | null;
-                section: string | null;
-                url: string | null;
-                openInNewTab: boolean | null;
-                file?: SharedFileReference;
-                email: string | null;
-                phone: string | null;
-                fileName: string | null;
-              }> | null;
+              markDefs: Array<
+                | {
+                    _key: string;
+                    _type: "link";
+                    type:
+                      | "blog"
+                      | "email"
+                      | "file"
+                      | "page"
+                      | "phone"
+                      | "projects"
+                      | "url"
+                      | null;
+                    page:
+                      | {
+                          _type: "home";
+                          title: string | null;
+                          path: null;
+                        }
+                      | {
+                          _type: "page";
+                          title: string | null;
+                          path: string | null;
+                        }
+                      | {
+                          _type: "post";
+                          title: string | null;
+                          path: string | null;
+                        }
+                      | {
+                          _type: "project";
+                          title: string | null;
+                          path: string | null;
+                        }
+                      | null;
+                    section: string | null;
+                    url: string | null;
+                    openInNewTab: boolean | null;
+                    file?: SharedFileReference;
+                    email: string | null;
+                    phone: string | null;
+                    fileName: string | null;
+                  }
+                | {
+                    text?: string;
+                    _type: "tooltip";
+                    _key: string;
+                  }
+              > | null;
               level?: number;
               _type: "block";
+              _key: string;
+            }
+          | {
+              code?: string;
+              language?:
+                | "bash"
+                | "css"
+                | "html"
+                | "javascript"
+                | "json"
+                | "markdown"
+                | "plain"
+                | "python"
+                | "sql"
+                | "typescript"
+                | "yaml";
+              hasCopyButton?: boolean;
+              _type: "codeBlock";
               _key: string;
             }
           | {
@@ -7460,6 +8108,7 @@ export type ProjectQueryResult = {
             }
         > | null;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -7476,6 +8125,7 @@ export type ProjectQueryResult = {
           _key: string;
         }>;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -7484,12 +8134,12 @@ export type ProjectQueryResult = {
         _type: "timelineSection";
         heading?: string;
         intro: Array<{
-          children?: Array<{
+          children: Array<{
             marks?: Array<string>;
             text?: string;
             _type: "span";
             _key: string;
-          }>;
+          }> | null;
           style?: "normal";
           listItem?: "bullet" | "number";
           markDefs: Array<{
@@ -7543,12 +8193,12 @@ export type ProjectQueryResult = {
           organisation?: string;
           period?: string;
           description: Array<{
-            children?: Array<{
+            children: Array<{
               marks?: Array<string>;
               text?: string;
               _type: "span";
               _key: string;
-            }>;
+            }> | null;
             style?: "normal";
             listItem?: "bullet" | "number";
             markDefs: Array<{
@@ -7601,6 +8251,7 @@ export type ProjectQueryResult = {
           _key: string;
         }> | null;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -7620,6 +8271,7 @@ export type ProjectQueryResult = {
         shape?: "cinema" | "square" | "vertical" | "widescreen";
         caption?: string;
         anchor?: string;
+        hasHeadingLinks?: boolean;
         isHidden?: boolean;
         style?: SectionStyle;
       }
@@ -7710,20 +8362,20 @@ declare global {
   interface SanityQueries {
     '\n*[_type == "settings"][0]{\n  title, description, footerText, shareImage, language,\n  \n  email, emailPlacement, phone, phonePlacement,\n  address{street, city, state, postcode, country}, addressPlacement,\n  openingHours[]{_key, days, opens, closes},\n  socialLinks[]{_key, platform, label, url, placement}\n,\n  "footerLinks": footerLinks[]{\n  _key, icon, "label": coalesce(label, link.page->title), link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}\n},\n  ownerType, ownerName, googleSiteVerification,\n  isFooterHidden, isFooterSticky\n}\n': SettingsQueryResult;
     '\n*[_type == "branding"][0]{logo, favicon, theme}\n': BrandingQueryResult;
-    '\n*[_type == "page" && path.current == $path][0]{\n  title, headingLayout, isFullWidth,\n  sections[isHidden != true]{\n  ...,\n  _type == "heroSection" => {\n    buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    "videoUrl": video.asset->url\n  },\n  _type == "richTextSection" => {content[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}},\n  _type == "imageTextSection" => {\n    text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  },\n  _type == "cardGridSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    cards[]{..., text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}, link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    "items": select(\n      source == "posts" => *[_type == "post" && defined(path.current)] | order(publishedAt desc)[0...12]{\n  _id, _type, title, "path": path.current, publishedAt, when,\n  "summary": coalesce(summary, excerpt), coverImage, tags\n},\n      source == "projects" => [\n  ...coalesce((*[_type == "projectOrder"][0].projects[]->)[defined(path.current)], []),\n  ...*[\n    _type == "project" &&\n    defined(path.current) &&\n    !(_id in coalesce(*[_type == "projectOrder"][0].projects[]._ref, []))\n  ] | order(_createdAt desc)\n][0...12]{\n  _id, _type, title, "path": path.current, publishedAt, when,\n  "summary": coalesce(summary, excerpt), coverImage, tags\n},\n      source == "chosen" => coalesce(\n        (chosen[]->)[defined(path.current)]{\n  _id, _type, title, "path": path.current, publishedAt, when,\n  "summary": coalesce(summary, excerpt), coverImage, tags\n},\n        []\n      )\n    )\n  },\n  _type == "callToActionSection" => {\n    text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  },\n  _type == "embedSection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}},\n  _type == "gallerySection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}},\n  _type == "pricingSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    plans[]{..., buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  },\n  _type == "priceListSection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}},\n  _type == "faqSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    items[]{..., answer[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}}\n  },\n  _type == "timelineSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    entries[]{..., description[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}}\n  },\n  _type == "creditsSection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}},\n  _type == "eventsSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    events[]{..., buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  },\n  _type == "peopleSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    people[]{..., bio[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}}\n  },\n  _type == "contactSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    "contact": *[_type == "settings"][0]{\n  email, emailPlacement, phone, phonePlacement,\n  address{street, city, state, postcode, country}, addressPlacement,\n  openingHours[]{_key, days, opens, closes},\n  socialLinks[]{_key, platform, label, url, placement}\n}\n  },\n  \n}\n}\n': PageQueryResult;
-    '\n*[_type == "home"][0]{\n  title, headingLayout, isFullWidth,\n  sections[isHidden != true]{\n  ...,\n  _type == "heroSection" => {\n    buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    "videoUrl": video.asset->url\n  },\n  _type == "richTextSection" => {content[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}},\n  _type == "imageTextSection" => {\n    text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  },\n  _type == "cardGridSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    cards[]{..., text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}, link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    "items": select(\n      source == "posts" => *[_type == "post" && defined(path.current)] | order(publishedAt desc)[0...12]{\n  _id, _type, title, "path": path.current, publishedAt, when,\n  "summary": coalesce(summary, excerpt), coverImage, tags\n},\n      source == "projects" => [\n  ...coalesce((*[_type == "projectOrder"][0].projects[]->)[defined(path.current)], []),\n  ...*[\n    _type == "project" &&\n    defined(path.current) &&\n    !(_id in coalesce(*[_type == "projectOrder"][0].projects[]._ref, []))\n  ] | order(_createdAt desc)\n][0...12]{\n  _id, _type, title, "path": path.current, publishedAt, when,\n  "summary": coalesce(summary, excerpt), coverImage, tags\n},\n      source == "chosen" => coalesce(\n        (chosen[]->)[defined(path.current)]{\n  _id, _type, title, "path": path.current, publishedAt, when,\n  "summary": coalesce(summary, excerpt), coverImage, tags\n},\n        []\n      )\n    )\n  },\n  _type == "callToActionSection" => {\n    text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  },\n  _type == "embedSection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}},\n  _type == "gallerySection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}},\n  _type == "pricingSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    plans[]{..., buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  },\n  _type == "priceListSection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}},\n  _type == "faqSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    items[]{..., answer[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}}\n  },\n  _type == "timelineSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    entries[]{..., description[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}}\n  },\n  _type == "creditsSection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}},\n  _type == "eventsSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    events[]{..., buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  },\n  _type == "peopleSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    people[]{..., bio[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}}\n  },\n  _type == "contactSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    "contact": *[_type == "settings"][0]{\n  email, emailPlacement, phone, phonePlacement,\n  address{street, city, state, postcode, country}, addressPlacement,\n  openingHours[]{_key, days, opens, closes},\n  socialLinks[]{_key, platform, label, url, placement}\n}\n  },\n  \n}\n}\n': HomeQueryResult;
+    '\n*[_type == "page" && path.current == $path][0]{\n  title, headingLayout, isFullWidth,\n  sections[isHidden != true]{\n  ...,\n  _type == "heroSection" => {\n    buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    "videoUrl": video.asset->url\n  },\n  _type == "richTextSection" => {content[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n}},\n  _type == "imageTextSection" => {\n    text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n},\n    buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  },\n  _type == "cardGridSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n},\n    cards[]{..., text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n}, link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    "items": select(\n      source == "posts" => *[_type == "post" && defined(path.current)] | order(publishedAt desc)[0...12]{\n  _id, _type, title, "path": path.current, publishedAt, when,\n  "summary": coalesce(summary, excerpt), coverImage, tags\n},\n      source == "projects" => [\n  ...coalesce((*[_type == "projectOrder"][0].projects[]->)[defined(path.current)], []),\n  ...*[\n    _type == "project" &&\n    defined(path.current) &&\n    !(_id in coalesce(*[_type == "projectOrder"][0].projects[]._ref, []))\n  ] | order(_createdAt desc)\n][0...12]{\n  _id, _type, title, "path": path.current, publishedAt, when,\n  "summary": coalesce(summary, excerpt), coverImage, tags\n},\n      source == "chosen" => coalesce(\n        (chosen[]->)[defined(path.current)]{\n  _id, _type, title, "path": path.current, publishedAt, when,\n  "summary": coalesce(summary, excerpt), coverImage, tags\n},\n        []\n      )\n    )\n  },\n  _type == "callToActionSection" => {\n    text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n},\n    buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  },\n  _type == "embedSection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n}},\n  _type == "gallerySection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n}},\n  _type == "pricingSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n},\n    plans[]{..., buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  },\n  _type == "priceListSection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n}},\n  _type == "faqSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n},\n    items[]{..., answer[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n}}\n  },\n  _type == "timelineSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n},\n    entries[]{..., description[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n}}\n  },\n  _type == "creditsSection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n}},\n  _type == "eventsSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n},\n    events[]{..., buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  },\n  _type == "peopleSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n},\n    people[]{..., bio[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n}}\n  },\n  _type == "contactSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n},\n    "contact": *[_type == "settings"][0]{\n  email, emailPlacement, phone, phonePlacement,\n  address{street, city, state, postcode, country}, addressPlacement,\n  openingHours[]{_key, days, opens, closes},\n  socialLinks[]{_key, platform, label, url, placement}\n}\n  },\n  \n}\n}\n': PageQueryResult;
+    '\n*[_type == "home"][0]{\n  title, headingLayout, isFullWidth,\n  sections[isHidden != true]{\n  ...,\n  _type == "heroSection" => {\n    buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    "videoUrl": video.asset->url\n  },\n  _type == "richTextSection" => {content[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n}},\n  _type == "imageTextSection" => {\n    text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n},\n    buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  },\n  _type == "cardGridSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n},\n    cards[]{..., text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n}, link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    "items": select(\n      source == "posts" => *[_type == "post" && defined(path.current)] | order(publishedAt desc)[0...12]{\n  _id, _type, title, "path": path.current, publishedAt, when,\n  "summary": coalesce(summary, excerpt), coverImage, tags\n},\n      source == "projects" => [\n  ...coalesce((*[_type == "projectOrder"][0].projects[]->)[defined(path.current)], []),\n  ...*[\n    _type == "project" &&\n    defined(path.current) &&\n    !(_id in coalesce(*[_type == "projectOrder"][0].projects[]._ref, []))\n  ] | order(_createdAt desc)\n][0...12]{\n  _id, _type, title, "path": path.current, publishedAt, when,\n  "summary": coalesce(summary, excerpt), coverImage, tags\n},\n      source == "chosen" => coalesce(\n        (chosen[]->)[defined(path.current)]{\n  _id, _type, title, "path": path.current, publishedAt, when,\n  "summary": coalesce(summary, excerpt), coverImage, tags\n},\n        []\n      )\n    )\n  },\n  _type == "callToActionSection" => {\n    text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n},\n    buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  },\n  _type == "embedSection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n}},\n  _type == "gallerySection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n}},\n  _type == "pricingSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n},\n    plans[]{..., buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  },\n  _type == "priceListSection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n}},\n  _type == "faqSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n},\n    items[]{..., answer[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n}}\n  },\n  _type == "timelineSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n},\n    entries[]{..., description[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n}}\n  },\n  _type == "creditsSection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n}},\n  _type == "eventsSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n},\n    events[]{..., buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  },\n  _type == "peopleSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n},\n    people[]{..., bio[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n}}\n  },\n  _type == "contactSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n},\n    "contact": *[_type == "settings"][0]{\n  email, emailPlacement, phone, phonePlacement,\n  address{street, city, state, postcode, country}, addressPlacement,\n  openingHours[]{_key, days, opens, closes},\n  socialLinks[]{_key, platform, label, url, placement}\n}\n  },\n  \n}\n}\n': HomeQueryResult;
     '\n*[_type == "page" && path.current == $path][0]{title, seo{title, description, image, noIndex}}\n': PageMetaQueryResult;
     '*[_type == "home"][0]{seo{title, description, image, noIndex}}': HomeMetaQueryResult;
     '\n*[_type == "navigation"][0]{\n  layout, isFullWidth, isOverBanner, smallScreenLayout, isSticky, isHidden,\n  "topLinks": topLinks[]{\n  _key, icon, "label": coalesce(label, link.page->title), link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}\n},\n  "items": items[]{\n    _key,\n    _type,\n    _type == "navLink" => {\n  _key, icon, "label": coalesce(label, link.page->title), link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}\n, isButton, isOnRight},\n    _type == "navGroup" => {\n      label,\n      icon,\n      "links": links[]{\n  _key, icon, "label": coalesce(label, link.page->title), link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}\n}\n    }\n  }\n}\n': NavigationQueryResult;
     '\n*[_type == "announcement"][0]{\n  _updatedAt, isEnabled, message, startsAt, endsAt, isDismissible, background,\n  "links": links[]{\n  _key, icon, "label": coalesce(label, link.page->title), link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}\n}\n}\n': AnnouncementQueryResult;
     '\n{\n  "home": *[_type == "home"][0]{_updatedAt},\n  "documents": *[\n    _type in ["page", "post", "project"] &&\n    defined(path.current) &&\n    seo.noIndex != true\n  ]{_type, "path": path.current, _updatedAt}\n}\n': SitemapQueryResult;
     '*[_type == "post" && defined(path.current)] | order(publishedAt desc){\n  _id, _type, title, "path": path.current, publishedAt, when,\n  "summary": coalesce(summary, excerpt), coverImage, tags\n}': PostsQueryResult;
-    '\n*[_type == "post" && path.current == $path][0]{\n  title, publishedAt, excerpt, coverImage, tags,\n  content[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}\n}\n': PostQueryResult;
+    '\n*[_type == "post" && path.current == $path][0]{\n  title, publishedAt, excerpt, coverImage, tags, hasHeadingLinks,\n  content[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n}\n}\n': PostQueryResult;
     '\n*[_type == "post" && path.current == $path][0]{\n  title, excerpt, publishedAt, _updatedAt, coverImage, seo{title, description, image, noIndex}\n}\n': PostMetaQueryResult;
     '\n*[_type == "post" && defined(path.current)].path.current\n': PostPathsQueryResult;
     '[\n  ...coalesce((*[_type == "projectOrder"][0].projects[]->)[defined(path.current)], []),\n  ...*[\n    _type == "project" &&\n    defined(path.current) &&\n    !(_id in coalesce(*[_type == "projectOrder"][0].projects[]._ref, []))\n  ] | order(_createdAt desc)\n]{\n  _id, _type, title, "path": path.current, publishedAt, when,\n  "summary": coalesce(summary, excerpt), coverImage, tags\n}': ProjectsQueryResult;
     '\n*[_type == "projectOrder"][0]{imageShape, isFullWidth}\n': PortfolioOptionsQueryResult;
-    '\n*[_type == "project" && path.current == $path][0]{\n  title, summary, coverImage, when, client, tags,\n  link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n},\n  content[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n  details[]{_key, label, value},\n  sections[isHidden != true]{\n  ...,\n  _type == "heroSection" => {\n    buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    "videoUrl": video.asset->url\n  },\n  _type == "richTextSection" => {content[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}},\n  _type == "imageTextSection" => {\n    text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  },\n  _type == "cardGridSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    cards[]{..., text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}, link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    "items": select(\n      source == "posts" => *[_type == "post" && defined(path.current)] | order(publishedAt desc)[0...12]{\n  _id, _type, title, "path": path.current, publishedAt, when,\n  "summary": coalesce(summary, excerpt), coverImage, tags\n},\n      source == "projects" => [\n  ...coalesce((*[_type == "projectOrder"][0].projects[]->)[defined(path.current)], []),\n  ...*[\n    _type == "project" &&\n    defined(path.current) &&\n    !(_id in coalesce(*[_type == "projectOrder"][0].projects[]._ref, []))\n  ] | order(_createdAt desc)\n][0...12]{\n  _id, _type, title, "path": path.current, publishedAt, when,\n  "summary": coalesce(summary, excerpt), coverImage, tags\n},\n      source == "chosen" => coalesce(\n        (chosen[]->)[defined(path.current)]{\n  _id, _type, title, "path": path.current, publishedAt, when,\n  "summary": coalesce(summary, excerpt), coverImage, tags\n},\n        []\n      )\n    )\n  },\n  _type == "callToActionSection" => {\n    text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  },\n  _type == "embedSection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}},\n  _type == "gallerySection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}},\n  _type == "pricingSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    plans[]{..., buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  },\n  _type == "priceListSection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}},\n  _type == "faqSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    items[]{..., answer[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}}\n  },\n  _type == "timelineSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    entries[]{..., description[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}}\n  },\n  _type == "creditsSection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}},\n  _type == "eventsSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    events[]{..., buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  },\n  _type == "peopleSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    people[]{..., bio[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n}}\n  },\n  _type == "contactSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  }\n},\n    "contact": *[_type == "settings"][0]{\n  email, emailPlacement, phone, phonePlacement,\n  address{street, city, state, postcode, country}, addressPlacement,\n  openingHours[]{_key, days, opens, closes},\n  socialLinks[]{_key, platform, label, url, placement}\n}\n  },\n  \n}\n}\n': ProjectQueryResult;
+    '\n*[_type == "project" && path.current == $path][0]{\n  title, summary, coverImage, when, client, tags, hasHeadingLinks,\n  link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n},\n  content[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n},\n  details[]{_key, label, value},\n  sections[isHidden != true]{\n  ...,\n  _type == "heroSection" => {\n    buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    "videoUrl": video.asset->url\n  },\n  _type == "richTextSection" => {content[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n}},\n  _type == "imageTextSection" => {\n    text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n},\n    buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  },\n  _type == "cardGridSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n},\n    cards[]{..., text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n}, link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    "items": select(\n      source == "posts" => *[_type == "post" && defined(path.current)] | order(publishedAt desc)[0...12]{\n  _id, _type, title, "path": path.current, publishedAt, when,\n  "summary": coalesce(summary, excerpt), coverImage, tags\n},\n      source == "projects" => [\n  ...coalesce((*[_type == "projectOrder"][0].projects[]->)[defined(path.current)], []),\n  ...*[\n    _type == "project" &&\n    defined(path.current) &&\n    !(_id in coalesce(*[_type == "projectOrder"][0].projects[]._ref, []))\n  ] | order(_createdAt desc)\n][0...12]{\n  _id, _type, title, "path": path.current, publishedAt, when,\n  "summary": coalesce(summary, excerpt), coverImage, tags\n},\n      source == "chosen" => coalesce(\n        (chosen[]->)[defined(path.current)]{\n  _id, _type, title, "path": path.current, publishedAt, when,\n  "summary": coalesce(summary, excerpt), coverImage, tags\n},\n        []\n      )\n    )\n  },\n  _type == "callToActionSection" => {\n    text[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n},\n    buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n  },\n  _type == "embedSection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n}},\n  _type == "gallerySection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n}},\n  _type == "pricingSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n},\n    plans[]{..., buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  },\n  _type == "priceListSection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n}},\n  _type == "faqSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n},\n    items[]{..., answer[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n}}\n  },\n  _type == "timelineSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n},\n    entries[]{..., description[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n}}\n  },\n  _type == "creditsSection" => {intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n}},\n  _type == "eventsSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n},\n    events[]{..., buttons[]{..., link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  },\n  _type == "peopleSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n},\n    people[]{..., bio[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n}}\n  },\n  _type == "contactSection" => {\n    intro[]{\n  ...,\n  _type == "block" => {\n    ...,\n    markDefs[]{..., _type == "link" => {\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}},\n    children[]{..., _type == "inlineIcon" => {link{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}}\n  }\n},\n    "contact": *[_type == "settings"][0]{\n  email, emailPlacement, phone, phonePlacement,\n  address{street, city, state, postcode, country}, addressPlacement,\n  openingHours[]{_key, days, opens, closes},\n  socialLinks[]{_key, platform, label, url, placement}\n}\n  },\n  \n}\n}\n': ProjectQueryResult;
     '\n*[_type == "project" && path.current == $path][0]{\n  title, summary, coverImage, seo{title, description, image, noIndex}\n}\n': ProjectMetaQueryResult;
     '\n*[_type == "project" && defined(path.current)].path.current\n': ProjectPathsQueryResult;
     '\n*[_type == "redirect" && from == $path][0]{isPermanent, to{\n  type, section, url, email, phone, openInNewTab,\n  "page": page->{_type, title, "path": path.current},\n  "fileName": file->name.current\n}}\n': RedirectQueryResult;

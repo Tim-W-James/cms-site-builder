@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { stegaClean } from "next-sanity";
 import Article from "@/components/Article";
 import ButtonGroup from "@/components/ButtonGroup";
 import DetailList from "@/components/DetailList";
@@ -8,6 +9,7 @@ import JsonLd from "@/components/JsonLd";
 import ProjectNeighbours from "@/components/ProjectNeighbours";
 import Prose from "@/components/portableText/Prose";
 import { getServerEnv } from "@/lib/env/server";
+import { assignHeadingIds } from "@/lib/headingIds";
 import { breadcrumbJsonLd } from "@/lib/jsonLd";
 import { buildPageMetadata } from "@/lib/metadata";
 import { fetchProjectParams } from "@/lib/pageParams";
@@ -18,6 +20,7 @@ import {
   fetchProjectMeta,
   fetchSettings,
 } from "@/lib/sanity/queries";
+import { readAnchors } from "@/lib/sectionAnchor";
 import { toTags } from "@/lib/tags";
 import Sections from "@/sections/Sections";
 import { siteConfig } from "@/site.config";
@@ -56,11 +59,19 @@ const ProjectContent = async ({
     notFound();
   }
   const details = [project.client, project.when].filter(Boolean).join(" · ");
+  const headingIds = assignHeadingIds(
+    project.content,
+    stegaClean(readAnchors(project.sections)),
+  );
   return (
     <Article
       after={
         <>
-          <Sections isBelowContent sections={project.sections} />
+          <Sections
+            isBelowContent
+            sections={project.sections}
+            takenIds={[...headingIds.values()]}
+          />
           <ProjectNeighbours path={slug} {...options} />
         </>
       }
@@ -73,7 +84,11 @@ const ProjectContent = async ({
       }))}
       title={project.title}
     >
-      <Prose value={project.content} />
+      <Prose
+        hasHeadingLinks={project.hasHeadingLinks}
+        headingIds={headingIds}
+        value={project.content}
+      />
       <DetailList details={project.details} />
       <ButtonGroup
         buttons={

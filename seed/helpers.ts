@@ -1,3 +1,4 @@
+import type { MenuIconName } from "@/lib/menuIcons";
 import type {
   AllSanitySchemaTypes,
   Announcement,
@@ -154,6 +155,51 @@ const toBlock = (parts: TextPart[]) => ({
 
 export const paragraph = (...parts: TextPart[]) => ({
   ...toBlock(parts),
+  style: "normal" as const,
+});
+
+type RichTextPart =
+  | TextPart
+  | { text: string; mark: "strike-through" | "code" }
+  | { text: string; tooltip: string }
+  | { icon: MenuIconName; tooltip?: string; link?: SeedLink };
+
+const toRichChild = (part: RichTextPart, index: number) => {
+  if (typeof part === "string") {
+    return { _type: "span" as const, text: part, marks: [] };
+  }
+  if ("icon" in part) {
+    return { _type: "inlineIcon" as const, ...part };
+  }
+  return {
+    _type: "span" as const,
+    text: part.text,
+    marks: ["mark" in part ? part.mark : `mark-${index}`],
+  };
+};
+
+type RichMarkDef =
+  | (SeedLink & { _key: string })
+  | { _type: "tooltip"; _key: string; text: string };
+
+const toRichMarkDefs = (part: RichTextPart, index: number): RichMarkDef[] => {
+  if (typeof part === "string" || "icon" in part) {
+    return [];
+  }
+  const _key = `mark-${index}`;
+  if ("link" in part) {
+    return [{ ...part.link, _key }];
+  }
+  return "tooltip" in part
+    ? [{ _type: "tooltip", _key, text: part.tooltip }]
+    : [];
+};
+
+/** A paragraph with the formatting that only full rich text offers. */
+export const richParagraph = (...parts: RichTextPart[]) => ({
+  _type: "block" as const,
+  children: parts.map(toRichChild),
+  markDefs: parts.flatMap(toRichMarkDefs),
   style: "normal" as const,
 });
 

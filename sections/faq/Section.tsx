@@ -1,11 +1,16 @@
 import Prose from "@/components/portableText/Prose";
+import { headingLinkId } from "@/sections/headingLinkId";
 import SectionHeading from "@/sections/SectionHeading";
 import SectionShell from "@/sections/SectionShell";
 import type { SectionProps } from "@/sections/types";
 
 const FaqSection = ({ section }: SectionProps<"faqSection">) => (
   <SectionShell style={section.style}>
-    <SectionHeading heading={section.heading} intro={section.intro} />
+    <SectionHeading
+      heading={section.heading}
+      intro={section.intro}
+      linkId={headingLinkId(section)}
+    />
     <div className="divide-y border-y">
       {section.items?.map(({ _key, question, answer }) => (
         <details className="group py-4" key={_key}>

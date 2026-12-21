@@ -289,6 +289,45 @@
   background-color: var(--theme-background);
 }
 
+/* A block of code, dark on every background so its colours stay readable */
+@utility surface-code {
+  --theme-background: #18181b;
+  --theme-foreground: #e4e4e7;
+  --theme-muted: #27272a;
+  --theme-muted-foreground: #a1a1aa;
+  --theme-border: #3f3f46;
+  color: var(--theme-foreground);
+  background-color: var(--theme-background);
+}
+
+/*
+ * Tooltips sit above the text they explain, or below it near the top of the
+ * screen, and never past its sides. The invisible padding joins the two, so the
+ * pointer can move onto the tooltip. Browsers that can't attach one element to
+ * another show it in the middle of the screen.
+ */
+@utility tooltip {
+  anchor-scope: --tooltip;
+}
+
+@utility tooltip-trigger {
+  anchor-name: --tooltip;
+}
+
+@utility tooltip-popover {
+  padding-block: 0.375rem;
+  margin: auto;
+  background-color: transparent;
+
+  @supports (anchor-scope: --tooltip) {
+    inset: auto;
+    margin: 0;
+    position-anchor: --tooltip;
+    position-area: top;
+    position-try-fallbacks: flip-block;
+  }
+}
+
 /* Maps rich text (`prose`) colours and text styles onto the theme tokens */
 @utility prose-theme {
   --tw-prose-body: var(--theme-foreground);
@@ -305,6 +344,22 @@
   --tw-prose-code: var(--theme-foreground);
   --tw-prose-th-borders: var(--theme-border);
   --tw-prose-td-borders: var(--theme-border);
+
+  & :not(pre) > code {
+    padding: 0.125em 0.375em;
+    font-weight: inherit;
+    text-transform: none;
+    letter-spacing: normal;
+    overflow-wrap: break-word;
+    background-color: var(--theme-muted);
+    border-radius: 0.25rem;
+
+    /* The typography plugin adds backticks */
+    &::before,
+    &::after {
+      content: none;
+    }
+  }
 
   /* Nested selectors outrank the typography plugin's own styles */
   &.prose {

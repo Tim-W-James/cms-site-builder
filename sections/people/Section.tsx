@@ -3,6 +3,7 @@ import SanityImage from "@/components/SanityImage";
 import SmartLink from "@/components/SmartLink";
 import { toContactLinks } from "@/lib/contactLinks";
 import { gridColumnsClassName } from "@/sections/gridColumns";
+import { headingLinkId } from "@/sections/headingLinkId";
 import { itemHeading } from "@/sections/itemHeading";
 import SectionHeading from "@/sections/SectionHeading";
 import SectionShell from "@/sections/SectionShell";
@@ -12,7 +13,11 @@ const PeopleSection = ({ section }: SectionProps<"peopleSection">) => {
   const ItemHeading = itemHeading(section.heading);
   return (
     <SectionShell style={section.style}>
-      <SectionHeading heading={section.heading} intro={section.intro} />
+      <SectionHeading
+        heading={section.heading}
+        intro={section.intro}
+        linkId={headingLinkId(section)}
+      />
       <ul className={`grid gap-8 ${gridColumnsClassName(section.columns)}`}>
         {section.people?.map(
           ({ _key, name, role, photo, bio, email, phone, url }) => {

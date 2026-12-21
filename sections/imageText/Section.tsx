@@ -3,6 +3,7 @@ import ButtonGroup from "@/components/ButtonGroup";
 import EditableHeading from "@/components/EditableHeading";
 import Prose from "@/components/portableText/Prose";
 import SanityImage from "@/components/SanityImage";
+import { headingLinkId } from "@/sections/headingLinkId";
 import SectionShell from "@/sections/SectionShell";
 import type { SectionProps } from "@/sections/types";
 
@@ -22,7 +23,12 @@ const ImageTextSection = ({ section }: SectionProps<"imageTextSection">) => {
         ) : null}
         <div>
           {heading ? (
-            <EditableHeading as="h2" className="type-heading" text={heading} />
+            <EditableHeading
+              as="h2"
+              className="type-heading"
+              linkId={headingLinkId(section)}
+              text={heading}
+            />
           ) : null}
           <Prose className="mt-4" value={text} />
           <ButtonGroup buttons={buttons} className="mt-6" />

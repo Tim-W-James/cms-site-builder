@@ -1,11 +1,14 @@
+import { CommentIcon } from "@sanity/icons/Comment";
 import { DocumentPdfIcon } from "@sanity/icons/DocumentPdf";
 import { ImageIcon } from "@sanity/icons/Image";
 import { ImagesIcon } from "@sanity/icons/Images";
 import { PlayIcon } from "@sanity/icons/Play";
 import { defineArrayMember, defineField, defineType } from "sanity";
 import { galleryFields, videoFields } from "@/schemas/fields/mediaFields";
+import { codeBlock } from "@/schemas/objects/codeBlock";
+import { inlineIcon } from "@/schemas/objects/inlineIcon";
 
-/** Rich text with headings, links and media, used for text sections, posts and projects. */
+/** Rich text with headings, links, code and media, used for text sections, posts and projects. */
 export default defineType({
   name: "richText",
   title: "Rich text",
@@ -26,9 +29,30 @@ export default defineType({
           { title: "Bold", value: "strong" },
           { title: "Italic", value: "em" },
           { title: "Underline", value: "underline" },
+          { title: "Strikethrough", value: "strike-through" },
+          { title: "Code", value: "code" },
         ],
-        annotations: [defineArrayMember({ name: "link", type: "link" })],
+        annotations: [
+          defineArrayMember({ name: "link", type: "link" }),
+          defineArrayMember({
+            name: "tooltip",
+            title: "Tooltip",
+            type: "object",
+            icon: CommentIcon,
+            fields: [
+              defineField({
+                name: "text",
+                title: "Tooltip",
+                description:
+                  "A short explanation, shown when visitors point at or tap the text. The text has a dotted line under it.",
+                type: "string",
+                validation: (rule) => rule.required(),
+              }),
+            ],
+          }),
+        ],
       },
+      of: [inlineIcon],
     }),
     defineArrayMember({
       name: "imageBlock",
@@ -151,5 +175,6 @@ export default defineType({
         select: { title: "title", subtitle: "file.asset.originalFilename" },
       },
     }),
+    codeBlock,
   ],
 });

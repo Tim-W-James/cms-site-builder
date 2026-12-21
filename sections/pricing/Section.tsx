@@ -1,6 +1,7 @@
 import { CheckmarkIcon } from "@sanity/icons/Checkmark";
 import ButtonGroup from "@/components/ButtonGroup";
 import { gridColumnsClassName } from "@/sections/gridColumns";
+import { headingLinkId } from "@/sections/headingLinkId";
 import { itemHeading } from "@/sections/itemHeading";
 import SectionHeading from "@/sections/SectionHeading";
 import SectionShell from "@/sections/SectionShell";
@@ -20,7 +21,11 @@ const PricingSection = ({ section }: SectionProps<"pricingSection">) => {
   const ItemHeading = itemHeading(section.heading);
   return (
     <SectionShell style={section.style}>
-      <SectionHeading heading={section.heading} intro={section.intro} />
+      <SectionHeading
+        heading={section.heading}
+        intro={section.intro}
+        linkId={headingLinkId(section)}
+      />
       <ul className={`grid gap-6 ${planGridClassName(plans.length)}`}>
         {plans.map(
           ({

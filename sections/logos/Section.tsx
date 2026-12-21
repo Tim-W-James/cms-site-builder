@@ -1,6 +1,7 @@
 import SanityImage from "@/components/SanityImage";
 import SmartLink from "@/components/SmartLink";
 import { resolveLink } from "@/lib/link";
+import { headingLinkId } from "@/sections/headingLinkId";
 import SectionHeading from "@/sections/SectionHeading";
 import SectionShell from "@/sections/SectionShell";
 import type { SectionProps } from "@/sections/types";
@@ -9,7 +10,7 @@ const logoHeight = 56;
 
 const LogosSection = ({ section }: SectionProps<"logosSection">) => (
   <SectionShell isCentered style={section.style}>
-    <SectionHeading heading={section.heading} />
+    <SectionHeading heading={section.heading} linkId={headingLinkId(section)} />
     <ul className="flex flex-wrap items-center justify-center gap-x-12 gap-y-8">
       {section.logos?.map((logo) => {
         if (!logo.asset) {

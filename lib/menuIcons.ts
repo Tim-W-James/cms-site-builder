@@ -1,4 +1,4 @@
-/** Icons an editor can show beside a menu item, in the order they're offered. */
+/** Icons an editor can show in the menu and rich text, in the order they're offered. */
 export const menuIcons = [
   { title: "Home", value: "home" },
   { title: "Person", value: "user" },

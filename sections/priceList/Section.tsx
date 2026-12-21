@@ -1,3 +1,4 @@
+import { headingLinkId } from "@/sections/headingLinkId";
 import { itemHeading } from "@/sections/itemHeading";
 import SectionHeading from "@/sections/SectionHeading";
 import SectionShell from "@/sections/SectionShell";
@@ -7,7 +8,11 @@ const PriceListSection = ({ section }: SectionProps<"priceListSection">) => {
   const ItemHeading = itemHeading(section.heading);
   return (
     <SectionShell style={section.style}>
-      <SectionHeading heading={section.heading} intro={section.intro} />
+      <SectionHeading
+        heading={section.heading}
+        intro={section.intro}
+        linkId={headingLinkId(section)}
+      />
       <ul className="divide-y border-y">
         {section.items?.map(({ _key, name, price, description }) => (
           <li className="py-4" key={_key}>

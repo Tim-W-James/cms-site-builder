@@ -2,6 +2,7 @@ import SanityImage from "@/components/SanityImage";
 import SmartLink from "@/components/SmartLink";
 import { resolveLink } from "@/lib/link";
 import { gridColumnsClassName } from "@/sections/gridColumns";
+import { headingLinkId } from "@/sections/headingLinkId";
 import SectionHeading from "@/sections/SectionHeading";
 import SectionShell from "@/sections/SectionShell";
 import type { SectionProps } from "@/sections/types";
@@ -13,7 +14,10 @@ const PressSection = ({ section }: SectionProps<"pressSection">) => {
   const items = section.items ?? [];
   return (
     <SectionShell style={section.style}>
-      <SectionHeading heading={section.heading} />
+      <SectionHeading
+        heading={section.heading}
+        linkId={headingLinkId(section)}
+      />
       <ul
         className={`grid gap-10 text-center ${items.length > 1 ? gridColumnsClassName(Math.min(items.length, maxColumns)) : ""}`}
       >

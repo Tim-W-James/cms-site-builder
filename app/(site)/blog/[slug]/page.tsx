@@ -6,6 +6,7 @@ import DraftAware from "@/components/DraftAware";
 import JsonLd from "@/components/JsonLd";
 import Prose from "@/components/portableText/Prose";
 import { getServerEnv } from "@/lib/env/server";
+import { assignHeadingIds } from "@/lib/headingIds";
 import { blogPostingJsonLd, breadcrumbJsonLd } from "@/lib/jsonLd";
 import { buildPageMetadata } from "@/lib/metadata";
 import { fetchPostParams } from "@/lib/pageParams";
@@ -58,7 +59,11 @@ const PostContent = async ({
       }))}
       title={post.title}
     >
-      <Prose value={post.content} />
+      <Prose
+        hasHeadingLinks={post.hasHeadingLinks}
+        headingIds={assignHeadingIds(post.content)}
+        value={post.content}
+      />
     </Article>
   );
 };

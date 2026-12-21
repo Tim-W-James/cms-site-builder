@@ -67,7 +67,7 @@ const iconComponents: Record<
   linkedin: LinkedinIcon,
 };
 
-/** A decorative icon chosen for a menu item; its label carries the meaning. */
+/** A decorative icon chosen in the Studio; the text with it carries the meaning. */
 const MenuIcon = ({
   name,
   className,

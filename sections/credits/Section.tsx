@@ -1,3 +1,4 @@
+import { headingLinkId } from "@/sections/headingLinkId";
 import { itemHeading } from "@/sections/itemHeading";
 import SectionHeading from "@/sections/SectionHeading";
 import SectionShell from "@/sections/SectionShell";
@@ -7,7 +8,11 @@ const CreditsSection = ({ section }: SectionProps<"creditsSection">) => {
   const ItemHeading = itemHeading(section.heading);
   return (
     <SectionShell style={section.style}>
-      <SectionHeading heading={section.heading} intro={section.intro} />
+      <SectionHeading
+        heading={section.heading}
+        intro={section.intro}
+        linkId={headingLinkId(section)}
+      />
       <div className="space-y-10">
         {section.groups?.map((group) => (
           <div key={group._key}>
