@@ -2,12 +2,36 @@ import { Button, Card, Flex, Stack, Text } from "@sanity/ui";
 import { useEffect, useRef, useState } from "react";
 import {
   getPublishedId,
+  type SanityDocument,
   type SlugInputProps,
   set,
-  useEditState,
+  useDocumentStore,
   useFormValue,
 } from "sanity";
 import { readPath, slugify } from "@/lib/pagePath";
+
+/**
+ * The published version of a document: `null` if it has none, or `undefined`
+ * until that's known.
+ */
+const usePublishedDocument = (documentId: unknown, documentType: unknown) => {
+  const { pair } = useDocumentStore();
+  const [published, setPublished] = useState<SanityDocument | null>();
+
+  useEffect(() => {
+    if (typeof documentId !== "string" || typeof documentType !== "string") {
+      return;
+    }
+    const subscription = pair
+      .editState(getPublishedId(documentId), documentType)
+      .subscribe((state) =>
+        setPublished(state.ready ? state.published : undefined),
+      );
+    return () => subscription.unsubscribe();
+  }, [pair, documentId, documentType]);
+
+  return published;
+};
 
 /**
  * Fills the path from the title until the document is first published, so
@@ -19,19 +43,17 @@ const PathInput = (props: SlugInputProps) => {
   const documentId = useFormValue(["_id"]);
   const documentType = useFormValue(["_type"]);
   const title = useFormValue(["title"]);
-  const editState = useEditState(
-    typeof documentId === "string" ? getPublishedId(documentId) : "",
-    typeof documentType === "string" ? documentType : "",
-  );
+  const published = usePublishedDocument(documentId, documentType);
   const [isUnlocked, setIsUnlocked] = useState(false);
   const previousTitle = useRef(title);
 
   const currentPath = value?.current;
-  const publishedPath = readPath(editState.published);
-  const isPublished = editState.ready && editState.published !== null;
+  const publishedPath = readPath(published);
+  const isUnpublished = published === null;
+  const isPublished = Boolean(published);
 
   useEffect(() => {
-    if (!editState.ready || isPublished || typeof title !== "string") {
+    if (!isUnpublished || typeof title !== "string") {
       return;
     }
     const titleBefore = previousTitle.current;
@@ -49,7 +71,7 @@ const PathInput = (props: SlugInputProps) => {
     if (nextPath && nextPath !== currentPath) {
       onChange(set({ _type: "slug", current: nextPath }));
     }
-  }, [title, currentPath, editState.ready, isPublished, onChange]);
+  }, [title, currentPath, isUnpublished, onChange]);
 
   if (isPublished && !isUnlocked && currentPath === publishedPath) {
     return (

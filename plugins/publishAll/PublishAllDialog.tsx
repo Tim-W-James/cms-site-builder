@@ -13,12 +13,12 @@ import { useEffect, useId, useState } from "react";
 import {
   getPublishedId,
   type PerspectiveStack,
-  Preview,
   type SanityDocument,
   useClient,
   useSchema,
   useWorkspace,
 } from "sanity";
+import { Preview } from "sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy";
 import { IntentLink } from "sanity/router";
 import { publicEnv } from "@/lib/env/public";
 import { hiddenTypeNames } from "@/plugins/hiddenTypeNames";

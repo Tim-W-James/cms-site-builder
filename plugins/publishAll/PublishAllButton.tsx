@@ -1,7 +1,11 @@
 import { PublishIcon } from "@sanity/icons/Publish";
 import { Button, useMediaIndex } from "@sanity/ui";
-import { useState } from "react";
-import PublishAllDialog from "@/plugins/publishAll/PublishAllDialog";
+import { lazy, Suspense, useState } from "react";
+
+// The Studio internals it imports would otherwise load before the login screen
+const PublishAllDialog = lazy(
+  () => import("@/plugins/publishAll/PublishAllDialog"),
+);
 
 /** The first Sanity UI breakpoint index with room for the label: 900px. */
 const wideScreenIndex = 3;
@@ -23,7 +27,11 @@ const PublishAllButton = () => {
         text={isWideScreen ? label : undefined}
         title="Review and publish every unpublished change at once."
       />
-      {isOpen ? <PublishAllDialog onClose={() => setIsOpen(false)} /> : null}
+      {isOpen ? (
+        <Suspense fallback={null}>
+          <PublishAllDialog onClose={() => setIsOpen(false)} />
+        </Suspense>
+      ) : null}
     </>
   );
 };

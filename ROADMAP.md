@@ -318,8 +318,8 @@ configuration in the CMS.
 - [x] **5.3 Disable confusing workspace features:** releases, scheduled drafts,
   media library, announcements, comments. Verify the option names against the
   installed `sanity` typings.
-  - Note: tasks, releases, scheduled drafts, scheduled publishing, media
-    library and comments are on only in advanced mode. Announcements are
+  - Note: tasks, releases, scheduled drafts, media library and
+    comments are on only in advanced mode. Announcements are
     always off.
 - [x] **5.4 Tools and structure.**
   - Presentation comes first, titled "Edit website".

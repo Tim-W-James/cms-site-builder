@@ -16,7 +16,11 @@ export const presentation = () =>
     },
     resolve: {
       mainDocuments: defineDocuments([
+        // The first matching route wins, so fixed paths go before "/:path"
         { route: "/", type: "home" },
+        // The blog's main page lists posts but has no document of its own
+        { route: "/blog", resolve: () => undefined },
+        { route: "/projects", type: "projectOrder" },
         {
           route: "/:path",
           filter: `_type == "page" && path.current == $path`,
@@ -25,7 +29,6 @@ export const presentation = () =>
           route: "/blog/:slug",
           filter: `_type == "post" && path.current == $slug`,
         },
-        { route: "/projects", type: "projectOrder" },
         {
           route: "/projects/:slug",
           filter: `_type == "project" && path.current == $slug`,

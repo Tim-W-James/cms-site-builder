@@ -3,9 +3,9 @@ import {
   type InitialValueResolverContext,
   isArraySchemaType,
   isObjectSchemaType,
-  resolveInitialValueForType,
   type SchemaType,
 } from "sanity";
+import { resolveInitialValueForType } from "sanity/_dangerously_use_private_internals_that_do_not_follow_semver";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { schemaTypes } from "@/schemas/schemaTypes";
 

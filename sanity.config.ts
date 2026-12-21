@@ -66,7 +66,6 @@ export default defineConfig({
   tasks: { enabled: isAdvanced },
   releases: { enabled: isAdvanced },
   scheduledDrafts: { enabled: isAdvanced },
-  scheduledPublishing: { enabled: isAdvanced },
   mediaLibrary: { enabled: isAdvanced },
   announcements: { enabled: false },
   studio: {
