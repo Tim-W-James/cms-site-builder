@@ -45,6 +45,7 @@ const ProjectIndex = async ({
         />
       }
       isEvenHeight={isImageCropped}
+      isFullWidth={portfolio?.isFullWidth ?? false}
       title={
         currentTag ? `${projects.title}: ${currentTag.name}` : projects.title
       }

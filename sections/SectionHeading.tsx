@@ -1,3 +1,4 @@
+import EditableHeading from "@/components/EditableHeading";
 import Prose from "@/components/portableText/Prose";
 import type { RichTextValue } from "@/lib/sanity/queries";
 
@@ -13,7 +14,9 @@ const SectionHeading = ({
 }) =>
   heading || intro?.length ? (
     <div className={`mb-8 ${className}`}>
-      {heading ? <h2 className="type-heading">{heading}</h2> : null}
+      {heading ? (
+        <EditableHeading as="h2" className="type-heading" text={heading} />
+      ) : null}
       <Prose className="mt-3" value={intro} />
     </div>
   ) : null;

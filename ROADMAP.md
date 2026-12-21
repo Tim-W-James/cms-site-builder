@@ -214,7 +214,7 @@ configuration in the CMS.
   - **Contact details:** from settings.
   - Note: the Hero is titled "Banner" for editors. When it's a page's first
     section, its heading is rendered as the `<h1>` and the page title header
-    is omitted ([hasOwnHeading.ts](sections/hasOwnHeading.ts)).
+    is omitted ([firstSectionType.ts](sections/firstSectionType.ts)).
   - Note: shared pieces are `imageWithAlt` (alt text warns when missing),
     `simpleText` (paragraphs, lists, bold, italic, links), `button`
     ([ButtonGroup](components/ButtonGroup.tsx)) and
@@ -579,6 +579,45 @@ configuration in the CMS.
     and Sunset use slightly darker brand colours in light mode to pass.
   - Buttons on "Text over image" banners are white, as the "outline" style in
     the brand colour could vanish against the photo.
+- [x] **9.28 Menu width and placement.** A Split layout puts buttons, and links
+  with "Show on the right", opposite the rest. "Show over the
+  banner" works with every layout except Side.
+  - Note: "Over the banner" is no longer a layout, so a menu that used it needs
+    a layout chosen again (D2).
+  - Note: [lib/menuWidth.ts](lib/menuWidth.ts) (unit tested) estimates the
+    menu's width, so the Studio warns when it may not fit on one line. Keep its
+    sizes in step with [Nav.tsx](components/navigation/Nav.tsx).
+  - Not yet checked in the running site or Studio.
+- [x] **9.29 Full width.** One option under Menu covers the menu, the links
+  above it, the announcement and the footer. Pages, the Home Page and the
+  portfolio have their own, and sections have a "Full width" content width.
+  - Note: the options set `--frame-width` or `--page-width`, read by the
+    `frame-container` and `site-container` utilities and by
+    [SectionShell](sections/SectionShell.tsx), so sections need no changes.
+  - Note: "Fill the screen" banners allow for the rows around them, using
+    estimated heights from the [site layout](app/(site)/layout.tsx).
+  - Not yet checked in the running site or Studio.
+
+- [x] **9.30 Page headings and contact placement.** A page heading can be left,
+  centred or hidden, and lines up with the first section by default. Each
+  contact detail and social profile has its own "Show in" choice: footer,
+  above the menu, both or neither.
+  - Note: "Narrow" sections limit line length but keep the shared left edge.
+    Contact, call to action, logos and banners without an image stay centred.
+  - Note: the option to show all contact details above the menu is gone, so a
+    site that used it needs each detail's place chosen in Settings (D2).
+  - Note: Content width is hidden for banners that ignore it, which is all but
+    "Text beside image" ([bannerLayout.ts](sections/hero/bannerLayout.ts), unit
+    tested).
+  - Note: headings that can be centred use
+    [EditableHeading](components/EditableHeading.tsx), as Firefox adds letter
+    spacing to the invisible characters in previews.
+  - Note: pages visited earlier stay in the DOM, hidden, so `:has()` selectors
+    must skip them, as `over-hero` does in [globals.css](app/(site)/globals.css).
+  - Note: a sticky footer only sticks from the `lg` breakpoint, as its rows
+    stack below that and would cover too much of the page.
+  - Checked in Chromium and Firefox with the example content. Not yet checked
+    in the Studio.
 
 ## Follow-ups
 

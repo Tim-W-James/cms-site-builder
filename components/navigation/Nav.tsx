@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { type ReactNode, useId, useState } from "react";
+import { Fragment, type ReactNode, useId, useState } from "react";
 import ColorModeToggle from "@/components/ColorModeToggle";
 import NavEntryList from "@/components/navigation/NavEntryList";
-import type { NavEntry } from "@/lib/navigation";
+import { type NavEntry, toSplitMenu } from "@/lib/navigation";
 import type { Navigation as NavigationDocument } from "@/sanity.types";
 
 export type MenuLayout = NonNullable<NavigationDocument["layout"]>;
@@ -15,32 +15,38 @@ type LayoutClassNames = Record<
   string
 >;
 
-/** Links in a row on wide screens, collapsing behind a button on small ones. */
+/**
+ * Links in a row on wide screens, collapsing behind a button on small ones.
+ * Links that don't fit wrap within their own space, between the logo and toggle.
+ */
 const rowClassNames = {
   nav: "",
+  container: "lg:flex-nowrap",
   modeToggle: "ml-auto lg:order-last",
   toggle: "lg:hidden",
-  panel: "lg:block lg:w-auto",
+  panel: "lg:block lg:w-auto lg:flex-1",
   list: "lg:flex-row lg:flex-wrap lg:pt-0",
   dropdown:
     "lg:absolute lg:z-10 lg:mt-1 lg:max-h-[70dvh] lg:min-w-48 lg:overflow-y-auto lg:rounded-md lg:border lg:surface-default lg:p-1 lg:shadow-lg",
 };
 
-const standardClassNames = {
+const leftClassNames = {
   ...rowClassNames,
-  container: "",
-  modeToggle: `${rowClassNames.modeToggle} lg:ml-0`,
-  panel: `${rowClassNames.panel} lg:ml-auto`,
-  dropdown: `${rowClassNames.dropdown} lg:right-0`,
+  container: `${rowClassNames.container} lg:justify-start lg:gap-6`,
+  dropdown: `${rowClassNames.dropdown} lg:left-0`,
 };
 
 const layoutClassNames: Record<MenuLayout, LayoutClassNames> = {
-  standard: standardClassNames,
-  hero: standardClassNames,
-  left: {
+  standard: {
     ...rowClassNames,
-    container: "lg:justify-start lg:gap-6",
-    dropdown: `${rowClassNames.dropdown} lg:left-0`,
+    modeToggle: `${rowClassNames.modeToggle} lg:ml-0`,
+    list: `${rowClassNames.list} lg:justify-end`,
+    dropdown: `${rowClassNames.dropdown} lg:right-0`,
+  },
+  left: leftClassNames,
+  split: {
+    ...leftClassNames,
+    panel: "lg:flex lg:w-auto lg:flex-1 lg:items-center lg:gap-6",
   },
   centered: {
     ...rowClassNames,
@@ -93,13 +99,21 @@ const Navigation = ({
   // Tracking where the menu was opened closes it after navigating elsewhere
   const [menuOpenedAt, setMenuOpenedAt] = useState<string | null>(null);
   const isMenuOpen = menuOpenedAt === pathname;
+  // Links to a section of this page don't change the pathname
+  const closeMenu = () => setMenuOpenedAt(null);
+  const { main, right } =
+    layout === "split" ? toSplitMenu(entries) : { main: entries, right: [] };
 
   return (
     <nav aria-label="Main" className={`border-b ${classNames.nav}`}>
       <div
-        className={`site-container flex flex-wrap items-center justify-between gap-2 py-3 ${classNames.container}`}
+        className={`frame-container flex flex-wrap items-center justify-between gap-2 py-3 ${classNames.container}`}
       >
-        <Link className="type-wordmark" href="/">
+        {/* Growing from nothing lets a long name wrap instead of the buttons */}
+        <Link
+          className="type-wordmark max-w-max grow basis-0 lg:grow-2"
+          href="/"
+        >
           {brand}
         </Link>
         {hasModeToggle ? (
@@ -130,18 +144,29 @@ const Navigation = ({
           id={menuId}
         >
           {/* Remounting on navigation closes any open dropdown */}
-          <ul
-            className={`type-menu flex flex-col gap-1 pt-2 ${classNames.list}`}
-            key={pathname}
-          >
-            <NavEntryList
-              dropdownClassName={classNames.dropdown}
-              entries={entries}
-              // Links to a section of this page don't change the pathname
-              onLinkClick={() => setMenuOpenedAt(null)}
-              pathname={pathname}
-            />
-          </ul>
+          <Fragment key={pathname}>
+            {main.length > 0 ? (
+              <ul
+                className={`type-menu flex flex-col gap-1 pt-2 ${classNames.list}`}
+              >
+                <NavEntryList
+                  dropdownClassName={classNames.dropdown}
+                  entries={main}
+                  onLinkClick={closeMenu}
+                  pathname={pathname}
+                />
+              </ul>
+            ) : null}
+            {right.length > 0 ? (
+              <ul className="type-menu flex flex-col gap-1 pt-2 lg:ml-auto lg:max-w-1/2 lg:shrink-0 lg:flex-row lg:flex-wrap lg:justify-end lg:pt-0">
+                <NavEntryList
+                  entries={right}
+                  onLinkClick={closeMenu}
+                  pathname={pathname}
+                />
+              </ul>
+            ) : null}
+          </Fragment>
         </div>
       </div>
     </nav>

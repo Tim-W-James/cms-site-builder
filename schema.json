@@ -4069,6 +4069,10 @@
               {
                 "type": "string",
                 "value": "wide"
+              },
+              {
+                "type": "string",
+                "value": "full"
               }
             ]
           },
@@ -5603,10 +5607,60 @@
         },
         "optional": true
       },
+      "emailPlacement": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "union",
+          "of": [
+            {
+              "type": "string",
+              "value": "footer"
+            },
+            {
+              "type": "string",
+              "value": "top"
+            },
+            {
+              "type": "string",
+              "value": "both"
+            },
+            {
+              "type": "string",
+              "value": "none"
+            }
+          ]
+        },
+        "optional": true
+      },
       "phone": {
         "type": "objectAttribute",
         "value": {
           "type": "string"
+        },
+        "optional": true
+      },
+      "phonePlacement": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "union",
+          "of": [
+            {
+              "type": "string",
+              "value": "footer"
+            },
+            {
+              "type": "string",
+              "value": "top"
+            },
+            {
+              "type": "string",
+              "value": "both"
+            },
+            {
+              "type": "string",
+              "value": "none"
+            }
+          ]
         },
         "optional": true
       },
@@ -5651,6 +5705,31 @@
               "optional": true
             }
           }
+        },
+        "optional": true
+      },
+      "addressPlacement": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "union",
+          "of": [
+            {
+              "type": "string",
+              "value": "footer"
+            },
+            {
+              "type": "string",
+              "value": "top"
+            },
+            {
+              "type": "string",
+              "value": "both"
+            },
+            {
+              "type": "string",
+              "value": "none"
+            }
+          ]
         },
         "optional": true
       },
@@ -5807,6 +5886,31 @@
                 "type": "objectAttribute",
                 "value": {
                   "type": "string"
+                },
+                "optional": true
+              },
+              "placement": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "union",
+                  "of": [
+                    {
+                      "type": "string",
+                      "value": "footer"
+                    },
+                    {
+                      "type": "string",
+                      "value": "top"
+                    },
+                    {
+                      "type": "string",
+                      "value": "both"
+                    },
+                    {
+                      "type": "string",
+                      "value": "none"
+                    }
+                  ]
                 },
                 "optional": true
               },
@@ -6610,6 +6714,13 @@
                     },
                     "optional": true
                   },
+                  "isOnRight": {
+                    "type": "objectAttribute",
+                    "value": {
+                      "type": "boolean"
+                    },
+                    "optional": true
+                  },
                   "_type": {
                     "type": "objectAttribute",
                     "value": {
@@ -6983,6 +7094,10 @@
             },
             {
               "type": "string",
+              "value": "split"
+            },
+            {
+              "type": "string",
               "value": "centered"
             },
             {
@@ -6992,12 +7107,22 @@
             {
               "type": "string",
               "value": "side"
-            },
-            {
-              "type": "string",
-              "value": "hero"
             }
           ]
+        },
+        "optional": true
+      },
+      "isFullWidth": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "boolean"
+        },
+        "optional": true
+      },
+      "isOverBanner": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "boolean"
         },
         "optional": true
       },
@@ -7205,13 +7330,6 @@
           }
         },
         "optional": true
-      },
-      "hasContactLinks": {
-        "type": "objectAttribute",
-        "value": {
-          "type": "boolean"
-        },
-        "optional": true
       }
     }
   },
@@ -7286,6 +7404,13 @@
               "value": "original"
             }
           ]
+        },
+        "optional": true
+      },
+      "isFullWidth": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "boolean"
         },
         "optional": true
       }
@@ -8194,6 +8319,34 @@
         },
         "optional": true
       },
+      "headingLayout": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "union",
+          "of": [
+            {
+              "type": "string",
+              "value": "left"
+            },
+            {
+              "type": "string",
+              "value": "centered"
+            },
+            {
+              "type": "string",
+              "value": "hidden"
+            }
+          ]
+        },
+        "optional": true
+      },
+      "isFullWidth": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "boolean"
+        },
+        "optional": true
+      },
       "seo": {
         "type": "objectAttribute",
         "value": {
@@ -8540,6 +8693,34 @@
               }
             ]
           }
+        },
+        "optional": true
+      },
+      "headingLayout": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "union",
+          "of": [
+            {
+              "type": "string",
+              "value": "left"
+            },
+            {
+              "type": "string",
+              "value": "centered"
+            },
+            {
+              "type": "string",
+              "value": "hidden"
+            }
+          ]
+        },
+        "optional": true
+      },
+      "isFullWidth": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "boolean"
         },
         "optional": true
       },

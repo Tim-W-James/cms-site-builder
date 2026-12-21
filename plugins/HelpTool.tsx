@@ -188,9 +188,10 @@ const HelpTool = () => (
         <Section title="Contact details and footer">
           <Paragraph>
             Add your email, phone, address, opening hours and social media in{" "}
-            <strong>Settings</strong>, under Contact & social. Links for the
-            bottom of every page, such as a privacy policy, are there too, under
-            General.
+            <strong>Settings</strong>, under Contact & social. You can choose
+            where to show each one: at the bottom of every page, above the menu,
+            both or neither. Links for the bottom of every page, such as a
+            privacy policy, are there too, under General.
           </Paragraph>
         </Section>
 

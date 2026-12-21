@@ -1,4 +1,4 @@
-import { toContactLinks } from "@/lib/contactLinks";
+import { toPlacedContactLinks } from "@/lib/contactLinks";
 import { type LinkTarget, type LinkValue, resolveLink } from "@/lib/link";
 import type { MenuIconName } from "@/lib/menuIcons";
 import type { Navigation } from "@/lib/sanity/queries";
@@ -11,7 +11,7 @@ export type NavLinkEntry = {
 };
 
 export type NavEntry =
-  | ({ kind: "link"; isButton: boolean } & NavLinkEntry)
+  | ({ kind: "link"; isButton: boolean; isOnRight: boolean } & NavLinkEntry)
   | {
       kind: "group";
       key: string;
@@ -50,6 +50,7 @@ export const toNavEntries = ({
       return toLinkEntries(item).map((entry) => ({
         kind: "link",
         isButton: item.isButton ?? false,
+        isOnRight: item.isOnRight ?? false,
         ...entry,
       }));
     }
@@ -73,20 +74,29 @@ const contactIcons: ReadonlyMap<string, MenuIconName> = new Map([
   ["address", "marker"],
 ]);
 
-/** The links above the menu, followed by any contact details to include. */
+/** The links above the menu, followed by the contact details placed there. */
 export const toTopLinks = (
-  {
-    topLinks,
-    hasContactLinks,
-  }: Pick<Navigation, "topLinks" | "hasContactLinks">,
-  contactDetails: Parameters<typeof toContactLinks>[0],
+  { topLinks }: Pick<Navigation, "topLinks">,
+  contactDetails: Parameters<typeof toPlacedContactLinks>[0],
 ): NavLinkEntry[] => [
   ...(topLinks ?? []).flatMap(toLinkEntries),
-  ...(hasContactLinks ? toContactLinks(contactDetails) : []).map((link) => ({
+  ...toPlacedContactLinks(contactDetails, "top").map((link) => ({
     ...link,
     icon: contactIcons.get(link.key) ?? null,
   })),
 ];
+
+/** Separates buttons and links set apart from the rest, for the split layout. */
+export const toSplitMenu = (
+  entries: NavEntry[],
+): { main: NavEntry[]; right: NavEntry[] } => {
+  const isRight = (entry: NavEntry) =>
+    entry.kind === "link" && (entry.isButton || entry.isOnRight);
+  return {
+    main: entries.filter((entry) => !isRight(entry)),
+    right: entries.filter(isRight),
+  };
+};
 
 const maxTabs = 5;
 

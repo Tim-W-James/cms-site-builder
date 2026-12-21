@@ -44,6 +44,14 @@ export default defineType({
       },
       initialValue: "cropped",
     }),
+    defineField({
+      name: "isFullWidth",
+      title: "Use the full width of the screen",
+      description:
+        "Spreads the projects to the edges of wide screens, with a fourth column on the widest. Also applies to category pages.",
+      type: "boolean",
+      initialValue: false,
+    }),
   ],
   preview: {
     prepare: () => ({ title }),

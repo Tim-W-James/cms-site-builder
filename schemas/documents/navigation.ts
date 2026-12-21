@@ -5,7 +5,12 @@ import {
   defineField,
   defineType,
   type SanityDocument,
+  type ValidationContext,
 } from "sanity";
+import { publicEnv } from "@/lib/env/public";
+import { type MenuRowItem, menuWidthWarning } from "@/lib/menuWidth";
+import { resolveTheme, type ThemeInput } from "@/lib/theme/resolveTheme";
+import type { Navigation } from "@/sanity.types";
 import { iconField, navLink } from "@/schemas/objects/navLink";
 
 /** A link directly in the menu, which can stand out as a button. */
@@ -20,6 +25,16 @@ const menuLink = defineArrayMember({
         'Makes one important link stand out, e.g. "Book now". Tab bars show it like any other link.',
       type: "boolean",
       initialValue: false,
+    }),
+    defineField({
+      name: "isOnRight",
+      title: "Show on the right",
+      description:
+        "Sets this link apart from the others, as the Split layout does with buttons.",
+      type: "boolean",
+      initialValue: false,
+      hidden: ({ document, parent }) =>
+        document?.layout !== "split" || parent?.isButton === true,
     }),
   ],
 });
@@ -62,13 +77,13 @@ const menuLayouts = [
     value: "standard",
   },
   { title: "Left: links next to the logo", value: "left" },
+  {
+    title: "Split: links next to the logo, with buttons on the right",
+    value: "split",
+  },
   { title: "Centred: links underneath the logo", value: "centered" },
   { title: "Menu button: links hidden until it's opened", value: "button" },
   { title: "Side: links down the left of the page", value: "side" },
-  {
-    title: "Over the banner: on top of the page's opening photo",
-    value: "hero",
-  },
 ] as const;
 
 const smallScreenLayouts = [
@@ -78,6 +93,74 @@ const smallScreenLayouts = [
 
 const isMenuHidden = ({ document }: { document?: SanityDocument }) =>
   document?.isHidden === true;
+
+/** A side menu has a column of its own, so it can't be over or across the page. */
+const isNotAcrossTop = ({ document }: { document?: SanityDocument }) =>
+  isMenuHidden({ document }) || document?.layout === "side";
+
+type MenuItems = NonNullable<Navigation["items"]>;
+
+const menuSurroundingsQuery = `{
+  "siteTitle": *[_type == "settings"][0].title,
+  "theme": *[_type == "branding"][0].theme,
+  "logoAspectRatio": *[_type == "branding"][0].logo.asset->metadata.dimensions.aspectRatio,
+  "pages": *[_id in $pageIds]{_id, title}
+}`;
+
+type MenuSurroundings = {
+  siteTitle: string | null;
+  theme: ThemeInput;
+  logoAspectRatio: number | null;
+  pages: { _id: string; title: string | null }[];
+};
+
+const linkedPageId = (item: MenuItems[number]) =>
+  item._type === "navLink" ? item.link?.page?._ref : undefined;
+
+const itemKind = (item: MenuItems[number]): MenuRowItem["kind"] => {
+  if (item._type === "navGroup") {
+    return "group";
+  }
+  return item.isButton ? "button" : "link";
+};
+
+/** Only layouts that show the links in a row can run out of width. */
+const checkMenuWidth = async (
+  items: MenuItems | undefined,
+  { document, getClient }: ValidationContext,
+) => {
+  if (
+    !items?.length ||
+    isNotAcrossTop({ document }) ||
+    document?.layout === "button"
+  ) {
+    return true;
+  }
+  const { siteTitle, theme, logoAspectRatio, pages } = await getClient({
+    apiVersion: publicEnv.apiVersion,
+  })
+    .withConfig({ perspective: "drafts" })
+    .fetch<MenuSurroundings>(menuSurroundingsQuery, {
+      pageIds: items.flatMap((item) => linkedPageId(item) ?? []),
+    });
+  const { hasModeToggle, textStyles } = resolveTheme(theme);
+  const pageTitles = new Map(pages.map(({ _id, title }) => [_id, title]));
+  return (
+    menuWidthWarning({
+      items: items.map((item) => ({
+        kind: itemKind(item),
+        label: item.label ?? pageTitles.get(linkedPageId(item) ?? "") ?? "",
+        hasIcon: Boolean(item.icon),
+      })),
+      beside:
+        document?.layout === "centered"
+          ? undefined
+          : { siteTitle: siteTitle ?? "", logoAspectRatio, hasModeToggle },
+      isFullWidth: document?.isFullWidth === true,
+      textStyles,
+    }) ?? true
+  );
+};
 
 export default defineType({
   name: "navigation",
@@ -90,7 +173,7 @@ export default defineType({
       name: "topLinks",
       title: "Links above the menu",
       description:
-        "A slim row above the menu for things visitors look for often, such as a phone number, social media or a login page.",
+        "A slim row above the menu for things visitors look for often, such as a login page. To add your contact details or social media, open Settings and choose where each one is shown.",
     },
   ],
   fields: [
@@ -101,16 +184,34 @@ export default defineType({
         "Shown in this order; drag to reorder. Add a Link for a single page, or a Dropdown to group several. Tip: start with a link to your Home Page.",
       type: "array",
       of: [menuLink, navGroup],
+      validation: (rule) => rule.custom(checkMenuWidth).warning(),
     }),
     defineField({
       name: "layout",
       title: "Layout",
       description:
-        "How the logo and links are arranged on wide screens. Over the banner applies to pages that start with a Banner using the Text over image layout, and suits a light-coloured logo; other pages use the standard layout.",
+        "How the logo and links are arranged on wide screens. With Split, a link can also go on the right: open it under Menu items and turn on Show on the right.",
       type: "string",
       options: { list: [...menuLayouts], layout: "radio" },
       initialValue: "standard",
       hidden: isMenuHidden,
+    }),
+    defineField({
+      name: "isFullWidth",
+      title: "Use the full width of the screen",
+      description:
+        "Spreads the menu, the links above it, the announcement and the footer to the edges of wide screens. This leaves room for more menu items. Pages have their own option for their content.",
+      type: "boolean",
+      initialValue: false,
+    }),
+    defineField({
+      name: "isOverBanner",
+      title: "Show over the banner",
+      description:
+        "Places the menu on top of the opening photo, on pages that start with a Banner using the Text over image layout. Suits a light-coloured logo.",
+      type: "boolean",
+      initialValue: false,
+      hidden: isNotAcrossTop,
     }),
     defineField({
       name: "smallScreenLayout",
@@ -145,14 +246,6 @@ export default defineType({
       type: "array",
       fieldset: "topLinks",
       of: [navLink],
-    }),
-    defineField({
-      name: "hasContactLinks",
-      title: "Include contact details and social media",
-      description: "Adds the email, phone, address and profiles from Settings.",
-      type: "boolean",
-      fieldset: "topLinks",
-      initialValue: false,
     }),
   ],
   preview: {

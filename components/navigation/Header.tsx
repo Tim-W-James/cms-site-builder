@@ -10,9 +10,17 @@ import type {
 } from "@/lib/sanity/queries";
 
 /** How the header sits in the page frame set up by the site layout. */
-const placementClassNames: Partial<Record<MenuLayout, string>> = {
+const placementClassNames = {
   side: "lg:sticky lg:top-0 lg:row-span-full lg:h-dvh lg:self-start lg:overflow-y-auto lg:border-r",
-  hero: "z-20 bg-background over-hero:col-start-1 over-hero:row-span-full over-hero:self-start overlaid:surface-overlay",
+  overBanner:
+    "z-20 bg-background over-hero:col-start-1 over-hero:row-span-full over-hero:self-start overlaid:surface-overlay",
+};
+
+const placementClassName = (layout: MenuLayout, isOverBanner: boolean) => {
+  if (layout === "side") {
+    return placementClassNames.side;
+  }
+  return isOverBanner ? placementClassNames.overBanner : "";
 };
 
 /**
@@ -32,12 +40,14 @@ const Header = ({
   logo,
   navigation,
   layout,
+  isOverBanner,
   hasModeToggle,
 }: {
   siteTitle: string;
   logo: Branding["logo"];
   navigation: NavigationData;
   layout: MenuLayout;
+  isOverBanner: boolean;
   hasModeToggle: boolean;
 }) => {
   const entries = toNavEntries(navigation);
@@ -45,18 +55,18 @@ const Header = ({
     navigation.smallScreenLayout === "tabs" && entries.length > 0;
   // Without stickiness, a header over the banner scrolls away unchanged
   const HeaderElement =
-    layout === "hero" && navigation.isSticky ? ScrollAwareHeader : "header";
+    isOverBanner && navigation.isSticky ? ScrollAwareHeader : "header";
   return (
     <>
       <HeaderElement
-        className={`${placementClassNames[layout] ?? ""} ${navigation.isSticky ? stickyClassName(layout) : ""}`}
+        className={`${placementClassName(layout, isOverBanner)} ${navigation.isSticky ? stickyClassName(layout) : ""}`}
       >
         <Navigation
           brand={
             logo?.asset ? (
               <Image
                 alt={siteTitle}
-                className="h-10 w-auto"
+                className="h-10 w-auto object-contain object-left"
                 dataset={publicEnv.dataset}
                 // Width is derived from the asset's aspect ratio
                 height={40}

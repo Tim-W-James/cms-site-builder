@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   type NavEntry,
   toNavEntries,
+  toSplitMenu,
   toTabs,
   toTopLinks,
 } from "@/lib/navigation";
@@ -27,6 +28,7 @@ describe("toNavEntries", () => {
           label: "About",
           icon: "user",
           isButton: true,
+          isOnRight: null,
           link: pageLink("about"),
         },
         {
@@ -50,6 +52,7 @@ describe("toNavEntries", () => {
       {
         kind: "link",
         isButton: true,
+        isOnRight: false,
         key: "a",
         label: "About",
         icon: "user",
@@ -81,6 +84,7 @@ describe("toNavEntries", () => {
           label: "Draft",
           icon: null,
           isButton: null,
+          isOnRight: null,
           link: pageLink(null),
         },
         {
@@ -115,19 +119,16 @@ describe("toTopLinks", () => {
     to: { kind: "internal", href: "/login" },
   };
 
-  it("leaves out contact details unless they're included", () => {
-    const links = toTopLinks(
-      { topLinks, hasContactLinks: null },
-      contactDetails,
-    );
+  it("leaves out contact details that aren't placed there", () => {
+    const links = toTopLinks({ topLinks }, contactDetails);
 
     expect(links).toStrictEqual([loginLink]);
   });
 
   it("adds contact details after the links", () => {
     const links = toTopLinks(
-      { topLinks, hasContactLinks: true },
-      contactDetails,
+      { topLinks },
+      { ...contactDetails, emailPlacement: "top" },
     );
 
     expect(links).toStrictEqual([
@@ -146,23 +147,38 @@ describe("toTopLinks", () => {
   });
 });
 
-describe("toTabs", () => {
-  const link = (key: string): NavEntry => ({
-    kind: "link",
-    isButton: false,
-    key,
-    label: key,
-    icon: null,
-    to: { kind: "internal", href: `/${key}` },
-  });
-  const group = (key: string): NavEntry => ({
-    kind: "group",
-    key,
-    label: key,
-    icon: null,
-    links: [],
-  });
+const link = (key: string) => ({
+  kind: "link" as const,
+  isButton: false,
+  isOnRight: false,
+  key,
+  label: key,
+  icon: null,
+  to: { kind: "internal" as const, href: `/${key}` },
+});
+const group = (key: string): NavEntry => ({
+  kind: "group",
+  key,
+  label: key,
+  icon: null,
+  links: [],
+});
 
+describe("toSplitMenu", () => {
+  it("sets buttons and chosen links apart, in menu order", () => {
+    const { main, right } = toSplitMenu([
+      { ...link("a"), isOnRight: true },
+      link("b"),
+      { ...link("c"), isButton: true },
+      group("d"),
+    ]);
+
+    expect(main.map(({ key }) => key)).toStrictEqual(["b", "d"]);
+    expect(right.map(({ key }) => key)).toStrictEqual(["a", "c"]);
+  });
+});
+
+describe("toTabs", () => {
   it.each([
     {
       name: "shows up to five links as tabs",

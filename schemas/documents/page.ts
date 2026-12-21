@@ -1,6 +1,7 @@
 import { DocumentIcon } from "@sanity/icons/Document";
 import { defineField, defineType, getPublishedId } from "sanity";
 import { publicEnv } from "@/lib/env/public";
+import { pageLayoutFields } from "@/schemas/fields/pageLayoutFields";
 import { pathField } from "@/schemas/fields/pathField";
 import { sectionsField } from "@/sections/schemaTypes";
 
@@ -28,6 +29,7 @@ export default defineType({
     }),
     pathField("content"),
     sectionsField("content"),
+    ...pageLayoutFields("content"),
     defineField({
       name: "seo",
       title: "Search & sharing",

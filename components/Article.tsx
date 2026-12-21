@@ -47,7 +47,9 @@ const Article = ({
     <div className="mx-auto mt-8 w-full max-w-3xl px-4 empty:hidden">
       {children}
     </div>
-    {after ? <div className="mt-8 empty:hidden">{after}</div> : null}
+    {after ? (
+      <div className="mt-8 [--narrow-margin:auto] empty:hidden">{after}</div>
+    ) : null}
   </article>
 );
 export default Article;

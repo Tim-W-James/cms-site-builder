@@ -8,8 +8,8 @@ import type { SectionProps } from "@/sections/types";
 const logoHeight = 56;
 
 const LogosSection = ({ section }: SectionProps<"logosSection">) => (
-  <SectionShell style={section.style}>
-    <SectionHeading className="text-center" heading={section.heading} />
+  <SectionShell isCentered style={section.style}>
+    <SectionHeading heading={section.heading} />
     <ul className="flex flex-wrap items-center justify-center gap-x-12 gap-y-8">
       {section.logos?.map((logo) => {
         if (!logo.asset) {

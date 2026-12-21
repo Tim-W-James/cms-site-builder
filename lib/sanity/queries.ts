@@ -52,9 +52,10 @@ const orderedProjects = `[
 ]`;
 
 const contactFields = `
-  email, phone, address{street, city, state, postcode, country},
+  email, emailPlacement, phone, phonePlacement,
+  address{street, city, state, postcode, country}, addressPlacement,
   openingHours[]{_key, days, opens, closes},
-  socialLinks[]{_key, platform, label, url}
+  socialLinks[]{_key, platform, label, url, placement}
 `;
 
 /** Dereferences links in every section type; other fields pass through. */
@@ -134,14 +135,14 @@ const brandingQuery = defineQuery(`
 
 const pageQuery = defineQuery(`
 *[_type == "page" && path.current == $path][0]{
-  title,
+  title, headingLayout, isFullWidth,
   sections[isHidden != true]{${sectionsFields}}
 }
 `);
 
 const homeQuery = defineQuery(`
 *[_type == "home"][0]{
-  title,
+  title, headingLayout, isFullWidth,
   sections[isHidden != true]{${sectionsFields}}
 }
 `);
@@ -154,12 +155,12 @@ const homeMetaQuery = defineQuery(`*[_type == "home"][0]{${seoFields}}`);
 
 const navigationQuery = defineQuery(`
 *[_type == "navigation"][0]{
-  layout, smallScreenLayout, isSticky, isHidden, hasContactLinks,
+  layout, isFullWidth, isOverBanner, smallScreenLayout, isSticky, isHidden,
   "topLinks": topLinks[]{${navLinkFields}},
   "items": items[]{
     _key,
     _type,
-    _type == "navLink" => {${navLinkFields}, isButton},
+    _type == "navLink" => {${navLinkFields}, isButton, isOnRight},
     _type == "navGroup" => {
       label,
       icon,
@@ -209,7 +210,7 @@ const postPathsQuery = defineQuery(`
 const projectsQuery = defineQuery(`${orderedProjects}{${listItemFields}}`);
 
 const portfolioOptionsQuery = defineQuery(`
-*[_type == "projectOrder"][0]{imageShape}
+*[_type == "projectOrder"][0]{imageShape, isFullWidth}
 `);
 
 const projectQuery = defineQuery(`
@@ -253,8 +254,11 @@ export const fetchSettings = async (
     footerText: null,
     footerLinks: null,
     email: null,
+    emailPlacement: null,
     phone: null,
+    phonePlacement: null,
     address: null,
+    addressPlacement: null,
     openingHours: null,
     shareImage: null,
     language: null,
@@ -295,10 +299,11 @@ export const fetchNavigation = async (
   (await sanityFetchClean({ query: navigationQuery, perspective })) ?? {
     items: null,
     layout: null,
+    isFullWidth: null,
+    isOverBanner: null,
     isSticky: null,
     smallScreenLayout: null,
     isHidden: null,
-    hasContactLinks: null,
     topLinks: null,
   };
 

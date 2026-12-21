@@ -349,7 +349,7 @@ const about: SeedDocument = {
         },
       ],
       columns: 3,
-      style: style("default", "wide"),
+      style: style("default", "normal"),
     },
   ],
   seo: {

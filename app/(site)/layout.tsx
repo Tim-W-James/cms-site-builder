@@ -69,9 +69,16 @@ const columnClassName = "flex grow flex-col";
  * gets its own column; a menu over the banner shares a grid cell with the
  * page, so it overlaps without its height needing to be known.
  */
-const frameClassNames: Partial<Record<MenuLayout, string>> = {
+const frameClassNames = {
   side: `${columnClassName} lg:grid lg:grid-cols-[16rem_minmax(0,1fr)]`,
-  hero: `${columnClassName} over-hero:grid over-hero:grid-cols-[minmax(0,1fr)] over-hero:*:col-start-1 over-hero:*:row-start-1`,
+  overBanner: `${columnClassName} [--menu-overlap:4rem] over-hero:grid over-hero:grid-cols-[minmax(0,1fr)] over-hero:*:col-start-1 over-hero:*:row-start-1`,
+};
+
+const frameClassName = (layout: MenuLayout, isMenuOverBanner: boolean) => {
+  if (layout === "side") {
+    return frameClassNames.side;
+  }
+  return isMenuOverBanner ? frameClassNames.overBanner : columnClassName;
 };
 
 /** Keeps content scrolled to by keyboard or anchor clear of a sticky menu, footer or tab bar. */
@@ -82,8 +89,36 @@ const scrollPaddingClassName = ({
 }: Record<"isMenuSticky" | "isFooterSticky" | "hasTabBar", boolean | null>) =>
   [
     isMenuSticky ? "scroll-pt-32" : "",
-    isFooterSticky ? "scroll-pb-32" : "",
-    hasTabBar && !isFooterSticky ? "max-lg:scroll-pb-20" : "",
+    isFooterSticky ? "lg:scroll-pb-32" : "",
+    hasTabBar ? "max-lg:scroll-pb-20" : "",
+  ].join(" ");
+
+/**
+ * Roughly how much of the first screen each row around the page takes up, for
+ * `min-h-first-screen`. A menu over the banner is part of the banner's height.
+ */
+const firstScreenClassName = ({
+  isDraftMode,
+  hasTopLinks,
+  isMenuAbove,
+  isFooterSticky,
+  hasTabBar,
+}: Record<
+  | "isDraftMode"
+  | "hasTopLinks"
+  | "isMenuAbove"
+  | "isFooterSticky"
+  | "hasTabBar",
+  boolean | null
+>) =>
+  [
+    // Matches `announcementElementId`; it's hidden or removed once closed
+    "has-[#announcement:not([hidden])]:[--announcement-height:2.75rem]",
+    isDraftMode ? "[--preview-banner-height:2.25rem]" : "",
+    hasTopLinks ? "[--top-links-height:2.25rem]" : "",
+    isMenuAbove ? "[--header-height:4rem]" : "",
+    isFooterSticky ? "lg:[--screen-bottom-height:4.75rem]" : "",
+    hasTabBar ? "max-lg:[--screen-bottom-height:4rem]" : "",
   ].join(" ");
 
 const SiteLayout = async ({ children }: { children: ReactNode }) => {
@@ -97,8 +132,11 @@ const SiteLayout = async ({ children }: { children: ReactNode }) => {
   ]);
   const siteTitle = settings.title ?? "Title";
   const theme = resolveTheme(branding.theme);
+  const topLinks = toTopLinks(navigation, settings);
   const isMenuShown = !navigation.isHidden;
   const layout = (isMenuShown && navigation.layout) || "standard";
+  const isMenuAcrossTop = isMenuShown && layout !== "side";
+  const isMenuOverBanner = isMenuAcrossTop && navigation.isOverBanner === true;
   const isMenuSticky = isMenuShown && navigation.isSticky;
   const hasTabBar = isMenuShown && navigation.smallScreenLayout === "tabs";
   const isFooterShown = !settings.isFooterHidden;
@@ -122,7 +160,7 @@ const SiteLayout = async ({ children }: { children: ReactNode }) => {
       </head>
       <body
         // Leaves room for the fixed tab bar
-        className={`flex min-h-screen flex-col ${hasTabBar ? "max-lg:pb-16" : ""}`}
+        className={`flex min-h-screen flex-col ${hasTabBar ? "max-lg:pb-16" : ""} ${navigation.isFullWidth ? "[--frame-width:none]" : ""} ${firstScreenClassName({ isDraftMode, hasTopLinks: topLinks.length > 0, isMenuAbove: isMenuAcrossTop && !isMenuOverBanner, isFooterSticky, hasTabBar })}`}
       >
         <a
           className="surface-default sr-only z-50 rounded-md font-semibold shadow-lg focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:px-4 focus:py-2"
@@ -133,11 +171,12 @@ const SiteLayout = async ({ children }: { children: ReactNode }) => {
         <RouteFocus />
         {isDraftMode ? <AlertBanner /> : null}
         <Announcement announcement={announcement} isDraftMode={isDraftMode} />
-        <TopLinks links={toTopLinks(navigation, settings)} />
-        <div className={frameClassNames[layout] ?? columnClassName}>
+        <TopLinks links={topLinks} />
+        <div className={frameClassName(layout, isMenuOverBanner)}>
           {isMenuShown ? (
             <Header
               hasModeToggle={theme.hasModeToggle}
+              isOverBanner={isMenuOverBanner}
               layout={layout}
               logo={branding.logo}
               navigation={navigation}
@@ -155,17 +194,13 @@ const SiteLayout = async ({ children }: { children: ReactNode }) => {
               {children}
             </main>
             {isFooterShown ? (
-              <Footer
-                hasTabBar={hasTabBar}
-                settings={settings}
-                siteTitle={siteTitle}
-              />
+              <Footer settings={settings} siteTitle={siteTitle} />
             ) : null}
           </div>
         </div>
         {theme.hasModeToggle && !isMenuShown ? (
           <ColorModeToggle
-            className={`fixed right-4 z-30 border bg-background shadow-lg ${isFooterSticky ? "top-4" : "bottom-4"}`}
+            className={`fixed right-4 z-30 border bg-background shadow-lg bottom-4 ${isFooterSticky ? "lg:top-4 lg:bottom-auto" : ""}`}
           />
         ) : null}
         <SanityLive includeDrafts={isDraftMode} waitFor={liveWaitFor} />

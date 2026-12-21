@@ -17,7 +17,8 @@ several clients need the same change, make it in the template instead.
 3. Run `pnpm sanity:typegen`.
 4. Create `client/sections/<name>/Section.tsx`, typed with
    `SectionProps<"<name>">` from [`sections/types.ts`](../sections/types.ts).
-   Wrap the content in `SectionShell` so the Appearance options work. Use
+   Wrap the content in `SectionShell` so the Appearance options work; add
+   `isCentered` if the content is centred. Use
    [`itemHeading`](../sections/itemHeading.ts) for the headings of items, so
    heading levels aren't skipped when the section has no heading.
 5. Add the component to `clientSectionComponents` in

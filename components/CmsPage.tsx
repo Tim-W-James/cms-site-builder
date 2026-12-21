@@ -1,9 +1,12 @@
 import { notFound, permanentRedirect, redirect } from "next/navigation";
+import { stegaClean } from "next-sanity";
 import DraftAware from "@/components/DraftAware";
+import EditableHeading from "@/components/EditableHeading";
 import { resolveLink } from "@/lib/link";
 import type { FetchOptions } from "@/lib/sanity/live";
-import { fetchPage, fetchRedirect } from "@/lib/sanity/queries";
-import { hasOwnHeading } from "@/sections/hasOwnHeading";
+import { fetchPage, fetchRedirect, type PageData } from "@/lib/sanity/queries";
+import { containerClassName } from "@/sections/containerClassName";
+import { firstSectionType } from "@/sections/firstSectionType";
 import Sections from "@/sections/Sections";
 
 type CmsPageProps = {
@@ -24,6 +27,28 @@ const redirectOrNotFound = async (path: string) => {
   notFound();
 };
 
+/** The page's title, in line with its first section unless centred. */
+const PageHeading = ({ page }: { page: PageData | null }) => {
+  const layout = stegaClean(page?.headingLayout);
+  const firstSection = page?.sections?.[0];
+  const heading = (
+    <EditableHeading
+      as="h1"
+      className={layout === "hidden" ? "sr-only" : "type-title"}
+      text={page?.title ?? "Heading"}
+    />
+  );
+  return layout === "hidden" ? (
+    heading
+  ) : (
+    <header
+      className={`${containerClassName(stegaClean(firstSection?.style)?.width)} pt-8 pb-2 ${layout === "centered" ? "text-center" : ""}`}
+    >
+      {heading}
+    </header>
+  );
+};
+
 const PageContent = async ({
   path,
   ...options
@@ -35,11 +60,11 @@ const PageContent = async ({
   }
 
   return (
-    <article className="pb-8">
-      {hasOwnHeading(page?.sections) ? null : (
-        <header className="site-container pt-8 pb-2">
-          <h1 className="type-title">{page?.title ?? "Heading"}</h1>
-        </header>
+    <article
+      className={`pb-8 ${page?.isFullWidth ? "[--page-width:none]" : ""}`}
+    >
+      {firstSectionType(page?.sections) === "heroSection" ? null : (
+        <PageHeading page={page} />
       )}
       <Sections sections={page?.sections} />
     </article>

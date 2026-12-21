@@ -1,5 +1,6 @@
 import { stegaClean } from "@sanity/client/stega";
 import { type Address, formatAddress, mapUrl } from "@/lib/address";
+import { isPlacedIn } from "@/lib/contactPlacement";
 import { type LinkTarget, resolveLink } from "@/lib/link";
 import { socialPlatformTitle } from "@/lib/socialPlatforms";
 
@@ -7,8 +8,11 @@ export type ContactLink = { key: string; label: string; to: LinkTarget };
 
 type ContactDetails = {
   email?: string | null;
+  emailPlacement?: string | null;
   phone?: string | null;
+  phonePlacement?: string | null;
   address?: Address | null;
+  addressPlacement?: string | null;
   socialLinks?:
     | {
         _key: string;
@@ -16,6 +20,7 @@ type ContactDetails = {
         /** Names a website that isn't one of the platforms. */
         label?: string | null;
         url?: string | null;
+        placement?: string | null;
       }[]
     | null;
 };
@@ -65,3 +70,17 @@ export const toContactLinks = ({
     }),
   ];
 };
+
+/** The contact links an editor chose to show in the footer or above the menu. */
+export const toPlacedContactLinks = (
+  { email, phone, address, socialLinks, ...placements }: ContactDetails,
+  place: Parameters<typeof isPlacedIn>[1],
+): ContactLink[] =>
+  toContactLinks({
+    email: isPlacedIn(placements.emailPlacement, place) ? email : null,
+    phone: isPlacedIn(placements.phonePlacement, place) ? phone : null,
+    address: isPlacedIn(placements.addressPlacement, place) ? address : null,
+    socialLinks: socialLinks?.filter(({ placement }) =>
+      isPlacedIn(placement, place),
+    ),
+  });

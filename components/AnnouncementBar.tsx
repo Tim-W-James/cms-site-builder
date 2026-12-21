@@ -84,8 +84,11 @@ const AnnouncementBar = ({
         id={announcementElementId}
         suppressHydrationWarning
       >
-        <div className="site-container flex items-center gap-3 py-2 text-sm">
-          <p className="grow text-center">{children}</p>
+        <div className="frame-container flex items-center gap-3 py-2 text-sm">
+          {/* Padded to match the button, so the text is centred on the page */}
+          <p className={`grow text-center ${dismissalId ? "pl-10" : ""}`}>
+            {children}
+          </p>
           {dismissalId ? (
             <button
               className="rounded-md p-1 hover:bg-muted"

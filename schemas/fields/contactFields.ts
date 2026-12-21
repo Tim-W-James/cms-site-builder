@@ -1,5 +1,9 @@
 import { defineArrayMember, defineField } from "sanity";
 import {
+  contactPlacements,
+  defaultContactPlacement,
+} from "@/lib/contactPlacement";
+import {
   daysOfWeek,
   formatOpeningHours,
   isTime,
@@ -21,6 +25,21 @@ const timeField = (name: string, title: string, placeholder: string) =>
             ? true
             : "Use 24-hour time with four digits, e.g. 09:00 or 17:30.",
         ),
+  });
+
+/** Where a contact detail or profile appears around every page. */
+export const placementField = (name: string, title: string, group?: string) =>
+  defineField({
+    name,
+    title,
+    type: "string",
+    group,
+    options: {
+      list: [...contactPlacements],
+      layout: "radio",
+      direction: "horizontal",
+    },
+    initialValue: defaultContactPlacement,
   });
 
 /** A postal address, split up so search engines can read it. */

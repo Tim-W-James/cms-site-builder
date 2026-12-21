@@ -174,12 +174,19 @@
 }
 
 /*
- * For the "over the banner" menu layout. `over-hero` applies on pages that
+ * For menus shown over the banner. `over-hero` applies on pages that
  * open with a full-width banner image; `overlaid` only while the header is
  * see-through: at the top of the page with its small-screen menu closed.
+ * Next.js keeps pages in the document after navigating away, hidden with an
+ * inline style, so banners inside those don't count.
  */
-@custom-variant over-hero (body:has([data-page-hero]) &);
-@custom-variant overlaid (body:has([data-page-hero])
+@custom-variant over-hero (body:has(
+    [data-page-hero]:not([style*="display: none"] *)
+  )
+  &);
+@custom-variant overlaid (body:has(
+    [data-page-hero]:not([style*="display: none"] *)
+  )
   &:not([data-scrolled], :has([aria-expanded="true"])));
 
 /*
@@ -198,9 +205,32 @@
   }
 }
 
-/* Horizontal bounds shared by the header, footer and page content */
+/*
+ * Horizontal bounds of page content, and of the rows around it: the menu, the
+ * links above it, the announcement and the footer. Setting `--page-width` or
+ * `--frame-width` to `none` lets either reach the edges of the screen.
+ */
 @utility site-container {
-  @apply mx-auto w-full max-w-5xl px-4;
+  @apply mx-auto w-full max-w-(--page-width,64rem) px-4;
+}
+
+@utility frame-container {
+  @apply mx-auto w-full max-w-(--frame-width,64rem) px-4;
+}
+
+/*
+ * The part of the first screen left over by the rows around the page. Their
+ * heights are estimates set by the site layout, as they depend on the content.
+ */
+@utility min-h-first-screen {
+  min-height: calc(
+    100svh -
+    var(--preview-banner-height, 0rem) -
+    var(--announcement-height, 0rem) -
+    var(--top-links-height, 0rem) -
+    var(--header-height, 0rem) -
+    var(--screen-bottom-height, 0rem)
+  );
 }
 
 /* The site's own colours, e.g. for a dropdown opened from a recoloured surface */

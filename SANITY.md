@@ -9,10 +9,12 @@ The Studio connects to Sanity Content Lake, which provides hosted content APIs w
 ## Features
 
 - A performant, static site with editable pages, a menu, and site settings
-- A choice of menu layouts, including a side menu and one over the opening banner, with an optional sticky menu, app-style tab bar on phones, icons and quick links above the menu. The footer can be sticky too, and either can be hidden
+- A choice of menu layouts, including a side menu and a split menu with buttons on the right. It can sit over the opening banner or stay visible while scrolling, with an optional app-style tab bar on phones, icons and quick links above the menu. The footer can be sticky on larger screens too, and either can be hidden
+- Full-width options for the menu, announcement and footer together, and for whole pages, the portfolio or single sections
+- Page headings that line up with the content, or can be centred or hidden
 - Sections that can be hidden without deleting them, and menu links that can stand out as buttons
 - Links straight to a section of a page, for one-page sites, and footer links for pages such as a privacy policy
-- Contact details in one place: email, phone, address (linked to a map), opening hours and social media
+- Contact details in one place: email, phone, address (linked to a map), opening hours and social media, each shown in the footer, above the menu, both or neither
 - An announcement bar for promotions and notices, with optional start and end times
 - A page builder with 19 sections (banner, text, image with text, cards, call to action, gallery, testimonials, press and awards, logos, packages, price list, questions and answers, video, timeline, credits, events, people, contact, and a map, form, booking calendar or music player from another service)
 - Banners with a slideshow or silent background video, which visitors can pause

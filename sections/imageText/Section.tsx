@@ -1,5 +1,6 @@
 import { stegaClean } from "next-sanity";
 import ButtonGroup from "@/components/ButtonGroup";
+import EditableHeading from "@/components/EditableHeading";
 import Prose from "@/components/portableText/Prose";
 import SanityImage from "@/components/SanityImage";
 import SectionShell from "@/sections/SectionShell";
@@ -20,7 +21,9 @@ const ImageTextSection = ({ section }: SectionProps<"imageTextSection">) => {
           />
         ) : null}
         <div>
-          {heading ? <h2 className="type-heading">{heading}</h2> : null}
+          {heading ? (
+            <EditableHeading as="h2" className="type-heading" text={heading} />
+          ) : null}
           <Prose className="mt-4" value={text} />
           <ButtonGroup buttons={buttons} className="mt-6" />
         </div>

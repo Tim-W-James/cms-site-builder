@@ -1,5 +1,6 @@
 import { HomeIcon } from "@sanity/icons/Home";
 import { defineField, defineType } from "sanity";
+import { pageLayoutFields } from "@/schemas/fields/pageLayoutFields";
 import { sectionsField } from "@/sections/schemaTypes";
 
 export default defineType({
@@ -23,6 +24,7 @@ export default defineType({
       validation: (rule) => rule.required(),
     }),
     sectionsField("content"),
+    ...pageLayoutFields("content"),
     defineField({
       name: "seo",
       title: "Search & sharing",

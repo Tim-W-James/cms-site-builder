@@ -1,4 +1,8 @@
-import { defineArrayMember, defineField } from "sanity";
+import {
+  type ConditionalProperty,
+  defineArrayMember,
+  defineField,
+} from "sanity";
 import { readAnchors, validateAnchor } from "@/lib/sectionAnchor";
 
 /** Optional heading shown above a section's content. */
@@ -58,23 +62,25 @@ const hiddenField = () =>
 /** Background and width options. */
 const styleField = (
   initialValue?: Partial<Record<"background" | "width", string>>,
+  hidden?: ConditionalProperty,
 ) =>
   defineField({
     name: "style",
     title: "Appearance",
     type: "sectionStyle",
     initialValue,
+    hidden,
   });
 
 /**
  * Options every section has, for the end of its `fields`: a link name, hiding
- * and appearance. Pass the section's usual background or width.
+ * and appearance. Pass the section's usual background or width, and when to
+ * leave appearance out because it would have no effect.
  */
-export const sharedFields = (style?: Parameters<typeof styleField>[0]) => [
-  anchorField(),
-  hiddenField(),
-  styleField(style),
-];
+export const sharedFields = (
+  style?: Parameters<typeof styleField>[0],
+  isStyleHidden?: ConditionalProperty,
+) => [anchorField(), hiddenField(), styleField(style, isStyleHidden)];
 
 /** A column-count choice for grid sections. */
 export const columnsField = () =>

@@ -28,6 +28,7 @@ export const siteDocuments: SeedDocument[] = [
         link: pageLink(seedIds.commissions, "questions"),
       },
     ],
+    isFooterSticky: true,
     email: "hello@example.com",
     // Reserved for fiction by the Australian regulator, as are the others here
     phone: "+61 491 570 006",
@@ -134,9 +135,10 @@ export const siteDocuments: SeedDocument[] = [
     ],
     layout: "standard",
     smallScreenLayout: "button",
+    isFullWidth: true,
+    isOverBanner: true,
     isSticky: true,
     isHidden: false,
-    hasContactLinks: false,
   },
   {
     _id: "announcement",

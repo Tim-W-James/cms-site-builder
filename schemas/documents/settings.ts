@@ -5,6 +5,7 @@ import { hiddenUnlessAdvanced, isAdvancedMode } from "@/plugins/advancedMode";
 import {
   addressField,
   openingHoursField,
+  placementField,
 } from "@/schemas/fields/contactFields";
 import { navLink } from "@/schemas/objects/navLink";
 import { searchUpdateNote } from "@/schemas/objects/seo";
@@ -80,7 +81,7 @@ export default defineType({
       name: "isFooterSticky",
       title: "Keep the footer visible while scrolling",
       description:
-        "The footer stays at the bottom of the screen on long pages. It takes up space on phones, so this works best with a short footer.",
+        "The footer stays at the bottom of the screen on long pages. On phones and small tablets it stays at the end of the page instead, to leave room for your content.",
       type: "boolean",
       group: "general",
       initialValue: false,
@@ -89,24 +90,28 @@ export default defineType({
     defineField({
       name: "email",
       title: "Email address",
-      description: "Shown at the bottom of every page.",
+      description:
+        "Contact details sections always show it. Choose below where else it goes.",
       type: "email",
       group: "contact",
     }),
+    placementField("emailPlacement", "Show the email address in", "contact"),
     defineField({
       name: "phone",
       title: "Phone number",
-      description:
-        "Shown at the bottom of every page. Include the country code, e.g. +61 2 1234 5678.",
+      description: "Include the country code, e.g. +61 2 1234 5678.",
       type: "string",
       group: "contact",
     }),
+    placementField("phonePlacement", "Show the phone number in", "contact"),
     addressField("contact"),
+    placementField("addressPlacement", "Show the address in", "contact"),
     openingHoursField("contact"),
     defineField({
       name: "socialLinks",
       title: "Social media",
-      description: "Links to your profiles, shown at the bottom of every page.",
+      description:
+        "Links to your profiles. Each one can go in the footer, above the menu or both.",
       type: "array",
       group: "contact",
       of: [
@@ -148,6 +153,7 @@ export default defineType({
               validation: (rule) =>
                 rule.required().uri({ scheme: ["http", "https"] }),
             }),
+            placementField("placement", "Show in"),
           ],
           preview: { select: { title: "platform", subtitle: "url" } },
         }),

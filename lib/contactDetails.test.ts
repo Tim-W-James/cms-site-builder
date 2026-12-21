@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { formatAddress } from "@/lib/address";
-import { toContactLinks } from "@/lib/contactLinks";
+import { toContactLinks, toPlacedContactLinks } from "@/lib/contactLinks";
 import { formatOpeningHours } from "@/lib/openingHours";
 
 describe("formatAddress", () => {
@@ -63,6 +63,33 @@ describe("toContactLinks social profiles", () => {
     });
 
     expect(link?.label).toBe(expected);
+  });
+});
+
+describe("toPlacedContactLinks", () => {
+  const profile = (key: string, placement: string | null) => ({
+    _key: key,
+    platform: "github",
+    url: "https://example.com",
+    placement,
+  });
+  const details = {
+    email: "hi@example.com",
+    emailPlacement: "both",
+    phone: "+61 491 570 006",
+    phonePlacement: "none",
+    address: { city: "Newtown" },
+    socialLinks: [profile("a", "top"), profile("b", "footer")],
+  };
+
+  it.each([
+    // The address has no choice yet, so it stays in the footer
+    ["footer", ["email", "address", "b"]],
+    ["top", ["email", "a"]],
+  ] as const)("keeps the details shown in the %s", (place, expected) => {
+    const links = toPlacedContactLinks(details, place);
+
+    expect(links.map(({ key }) => key)).toStrictEqual(expected);
   });
 });
 

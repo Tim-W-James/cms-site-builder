@@ -14,7 +14,7 @@ const ContactSection = ({ section }: SectionProps<"contactSection">) => {
   );
   const ItemHeading = itemHeading(section.heading);
   return (
-    <SectionShell className="text-center" style={section.style}>
+    <SectionShell isCentered style={section.style}>
       <SectionHeading heading={section.heading} intro={section.intro} />
       {links.length > 0 ? (
         <ul className="flex flex-col items-center gap-3 text-lg">

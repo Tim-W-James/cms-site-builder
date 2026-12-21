@@ -2,6 +2,7 @@ import { StarIcon } from "@sanity/icons/Star";
 import { defineArrayMember, defineField, defineType } from "sanity";
 import { publicEnv } from "@/lib/env/public";
 import { buttonsField, sharedFields } from "@/sections/fields";
+import { hasBannerImage, isOverlayBanner } from "@/sections/hero/bannerLayout";
 
 export const heroLayouts = [
   { title: "Text beside image", value: "split" },
@@ -11,18 +12,6 @@ export const heroLayouts = [
 
 const maxVideoMegabytes = 15;
 const bytesPerMegabyte = 1_000_000;
-
-const isOverlay = (parent: unknown) =>
-  typeof parent === "object" &&
-  parent !== null &&
-  "layout" in parent &&
-  parent.layout === "overlay";
-
-const hasAsset = (image: unknown) =>
-  typeof image === "object" &&
-  image !== null &&
-  "asset" in image &&
-  Boolean(image.asset);
 
 export default defineType({
   name: "heroSection",
@@ -79,17 +68,10 @@ export default defineType({
       description: `Optional. Plays silently on repeat over the image, with a pause button. Use a short MP4, under ${maxVideoMegabytes} MB. Visitors who ask their device for less movement see the image instead.`,
       type: "file",
       options: { accept: "video/mp4" },
-      hidden: ({ parent }) => !isOverlay(parent),
+      hidden: ({ parent }) => !isOverlayBanner(parent),
       validation: (rule) => [
         rule.custom((value, { parent }) =>
-          value?.asset &&
-          isOverlay(parent) &&
-          !(
-            typeof parent === "object" &&
-            parent !== null &&
-            "image" in parent &&
-            hasAsset(parent.image)
-          )
+          value?.asset && isOverlayBanner(parent) && !hasBannerImage(parent)
             ? "Add an image as well. It's shown while the video loads."
             : true,
         ),
@@ -118,10 +100,11 @@ export default defineType({
       type: "array",
       of: [defineArrayMember({ type: "imageWithAlt" })],
       options: { layout: "grid" },
-      hidden: ({ parent }) => !isOverlay(parent) || hasAsset(parent?.video),
+      hidden: ({ parent }) =>
+        !isOverlayBanner(parent) || Boolean(parent?.video?.asset),
       validation: (rule) => rule.max(8),
     }),
-    ...sharedFields(),
+    ...sharedFields({}, ({ parent }) => isOverlayBanner(parent)),
   ],
   preview: {
     select: { title: "heading", media: "image" },

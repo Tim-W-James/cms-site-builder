@@ -1,5 +1,6 @@
 import { ColorWheelIcon } from "@sanity/icons/ColorWheel";
-import { defineField, defineType } from "sanity";
+import { defineField, defineType, type Path } from "sanity";
+import { isBannerWidthFixed } from "@/sections/hero/bannerLayout";
 
 export const sectionBackgrounds = [
   { title: "Plain", value: "default" },
@@ -11,7 +12,19 @@ export const sectionWidths = [
   { title: "Narrow", value: "narrow" },
   { title: "Normal", value: "normal" },
   { title: "Wide", value: "wide" },
+  { title: "Full width", value: "full" },
 ] as const;
+
+/** The section an appearance option belongs to, from the option's own path. */
+const sectionAt = (document: unknown, [field, item]: Path): unknown => {
+  const sections =
+    typeof document === "object" && document !== null
+      ? Object.entries(document).find(([name]) => name === field)?.[1]
+      : undefined;
+  return Array.isArray(sections) && typeof item === "object" && "_key" in item
+    ? sections.find((section) => section?._key === item._key)
+    : undefined;
+};
 
 /** Appearance options shared by every section, limited to the site's theme. */
 export default defineType({
@@ -36,7 +49,8 @@ export default defineType({
     defineField({
       name: "width",
       title: "Content width",
-      description: "Narrow suits text; Wide suits grids of cards or images.",
+      description:
+        "Narrow suits text; Wide suits grids of cards or images. Full width reaches the edges of the screen, which suits galleries, videos and maps.",
       type: "string",
       options: {
         list: [...sectionWidths],
@@ -44,6 +58,8 @@ export default defineType({
         direction: "horizontal",
       },
       initialValue: "normal",
+      hidden: ({ document, path }) =>
+        isBannerWidthFixed(sectionAt(document, path)),
     }),
   ],
 });
