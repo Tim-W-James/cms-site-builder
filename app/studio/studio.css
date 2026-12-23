@@ -1,3 +1,8 @@
+/* The Studio fills the window, so the browser's default margin makes it scroll */
+body {
+  margin: 0;
+}
+
 /*
  * The arrow on collapsible groups of fields is tiny and sits below its title,
  * and Sanity has no option for either. This centres it on the title and
@@ -19,4 +24,18 @@ legend [data-sanity-icon="toggle-arrow-right"] {
   left: 50%;
   scale: 2;
   translate: -50% -50%;
+}
+
+/*
+ * The rich text toolbars over inline objects and annotations use the opposite
+ * colour scheme to the Studio, but their titles take the Studio's text colour,
+ * so they are pale on a pale background in dark mode. The popover itself has
+ * the right colour, so the titles inherit it.
+ */
+:is(
+    [data-testid="inline-object-toolbar-popover"],
+    [data-testid="annotation-toolbar-popover"]
+  )
+  [class*="sui-Text"] {
+  color: inherit;
 }
