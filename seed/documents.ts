@@ -3,6 +3,7 @@ import { buildPages } from "./pages.ts";
 import { posts } from "./posts.ts";
 import { projects } from "./projects.ts";
 import { siteDocuments } from "./site.ts";
+import { starterDocuments } from "./starter.ts";
 
 /**
  * Every document in the example website: a fictional illustrator's site that
@@ -15,3 +16,14 @@ export const buildSeedDocuments = (today: Date): SeedDocument[] => [
   ...projects,
   ...posts,
 ];
+
+/** The content `pnpm seed` can import, by the name of its `--template`. */
+export const seedTemplates = {
+  demo: buildSeedDocuments,
+  starter: () => starterDocuments,
+} as const satisfies Record<string, (today: Date) => SeedDocument[]>;
+
+export type SeedTemplate = keyof typeof seedTemplates;
+
+export const isSeedTemplate = (name: string): name is SeedTemplate =>
+  Object.hasOwn(seedTemplates, name);

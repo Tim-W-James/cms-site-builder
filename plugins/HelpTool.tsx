@@ -1,5 +1,6 @@
 import { Box, Card, Container, Heading, Stack, Text } from "@sanity/ui";
 import type { ReactNode } from "react";
+import PlaceholderChecklist from "@/plugins/PlaceholderChecklist";
 import { searchUpdateNote } from "@/schemas/objects/seo";
 import { siteConfig } from "@/site.config";
 
@@ -54,6 +55,8 @@ const HelpTool = () => (
         <Heading as="h1" size={3}>
           How to edit your website
         </Heading>
+
+        <PlaceholderChecklist />
 
         <Section title="Making changes">
           <Paragraph>

@@ -175,7 +175,8 @@ Adapted from the [NextJS + SanityCMS blog
 starter](https://github.com/sanity-io/nextjs-blog-cms-sanity-v3). Refer to
 [SANITY.md](./SANITY.md) for development and deployment instructions, and its
 "Setting up a new client" checklist. To start with an example website, run
-`pnpm seed`; see [Adding example content](./SANITY.md#adding-example-content).
+`pnpm seed`, or `pnpm seed:starter` for a few basic pages; see [Adding
+example content](./SANITY.md#adding-example-content).
 
 <!-- LICENSE -->
 <!-- https://choosealicense.com -->

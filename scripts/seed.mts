@@ -1,53 +1,65 @@
 /**
- * Imports the example website in `seed/` into a Sanity dataset.
+ * Imports example content from `seed/` into a Sanity dataset.
  * Usage: "Adding example content" in SANITY.md.
  */
 
-import { spawnSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { writeFileSync } from "node:fs";
 import process from "node:process";
 import { parseArgs } from "node:util";
-import { buildSeedDocuments } from "../seed/documents.ts";
+import {
+  chooseDataset,
+  confirmChange,
+  isProductionDataset,
+} from "./datasetPrompts.mts";
+import { importNdjson, parseTemplate, toNdjson } from "./seedImport.mts";
 
 const { values } = parseArgs({
   options: {
     dataset: { type: "string" },
     out: { type: "string" },
     replace: { type: "boolean", default: false },
+    template: { type: "string", default: "demo" },
   },
 });
 
-const ndjson = buildSeedDocuments(new Date())
-  .map((document) => `${JSON.stringify(document)}\n`)
-  .join("");
-
-/** Runs the import, which asks for a dataset when none is given. */
-const importDocuments = () => {
-  const directory = mkdtempSync(join(tmpdir(), "sanity-seed-"));
-  try {
-    const file = join(directory, "data.ndjson");
-    writeFileSync(file, ndjson);
-    const { status } = spawnSync(
-      "sanity",
-      [
-        "datasets",
-        "import",
-        file,
-        values.replace ? "--replace" : "--missing",
-        ...(values.dataset ? ["--dataset", values.dataset] : []),
-      ],
-      { stdio: "inherit" },
-    );
-    return status ?? 1;
-  } finally {
-    rmSync(directory, { recursive: true });
+/**
+ * The dataset to import into, once any overwrite of production is confirmed.
+ * Only `--replace` needs it known up front; otherwise the import asks.
+ */
+const resolveDataset = async (): Promise<
+  { ok: true; dataset: string | undefined } | { ok: false }
+> => {
+  if (!values.replace) {
+    return { ok: true, dataset: values.dataset };
   }
+  const dataset = await chooseDataset(values.dataset);
+  if (!dataset) {
+    console.error("Pass --dataset <name> to say which dataset to replace.");
+    return { ok: false };
+  }
+  const isConfirmed =
+    !isProductionDataset(dataset) ||
+    (await confirmChange(
+      dataset,
+      `This overwrites documents in "${dataset}" that share an id with the ${values.template} content, including Settings, the Menu and the Home Page.`,
+    ));
+  return isConfirmed ? { ok: true, dataset } : { ok: false };
 };
 
-if (values.out) {
-  writeFileSync(values.out, ndjson);
-} else {
-  process.exitCode = importDocuments();
-}
+const run = async () => {
+  const template = parseTemplate(values.template);
+  if (!template) {
+    return 1;
+  }
+  const ndjson = toNdjson(template);
+  if (values.out) {
+    writeFileSync(values.out, ndjson);
+    return 0;
+  }
+  const target = await resolveDataset();
+  return target.ok
+    ? importNdjson(ndjson, { dataset: target.dataset, replace: values.replace })
+    : 1;
+};
+
+process.exitCode = await run();
